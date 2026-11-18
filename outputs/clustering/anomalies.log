@@ -1,0 +1,54 @@
+bots: 1,800 of 120,000 customers (1.50%); same ids as clustering_bots.csv
+customers above the limit on exactly 2 columns: 0; on exactly 1 column: 85
+                 limit_at_z10  max_z_non_bots  min_z_bots    gap
+sesi_per_minggu         42.58           17.44       20.16   2.73
+wishlist                84.13           10.66       14.03   3.37
+klik_iklan_30h          49.48           11.02       32.38  21.36
+
+Median behaviour
+                   other_customers  one_rule_column       bots
+sesi_per_minggu               5.43            48.11     241.11
+wishlist                      9.00            10.00     150.00
+klik_iklan_30h                5.00             5.00     200.00
+durasi_sesi_menit             8.01             8.11       0.60
+frekuensi_90h                 7.00             4.00       7.00
+rata2_keranjang          183900.00        205950.00  183300.00
+rasio_konversi                0.10             0.01       0.00
+recency_hari                 10.10            11.30      10.00
+lama_member_bulan            16.00             3.80      15.80
+umur                         33.00            29.00      33.00
+
+Distance to the nearest segment centre
+distance_q0.5                              2.040
+distance_q0.9                              2.433
+distance_q0.99                             2.772
+distance_q0.999                            3.033
+distance_q1.0                              3.410
+customers_z_above_3                      317.000
+customers_z_above_4                       12.000
+customers_z_above_5                        0.000
+boundary_customers_d1_d2_above_0.95    13346.000
+
+Overlap of flagged customers (Jaccard)
+ top_share  distance_vs_isolation_forest  distance_vs_lof_30k
+     0.001                         0.151                0.224
+     0.005                         0.174                0.240
+     0.010                         0.196                0.325
+
+Groups checked and kept
+                                         group  customers  median_sessions_week  median_session_minutes  median_orders_90d  most_common_segment  share_in_that_segment
+                    extreme on one rule column         85                 48.11                    8.11                4.0                    3                  0.765
+very high conversion (robust z > 6, log scale)       1173                  2.76                    8.09               40.0                    1                  0.686
+                           no order in 90 days       6647                  2.51                    7.99                0.0                    0                  0.772
+
+Simulated ARI lost
+                                   option  extra_customers  ari_lost  main
+                             A. Bots only                0    0.0000  True
+               Bots + 118 farthest (0.1%)              118    0.0013 False
+B. Bots + 317 farthest in segment (z > 3)              317    0.0034  True
+               Bots + 591 farthest (0.5%)              591    0.0064 False
+               Bots + 1,182 farthest (1%)             1182    0.0128 False
+               Bots + 2,364 farthest (2%)             2364    0.0258 False
+      C. Bots + 13,346 boundary customers            13346    0.1620  True
+
+saved 1,800 anomalies to data/processed/clustering_anomalies.csv

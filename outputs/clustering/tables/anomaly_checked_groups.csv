@@ -1,0 +1,4 @@
+group,customers,median_sessions_week,median_session_minutes,median_orders_90d,most_common_segment,share_in_that_segment
+extreme on one rule column,85,48.11,8.11,4.0,3,0.765
+"very high conversion (robust z > 6, log scale)",1173,2.76,8.09,40.0,1,0.686
+no order in 90 days,6647,2.51,7.99,0.0,0,0.772
