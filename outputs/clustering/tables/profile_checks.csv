@@ -1,19 +1,21 @@
-segmen,gagasan,ukuran,arah,nilai_segmen,nilai_semua,rasio,didukung
-Loyal Aktif,Sering order,"Order 90 hari, median",higher,15.0,7.0,2.1429,True
-Loyal Aktif,Banyak membeli kebutuhan harian,"Porsi makanan-minuman dan rumah tangga, rata-rata",higher,0.3617,0.2405,1.5037,True
-Pemburu Promo,Responsif terhadap flash sale,"Pesanan flash sale, rata-rata",higher,0.6759,0.4125,1.6385,True
-Pemburu Promo,Aktif belanja malam,"Belanja malam, rata-rata",higher,0.4344,0.284,1.5294,True
-Pemburu Promo,Nilai keranjang masih bisa dinaikkan,"Nilai keranjang, median (Rp)",lower,102300.0,183900.0,0.5563,True
-Pelanggan Dorman,Sudah lama tidak order,Porsi tanpa order 30 hari terakhir,higher,0.5407,0.2062,2.6218,True
-Pelanggan Dorman,Sering memakai COD,"Pesanan COD, rata-rata",higher,0.4615,0.3015,1.5308,True
-Pelanggan Dorman,Pemakaian voucher tidak rendah,"Pesanan dengan voucher, rata-rata",not_lower,0.4453,0.5121,0.8697,False
-Premium,Nilai keranjang tinggi,"Nilai keranjang, median (Rp)",higher,590000.0,183900.0,3.2083,True
-Premium,Jarang memakai voucher,"Pesanan dengan voucher, rata-rata",lower,0.2045,0.5121,0.3994,True
-Premium,Jarang membeli saat flash sale,"Pesanan flash sale, rata-rata",lower,0.1907,0.4125,0.4624,True
-Paylater Sering Retur,Tingkat retur tinggi,Tingkat retur (retur / order),higher,0.3208,0.0905,3.5456,True
-Paylater Sering Retur,Banyak membeli fashion,"Porsi belanja fashion, rata-rata",higher,0.2238,0.142,1.5758,True
-Pelanggan Baru Penjelajah,Baru menjadi member,"Lama menjadi member (bulan), median",lower,3.4,16.0,0.2125,True
-Pelanggan Baru Penjelajah,Sering membuka aplikasi,"Sesi per minggu, median",higher,10.96,5.44,2.0147,True
-Pelanggan Baru Penjelajah,Konversi rendah,"Rasio konversi, median",lower,0.021,0.096,0.2188,True
-Pelanggan Baru Penjelajah,Order masih sedikit,Porsi dengan paling banyak 2 order 90 hari,higher,0.4119,0.2174,1.895,True
-Paylater Sering Retur,"Makin banyak fashion, makin banyak retur",Korelasi Spearman porsi fashion dan retur per order,rho,-0.0106,0.0858,,False
+segmen,peran,eksploratif,gagasan,ukuran,arah,nilai_segmen,nilai_semua,rasio,didukung
+Loyal Aktif,aksi final,False,Sering order,"Order 90 hari, median",higher,15.0,7.0,2.1429,True
+Loyal Aktif,aksi final,False,Banyak membeli kebutuhan harian,"Porsi makanan-minuman dan rumah tangga, rata-rata",higher,0.3617,0.2405,1.5037,True
+Pemburu Promo,aksi final,False,Responsif terhadap flash sale,"Pesanan flash sale, rata-rata",higher,0.6759,0.4125,1.6385,True
+Pemburu Promo,aksi final,False,Aktif belanja malam,"Belanja malam, rata-rata",higher,0.4344,0.284,1.5294,True
+Pemburu Promo,aksi final,False,Nilai keranjang masih bisa dinaikkan,"Nilai keranjang, median (Rp)",lower,102300.0,183900.0,0.5563,True
+Pelanggan Dorman,aksi final,False,Sudah lama tidak order,Porsi tanpa order 30 hari terakhir,higher,0.5407,0.2062,2.6218,True
+Pelanggan Dorman,aksi final,False,Sering memakai COD,"Pesanan COD, rata-rata",higher,0.4615,0.3015,1.5308,True
+Premium,aksi final,False,Nilai keranjang tinggi,"Nilai keranjang, median (Rp)",higher,590000.0,183900.0,3.2083,True
+Premium,aksi final,False,Jarang memakai voucher,"Pesanan dengan voucher, rata-rata",lower,0.2045,0.5121,0.3994,True
+Premium,aksi final,False,Jarang membeli saat flash sale,"Pesanan flash sale, rata-rata",lower,0.1907,0.4125,0.4624,True
+Paylater Sering Retur,aksi final,False,Tingkat retur tinggi,Tingkat retur (retur / order),higher,0.3208,0.0905,3.5456,True
+Paylater Sering Retur,aksi final,False,Sering memakai paylater,"Pesanan paylater, rata-rata",higher,0.7782,0.2558,3.0421,True
+Pelanggan Baru Penjelajah,aksi final,False,Baru menjadi member,"Lama menjadi member (bulan), median",lower,3.4,16.0,0.2125,True
+Pelanggan Baru Penjelajah,aksi final,False,Sering membuka aplikasi,"Sesi per minggu, median",higher,10.96,5.44,2.0147,True
+Pelanggan Baru Penjelajah,aksi final,False,Konversi rendah,"Rasio konversi, median",lower,0.021,0.096,0.2188,True
+Pelanggan Baru Penjelajah,aksi final,False,Order masih sedikit,Porsi dengan paling banyak 2 order 90 hari,higher,0.4119,0.2174,1.895,True
+Pelanggan Dorman,aksi awal (diganti),False,Pemakaian voucher tidak rendah,"Pesanan dengan voucher, rata-rata",not_lower,0.4453,0.5121,0.8697,False
+Paylater Sering Retur,aksi awal (diganti),False,Banyak membeli fashion,"Porsi belanja fashion, rata-rata",higher,0.2238,0.142,1.5758,True
+Paylater Sering Retur,aksi awal (diganti),False,"Makin banyak fashion, makin banyak retur",Korelasi Spearman porsi fashion dan retur per order,rho,-0.0106,0.0858,,False
+Paylater Sering Retur,aksi final,True,"Makin sering paylater, makin banyak retur",Korelasi Spearman porsi paylater dan retur per order,rho,0.2152,0.1716,,True

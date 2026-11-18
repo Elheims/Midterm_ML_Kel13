@@ -5,7 +5,7 @@ Tables: `outputs/clustering/tables/profile_segments.csv`, `profile_categories.cs
 
 Report language: Indonesian (matches the classification work in the team repo), so segment names are in Indonesian.
 
-**Status: two actions wait for a decision by member 1 (see "Open decision").**
+**Status: final. Member 1 replaced two actions on 18 Nov (see "Replaced actions").**
 
 ## Method
 
@@ -52,25 +52,22 @@ Rule fixed before the run: higher = at least 1.10 times all customers; lower = a
 | Premium | Akses awal produk baru tanpa diskon | 3 of 3 |
 | Pemburu Promo | Flash sale malam dengan minimum belanja | 3 of 3 |
 | Pelanggan Baru Penjelajah | Insentif untuk order pertama atau kedua | 4 of 4 |
-| Pelanggan Dorman | Voucher win-back yang bisa dipakai dengan COD | 2 of 3 |
-| Paylater Sering Retur | Panduan ukuran fashion sebelum checkout | 2 of 3 |
+| Pelanggan Dorman | Penawaran win-back terbatas waktu untuk order COD, tanpa syarat voucher | 2 of 2 |
+| Paylater Sering Retur | Konfirmasi pesanan dan info kebijakan retur saat checkout paylater | 3 of 3 (one exploratory) |
 
-### The two failed checks
+The two replaced actions were chosen after their first versions failed, so their passed checks are weaker evidence than
+the checks of the other four actions.
 
-1. **Paylater Sering Retur: fashion does not go with returns.** Inside the segment the Spearman correlation between
-   fashion share and returns per order is -0.011. The return rate is the same in every fashion quartile (32.1%, 31.5%,
-   31.6%, 31.8%). A fashion size guide therefore has no support in these data.
-2. **Pelanggan Dorman: voucher use is below average.** 44.5% of their orders use a voucher against 51.2% for all
-   customers (ratio 0.87, limit 0.90). COD use is clearly higher (ratio 1.53).
+## Replaced actions (decision of member 1, 18 Nov)
 
-## Open decision (member 1)
+| Segment | First action | Why it was replaced | Final action | Evidence for the final action |
+|---|---|---|---|---|
+| Paylater Sering Retur | Panduan ukuran fashion sebelum checkout | Fashion share vs returns per order inside the segment: Spearman -0.011; return rate by fashion quartile 32.1%, 31.5%, 31.6%, 31.8% | Konfirmasi pesanan dan info kebijakan retur saat checkout paylater | Paylater orders 77.8% vs 25.6%; paylater share vs returns per order inside the segment: Spearman 0.215 (exploratory) |
+| Pelanggan Dorman | Voucher win-back yang bisa dipakai dengan COD | Voucher orders 44.5% vs 51.2% (ratio 0.87, limit 0.90) | Penawaran win-back terbatas waktu untuk order COD, tanpa syarat voucher | COD orders 46.1% vs 30.1% (ratio 1.53); 54.1% without an order in 30 days |
 
-| Segment | Current action | Proposed replacement | Evidence |
-|---|---|---|---|
-| Paylater Sering Retur | Panduan ukuran fashion | Konfirmasi pesanan dan info kebijakan retur saat checkout paylater | Paylater share vs returns per order inside the segment: Spearman 0.215 |
-| Pelanggan Dorman | Voucher win-back dengan COD | Penawaran win-back terbatas waktu berbasis COD, tanpa syarat voucher | COD 46.1% vs 30.1% |
-
-The paylater correlation was found after the first check failed, so the report must call it exploratory.
+The paylater correlation was examined after the first check failed, so the report must call it exploratory. The success
+measure of the paylater action also counts completed orders, because an extra step at checkout can make customers cancel.
+The form of the COD offer (for example free shipping) is a business choice: the data hold no shipping costs.
 
 ## Limits to state in the report
 
@@ -78,3 +75,4 @@ The paylater correlation was found after the first check failed, so the report m
 - The data hold no information on new products, so the interest of Premium customers in early access is not tested.
 - The return rates of Pelanggan Dorman (25.5%) and Pelanggan Baru Penjelajah (20.1%) rest on few orders per customer.
 - Correlations inside a segment show association only, not cause.
+- The data count returns per customer, not which item was returned or why.

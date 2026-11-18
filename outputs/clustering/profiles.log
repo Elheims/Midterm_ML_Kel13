@@ -56,31 +56,33 @@ Pelanggan Baru Penjelajah          lainnya         0.062        0.052  1.188
 Pelanggan Baru Penjelajah         otomotif         0.032        0.027  1.181
 
 Checks of the ideas behind the actions
-                   segmen                                  gagasan      arah  nilai_segmen  nilai_semua  rasio  didukung
-              Loyal Aktif                             Sering order    higher        15.000        7.000  2.143      True
-              Loyal Aktif          Banyak membeli kebutuhan harian    higher         0.362        0.241  1.504      True
-            Pemburu Promo            Responsif terhadap flash sale    higher         0.676        0.412  1.639      True
-            Pemburu Promo                      Aktif belanja malam    higher         0.434        0.284  1.529      True
-            Pemburu Promo     Nilai keranjang masih bisa dinaikkan     lower    102300.000   183900.000  0.556      True
-         Pelanggan Dorman                   Sudah lama tidak order    higher         0.541        0.206  2.622      True
-         Pelanggan Dorman                       Sering memakai COD    higher         0.461        0.301  1.531      True
-         Pelanggan Dorman           Pemakaian voucher tidak rendah not_lower         0.445        0.512  0.870     False
-                  Premium                   Nilai keranjang tinggi    higher    590000.000   183900.000  3.208      True
-                  Premium                   Jarang memakai voucher     lower         0.205        0.512  0.399      True
-                  Premium           Jarang membeli saat flash sale     lower         0.191        0.412  0.462      True
-    Paylater Sering Retur                     Tingkat retur tinggi    higher         0.321        0.090  3.546      True
-    Paylater Sering Retur                   Banyak membeli fashion    higher         0.224        0.142  1.576      True
-Pelanggan Baru Penjelajah                      Baru menjadi member     lower         3.400       16.000  0.212      True
-Pelanggan Baru Penjelajah                  Sering membuka aplikasi    higher        10.960        5.440  2.015      True
-Pelanggan Baru Penjelajah                          Konversi rendah     lower         0.021        0.096  0.219      True
-Pelanggan Baru Penjelajah                      Order masih sedikit    higher         0.412        0.217  1.895      True
-    Paylater Sering Retur Makin banyak fashion, makin banyak retur       rho        -0.011        0.086    NaN     False
+                   segmen               peran  eksploratif                                   gagasan      arah  nilai_segmen  nilai_semua  rasio  didukung
+              Loyal Aktif          aksi final        False                              Sering order    higher        15.000        7.000  2.143      True
+              Loyal Aktif          aksi final        False           Banyak membeli kebutuhan harian    higher         0.362        0.241  1.504      True
+            Pemburu Promo          aksi final        False             Responsif terhadap flash sale    higher         0.676        0.412  1.639      True
+            Pemburu Promo          aksi final        False                       Aktif belanja malam    higher         0.434        0.284  1.529      True
+            Pemburu Promo          aksi final        False      Nilai keranjang masih bisa dinaikkan     lower    102300.000   183900.000  0.556      True
+         Pelanggan Dorman          aksi final        False                    Sudah lama tidak order    higher         0.541        0.206  2.622      True
+         Pelanggan Dorman          aksi final        False                        Sering memakai COD    higher         0.461        0.301  1.531      True
+                  Premium          aksi final        False                    Nilai keranjang tinggi    higher    590000.000   183900.000  3.208      True
+                  Premium          aksi final        False                    Jarang memakai voucher     lower         0.205        0.512  0.399      True
+                  Premium          aksi final        False            Jarang membeli saat flash sale     lower         0.191        0.412  0.462      True
+    Paylater Sering Retur          aksi final        False                      Tingkat retur tinggi    higher         0.321        0.090  3.546      True
+    Paylater Sering Retur          aksi final        False                   Sering memakai paylater    higher         0.778        0.256  3.042      True
+Pelanggan Baru Penjelajah          aksi final        False                       Baru menjadi member     lower         3.400       16.000  0.212      True
+Pelanggan Baru Penjelajah          aksi final        False                   Sering membuka aplikasi    higher        10.960        5.440  2.015      True
+Pelanggan Baru Penjelajah          aksi final        False                           Konversi rendah     lower         0.021        0.096  0.219      True
+Pelanggan Baru Penjelajah          aksi final        False                       Order masih sedikit    higher         0.412        0.217  1.895      True
+         Pelanggan Dorman aksi awal (diganti)        False            Pemakaian voucher tidak rendah not_lower         0.445        0.512  0.870     False
+    Paylater Sering Retur aksi awal (diganti)        False                    Banyak membeli fashion    higher         0.224        0.142  1.576      True
+    Paylater Sering Retur aksi awal (diganti)        False  Makin banyak fashion, makin banyak retur       rho        -0.011        0.086    NaN     False
+    Paylater Sering Retur          aksi final         True Makin sering paylater, makin banyak retur       rho         0.215        0.172    NaN      True
 
 Actions
-                   segmen                                                         aksi                 ukuran_keberhasilan  gagasan_didukung  gagasan_diuji
-              Loyal Aktif                             Paket langganan kebutuhan harian Jumlah order berulang per pelanggan                 2              2
-                  Premium                          Akses awal produk baru tanpa diskon               Belanja per pelanggan                 3              3
-            Pemburu Promo                      Flash sale malam dengan minimum belanja           Nilai keranjang rata-rata                 3              3
-    Paylater Sering Retur                      Panduan ukuran fashion sebelum checkout                       Tingkat retur                 2              3
-         Pelanggan Dorman Voucher win-back terbatas waktu yang bisa dipakai dengan COD  Porsi pelanggan yang kembali order                 2              3
-Pelanggan Baru Penjelajah                      Insentif untuk order pertama atau kedua                      Rasio konversi                 4              4
+                   segmen                                                                    aksi                      ukuran_keberhasilan  gagasan_didukung  gagasan_diuji                                                    aksi_awal
+              Loyal Aktif                                        Paket langganan kebutuhan harian      Jumlah order berulang per pelanggan                 2              2                                                             
+                  Premium                                     Akses awal produk baru tanpa diskon                    Belanja per pelanggan                 3              3                                                             
+            Pemburu Promo                                 Flash sale malam dengan minimum belanja                Nilai keranjang rata-rata                 3              3                                                             
+    Paylater Sering Retur      Konfirmasi pesanan dan info kebijakan retur saat checkout paylater Tingkat retur dan jumlah pesanan selesai                 3              3                      Panduan ukuran fashion sebelum checkout
+         Pelanggan Dorman Penawaran win-back terbatas waktu untuk order COD, tanpa syarat voucher       Porsi pelanggan yang kembali order                 2              2 Voucher win-back terbatas waktu yang bisa dipakai dengan COD
+Pelanggan Baru Penjelajah                                 Insentif untuk order pertama atau kedua                           Rasio konversi                 4              4                                                             

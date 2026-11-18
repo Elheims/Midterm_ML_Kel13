@@ -22,6 +22,10 @@ Action checks, rule fixed before seeing the results:
 A passed check means the data pattern fits the idea behind the action. It does not show that the action works;
 that needs an experiment.
 
+The first actions for Paylater Sering Retur and Pelanggan Dorman each failed one check and were replaced (decision of
+member 1, 18 Nov). Their checks stay in profile_checks.csv with peran = "aksi awal (diganti)". The correlation behind
+the new paylater action was examined after the first check failed, so it is marked exploratory.
+
 Outputs (outputs/clustering/tables/):
   profile_segments.csv    : all measures per segment, with the value for all customers
   profile_categories.csv  : the three categories most over-represented in each segment
@@ -60,11 +64,14 @@ NAME_RULES = {PAYLATER: ("persen_paylater", "max"), PREMIUM: ("keranjang", "max"
 ACTIONS = {
     LOYAL: ("Paket langganan kebutuhan harian", "Jumlah order berulang per pelanggan"),
     PROMO: ("Flash sale malam dengan minimum belanja", "Nilai keranjang rata-rata"),
-    DORMANT: ("Voucher win-back terbatas waktu yang bisa dipakai dengan COD", "Porsi pelanggan yang kembali order"),
+    DORMANT: ("Penawaran win-back terbatas waktu untuk order COD, tanpa syarat voucher", "Porsi pelanggan yang kembali order"),
     PREMIUM: ("Akses awal produk baru tanpa diskon", "Belanja per pelanggan"),
-    PAYLATER: ("Panduan ukuran fashion sebelum checkout", "Tingkat retur"),
+    PAYLATER: ("Konfirmasi pesanan dan info kebijakan retur saat checkout paylater", "Tingkat retur dan jumlah pesanan selesai"),
     NEW: ("Insentif untuk order pertama atau kedua", "Rasio konversi"),
 }
+REPLACED = {DORMANT: "Voucher win-back terbatas waktu yang bisa dipakai dengan COD",
+            PAYLATER: "Panduan ukuran fashion sebelum checkout"}
+FINAL, OLD = "aksi final", "aksi awal (diganti)"
 
 LABEL = {
     "pelanggan": "Jumlah pelanggan", "porsi_pelanggan": "Porsi pelanggan", "porsi_pendapatan": "Porsi pendapatan 90 hari",
@@ -93,16 +100,20 @@ CHECKS = [
     (PROMO, "Nilai keranjang masih bisa dinaikkan", "keranjang", "lower"),
     (DORMANT, "Sudah lama tidak order", "tanpa_order_30h", "higher"),
     (DORMANT, "Sering memakai COD", "persen_cod", "higher"),
-    (DORMANT, "Pemakaian voucher tidak rendah", "persen_voucher", "not_lower"),
     (PREMIUM, "Nilai keranjang tinggi", "keranjang", "higher"),
     (PREMIUM, "Jarang memakai voucher", "persen_voucher", "lower"),
     (PREMIUM, "Jarang membeli saat flash sale", "persen_flash_sale", "lower"),
     (PAYLATER, "Tingkat retur tinggi", "tingkat_retur", "higher"),
-    (PAYLATER, "Banyak membeli fashion", "fashion", "higher"),
+    (PAYLATER, "Sering memakai paylater", "persen_paylater", "higher"),
     (NEW, "Baru menjadi member", "lama_member", "lower"),
     (NEW, "Sering membuka aplikasi", "sesi", "higher"),
     (NEW, "Konversi rendah", "konversi", "lower"),
     (NEW, "Order masih sedikit", "maks_2_order", "higher"),
+]
+# ideas behind the two first actions that were replaced
+OLD_CHECKS = [
+    (DORMANT, "Pemakaian voucher tidak rendah", "persen_voucher", "not_lower"),
+    (PAYLATER, "Banyak membeli fashion", "fashion", "higher"),
 ]
 
 
@@ -173,21 +184,28 @@ def main():
     categories.round(4).to_csv(TAB / "profile_categories.csv", index=False)
 
     # ------------------------------------------------------------ 5. do the data fit the idea behind each action?
-    rows = [{"segmen": s, "gagasan": idea, "ukuran": LABEL[m], "arah": d, "nilai_segmen": prof.loc[m, s],
-             "nilai_semua": prof.loc[m, ALL], "rasio": prof.loc[m, s] / prof.loc[m, ALL],
-             "didukung": passes(prof.loc[m, s], prof.loc[m, ALL], d)} for s, idea, m, d in CHECKS]
+    rows = [{"segmen": s, "peran": role, "eksploratif": False, "gagasan": idea, "ukuran": LABEL[m], "arah": d,
+             "nilai_segmen": prof.loc[m, s], "nilai_semua": prof.loc[m, ALL], "rasio": prof.loc[m, s] / prof.loc[m, ALL],
+             "didukung": passes(prof.loc[m, s], prof.loc[m, ALL], d)}
+            for role, items in [(FINAL, CHECKS), (OLD, OLD_CHECKS)] for s, idea, m, d in items]
     d = raw[(seg == PAYLATER) & buyers]
-    rho = d.porsi_fashion.corr(d.retur_90h / d.frekuensi_90h, method="spearman")
-    rho_all = raw.loc[buyers, "porsi_fashion"].corr(raw.retur_90h[buyers] / raw.frekuensi_90h[buyers], method="spearman")
-    rows.append({"segmen": PAYLATER, "gagasan": "Makin banyak fashion, makin banyak retur",
-                 "ukuran": "Korelasi Spearman porsi fashion dan retur per order", "arah": "rho", "nilai_segmen": rho,
-                 "nilai_semua": rho_all, "rasio": np.nan, "didukung": rho >= MIN_RHO})
+    returns_all = raw.retur_90h[buyers] / raw.frekuensi_90h[buyers]
+    for col, role, exploratory, idea, name in [
+            ("porsi_fashion", OLD, False, "Makin banyak fashion, makin banyak retur", "porsi fashion"),
+            ("persen_paylater", FINAL, True, "Makin sering paylater, makin banyak retur", "porsi paylater")]:
+        rho = d[col].corr(d.retur_90h / d.frekuensi_90h, method="spearman")
+        rows.append({"segmen": PAYLATER, "peran": role, "eksploratif": exploratory, "gagasan": idea,
+                     "ukuran": f"Korelasi Spearman {name} dan retur per order", "arah": "rho", "nilai_segmen": rho,
+                     "nilai_semua": raw.loc[buyers, col].corr(returns_all, method="spearman"), "rasio": np.nan,
+                     "didukung": rho >= MIN_RHO})
     checks = pd.DataFrame(rows)
     checks.round(4).to_csv(TAB / "profile_checks.csv", index=False)
 
+    final = checks[checks.peran == FINAL]
     actions = pd.DataFrame([{"segmen": s, "aksi": ACTIONS[s][0], "ukuran_keberhasilan": ACTIONS[s][1],
-                             "gagasan_didukung": int(checks[checks.segmen == s].didukung.sum()),
-                             "gagasan_diuji": int((checks.segmen == s).sum())} for s in order])
+                             "gagasan_didukung": int(final[final.segmen == s].didukung.sum()),
+                             "gagasan_diuji": int((final.segmen == s).sum()), "aksi_awal": REPLACED.get(s, "")}
+                            for s in order])
     actions.to_csv(TAB / "profile_actions.csv", index=False)
 
     # ------------------------------------------------------------ 6. report
