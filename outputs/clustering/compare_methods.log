@@ -1,0 +1,45 @@
+﻿K=4: kmeans + gmm done
+K=5: kmeans + gmm done
+K=6: kmeans + gmm done
+K=7: kmeans + gmm done
+ward done
+Summary (silhouette on the evaluation sample; stability from 3a / Ward refits)
+method  K  silhouette  stability  smallest  largest
+   gmm  4       0.107      0.839     0.136    0.422
+kmeans  4       0.111      0.910     0.146    0.411
+  ward  4       0.098      0.893     0.145    0.413
+   gmm  5       0.096      0.659     0.109    0.317
+kmeans  5       0.101      0.851     0.142    0.244
+  ward  5       0.088      0.722     0.100    0.317
+   gmm  6       0.092      0.695     0.047    0.305
+kmeans  6       0.106      0.979     0.095    0.237
+  ward  6       0.091      0.849     0.086    0.247
+   gmm  7       0.087      0.722     0.048    0.295
+kmeans  7       0.096      0.939     0.090    0.235
+  ward  7       0.082      0.792     0.084    0.244
+Agreement between methods (ARI on the evaluation sample)
+pair  gmm vs ward  kmeans vs gmm  kmeans vs ward   mean
+K                                                      
+4           0.818          0.881           0.796  0.832
+5           0.746          0.706           0.642  0.698
+6           0.532          0.571           0.739  0.614
+7           0.535          0.544           0.683  0.587
+HDBSCAN grid (evaluation sample; ARI computed on non-noise points)
+      space  min_cluster_size  min_samples  n_clusters  noise_share  largest_share  ARI_vs_kmeans5  ARI_vs_kmeans6
+30 features                75           10           2        0.926          0.059           0.330           0.326
+30 features                75           50           0        1.000            NaN             NaN             NaN
+30 features               150           10           2        0.926          0.059           0.330           0.326
+30 features               150           50           0        1.000            NaN             NaN             NaN
+30 features               300           10           0        1.000            NaN             NaN             NaN
+30 features               300           50           0        1.000            NaN             NaN             NaN
+30 features               750           10           0        1.000            NaN             NaN             NaN
+30 features               750           50           0        1.000            NaN             NaN             NaN
+     10 PCs                75           10           2        0.176          0.643           0.085           0.076
+     10 PCs                75           50           2        0.558          0.381           0.126           0.121
+     10 PCs               150           10           2        0.176          0.643           0.085           0.076
+     10 PCs               150           50           2        0.558          0.381           0.126           0.121
+     10 PCs               300           10           2        0.176          0.643           0.085           0.076
+     10 PCs               300           50           2        0.558          0.381           0.126           0.121
+     10 PCs               750           10           2        0.176          0.643           0.085           0.076
+     10 PCs               750           50           2        0.558          0.381           0.126           0.121
+PCA: first 10 components explain 66.7% of the variance

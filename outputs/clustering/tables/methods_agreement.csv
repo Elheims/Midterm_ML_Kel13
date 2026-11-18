@@ -1,0 +1,13 @@
+K,pair,ARI
+4,kmeans vs gmm,0.881
+4,kmeans vs ward,0.796
+4,gmm vs ward,0.818
+5,kmeans vs gmm,0.706
+5,kmeans vs ward,0.642
+5,gmm vs ward,0.746
+6,kmeans vs gmm,0.571
+6,kmeans vs ward,0.739
+6,gmm vs ward,0.532
+7,kmeans vs gmm,0.544
+7,kmeans vs ward,0.683
+7,gmm vs ward,0.535
