@@ -1,0 +1,24 @@
+,n_rows,pct
+recency_hari < 0,0,0.0
+recency_hari > 90,6655,5.546
+frekuensi_90h <= 0,6736,5.613
+belanja_90h <= 0,6736,5.613
+rata2_keranjang <= 0,0,0.0
+item_per_pesanan <= 0,0,0.0
+"porsi_kategori outside [0,1]",0,0.0
+"porsi_jam outside [0,1]",0,0.0
+"persen_* outside [0,1]",0,0.0
+"rating_beri_rata2 outside [1,5]",0,0.0
+"rasio_konversi outside [0,1]",656,0.547
+umur < 15,0,0.0
+umur > 90,0,0.0
+lama_member_bulan < 0,0,0.0
+retur_90h > frekuensi_90h,6086,5.072
+ulasan_90h > frekuensi_90h,136,0.113
+frekuensi_30h > frekuensi_90h,0,0.0
+belanja_30h > belanja_90h,101,0.084
+sesi_per_minggu < 0,0,0.0
+durasi_sesi_menit < 0,0,0.0
+jumlah_alamat < 1,0,0.0
+wishlist < 0,0,0.0
+klik_iklan_30h < 0,0,0.0
