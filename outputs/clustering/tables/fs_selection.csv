@@ -1,0 +1,65 @@
+column,decision,reason,group,weight
+rasio_konversi,drop,derived: orders / sessions (R2_all 0.998),,
+sesi_per_minggu,keep,"informative: R2_outside 0.368, eta2_max 0.239",keterlibatan,0.577
+durasi_sesi_menit,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+wishlist,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+klik_iklan_30h,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+n01,drop,"noise: R2_outside -0.002, eta2_max 0.000",,
+n03,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n06,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n07,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n08,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n09,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n10,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n13,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n14,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n15,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+n02,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+n04,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+n05,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+n11,drop,"noise: R2_outside -0.005, eta2_max 0.000",,
+n12,drop,"noise: R2_outside -0.006, eta2_max 0.000",,
+persen_voucher,keep,"informative: R2_outside 0.402, eta2_max 0.307",bayar,0.5
+persen_flash_sale,keep,"informative: R2_outside 0.337, eta2_max 0.273",bayar,0.5
+persen_paylater,keep,"informative: R2_outside 0.257, eta2_max 0.164",bayar,0.5
+persen_cod,keep,"informative: R2_outside 0.180, eta2_max 0.149",bayar,0.5
+sqrt_porsi_fashion,keep,"informative: R2_outside 0.124, eta2_max 0.108",kategori,0.316
+sqrt_porsi_elektronik,keep,"informative: R2_outside 0.093, eta2_max 0.074",kategori,0.316
+sqrt_porsi_makanan_minuman,keep,"informative: R2_outside 0.090, eta2_max 0.076",kategori,0.316
+sqrt_porsi_ibu_bayi,keep,"informative: R2_outside 0.068, eta2_max 0.044",kategori,0.316
+sqrt_porsi_voucher_digital,keep,"informative: R2_outside 0.068, eta2_max 0.058",kategori,0.316
+sqrt_porsi_kecantikan,keep,"informative: R2_outside 0.062, eta2_max 0.059",kategori,0.316
+sqrt_porsi_gadget_aksesoris,keep,"informative: R2_outside 0.053, eta2_max 0.042",kategori,0.316
+sqrt_porsi_rumah_tangga,keep,"informative: R2_outside 0.040, eta2_max 0.032",kategori,0.316
+sqrt_porsi_perabot,keep,"informative: R2_outside 0.027, eta2_max 0.027",kategori,0.316
+sqrt_porsi_pertanian,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_lainnya,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_otomotif,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_kesehatan,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_olahraga,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_hobi,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+sqrt_porsi_buku_alat_tulis,amalgamate,noise share -> summed into porsi_lain_gabungan,,
+frekuensi_90h,keep,"informative: R2_outside 0.998, eta2_max 0.344",nilai,0.5
+belanja_90h,drop,derived: frekuensi_90h x rata2_keranjang (R2_all 1.000),,
+belanja_30h,drop,"derived from 90-day columns (R2_all 1.000, rho 0.97 with belanja_90h)",,
+frekuensi_30h,drop,derived from 90-day columns (R2_all 1.000),,
+recency_hari,keep,"informative: R2_outside 0.399, eta2_max 0.233",nilai,0.5
+rata2_keranjang,keep,"informative: R2_outside 0.368, eta2_max 0.298",nilai,0.5
+item_per_pesanan,keep,"informative: R2_outside 0.156, eta2_max 0.107",nilai,0.5
+tren_frek,drop,"noise: R2_outside -0.002, eta2_max 0.000",,
+tren_belanja,drop,"noise: R2_outside -0.004, eta2_max 0.000",,
+umur,keep,"informative: R2_outside 0.332, eta2_max 0.334",profil,0.577
+lama_member_bulan,keep,"informative: R2_outside 0.240, eta2_max 0.178",profil,0.577
+perangkat_ios,keep,"iOS vs other is informative: R2_outside 0.123, eta2_max 0.125",profil,0.577
+perangkat_android,drop,redundant: android is almost 'not iOS' (rho -0.81 with perangkat_ios),,
+kota_tier,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+jumlah_alamat,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+perangkat_web,drop,"noise (R2_outside -0.003, eta2_max 0.004); created a fake cluster in phase 3b",,
+ulasan_90h,keep,"informative: R2_outside 0.553, eta2_max 0.298",keterlibatan,0.577
+retur_90h,keep,"informative: R2_outside 0.163, eta2_max 0.120",keterlibatan,0.577
+rating_beri_rata2,drop,"noise: R2_outside -0.003, eta2_max 0.000",,
+sqrt_porsi_jam_malam,keep,"informative: R2_outside 0.200, eta2_max 0.181",waktu,0.5
+sqrt_porsi_jam_pagi,keep,"informative: R2_outside 0.118, eta2_max 0.104",waktu,0.5
+sqrt_porsi_jam_siang,keep,"informative: R2_outside 0.044, eta2_max 0.043",waktu,0.5
+sqrt_porsi_jam_sore,keep,"informative: R2_outside 0.030, eta2_max 0.032",waktu,0.5
+porsi_lain_gabungan,keep,sum of the 7 amalgamated shares,kategori,0.316

@@ -1,0 +1,153 @@
+﻿  test 1: 1/63 recency_hari
+  test 1: 2/63 frekuensi_90h
+  test 1: 3/63 belanja_90h
+  test 1: 4/63 rata2_keranjang
+  test 1: 5/63 item_per_pesanan
+  test 1: 6/63 persen_voucher
+  test 1: 7/63 persen_flash_sale
+  test 1: 8/63 persen_paylater
+  test 1: 9/63 persen_cod
+  test 1: 10/63 retur_90h
+  test 1: 11/63 rating_beri_rata2
+  test 1: 12/63 ulasan_90h
+  test 1: 13/63 sesi_per_minggu
+  test 1: 14/63 durasi_sesi_menit
+  test 1: 15/63 rasio_konversi
+  test 1: 16/63 lama_member_bulan
+  test 1: 17/63 umur
+  test 1: 18/63 kota_tier
+  test 1: 19/63 jumlah_alamat
+  test 1: 20/63 wishlist
+  test 1: 21/63 klik_iklan_30h
+  test 1: 22/63 belanja_30h
+  test 1: 23/63 frekuensi_30h
+  test 1: 24/63 n01
+  test 1: 25/63 n02
+  test 1: 26/63 n03
+  test 1: 27/63 n04
+  test 1: 28/63 n05
+  test 1: 29/63 n06
+  test 1: 30/63 n07
+  test 1: 31/63 n08
+  test 1: 32/63 n09
+  test 1: 33/63 n10
+  test 1: 34/63 n11
+  test 1: 35/63 n12
+  test 1: 36/63 n13
+  test 1: 37/63 n14
+  test 1: 38/63 n15
+  test 1: 39/63 sqrt_porsi_fashion
+  test 1: 40/63 sqrt_porsi_elektronik
+  test 1: 41/63 sqrt_porsi_kecantikan
+  test 1: 42/63 sqrt_porsi_rumah_tangga
+  test 1: 43/63 sqrt_porsi_makanan_minuman
+  test 1: 44/63 sqrt_porsi_ibu_bayi
+  test 1: 45/63 sqrt_porsi_olahraga
+  test 1: 46/63 sqrt_porsi_hobi
+  test 1: 47/63 sqrt_porsi_otomotif
+  test 1: 48/63 sqrt_porsi_kesehatan
+  test 1: 49/63 sqrt_porsi_buku_alat_tulis
+  test 1: 50/63 sqrt_porsi_voucher_digital
+  test 1: 51/63 sqrt_porsi_gadget_aksesoris
+  test 1: 52/63 sqrt_porsi_perabot
+  test 1: 53/63 sqrt_porsi_pertanian
+  test 1: 54/63 sqrt_porsi_lainnya
+  test 1: 55/63 sqrt_porsi_jam_pagi
+  test 1: 56/63 sqrt_porsi_jam_siang
+  test 1: 57/63 sqrt_porsi_jam_sore
+  test 1: 58/63 sqrt_porsi_jam_malam
+  test 1: 59/63 perangkat_android
+  test 1: 60/63 perangkat_ios
+  test 1: 61/63 perangkat_web
+  test 1: 62/63 tren_frek
+  test 1: 63/63 tren_belanja
+  test 2: K=4 done
+  test 2: K=6 done
+  test 2: K=8 done
+  test 2: K=10 done
+
+Test 1 + 2 per column
+                                    group  R2_outside  R2_all  eta2_mean  eta2_max
+column                                                                            
+rasio_konversi                  aktivitas       0.700   0.998      0.339     0.371
+sesi_per_minggu                 aktivitas       0.368   0.953      0.159     0.239
+durasi_sesi_menit               aktivitas      -0.004  -0.004      0.000     0.000
+wishlist                        aktivitas      -0.004  -0.005      0.000     0.000
+klik_iklan_30h                  aktivitas      -0.004  -0.004      0.000     0.000
+n01                                  anon      -0.002  -0.002      0.000     0.000
+n03                                  anon      -0.003  -0.004      0.000     0.000
+n06                                  anon      -0.003  -0.004      0.000     0.000
+n07                                  anon      -0.003  -0.003      0.000     0.000
+n08                                  anon      -0.003  -0.002      0.000     0.000
+n09                                  anon      -0.003  -0.002      0.000     0.000
+n10                                  anon      -0.003  -0.003      0.000     0.000
+n13                                  anon      -0.003  -0.003      0.000     0.000
+n14                                  anon      -0.003  -0.002      0.000     0.000
+n15                                  anon      -0.003  -0.003      0.000     0.000
+n02                                  anon      -0.004  -0.006      0.000     0.000
+n04                                  anon      -0.004  -0.004      0.000     0.000
+n05                                  anon      -0.004  -0.006      0.000     0.000
+n11                                  anon      -0.005  -0.006      0.000     0.000
+n12                                  anon      -0.006  -0.004      0.000     0.000
+persen_voucher                      bayar       0.402   0.434      0.279     0.307
+persen_flash_sale                   bayar       0.337   0.376      0.260     0.273
+persen_paylater                     bayar       0.257   0.288      0.098     0.164
+persen_cod                          bayar       0.180   0.186      0.114     0.149
+sqrt_porsi_fashion               kategori       0.124     NaN      0.103     0.108
+sqrt_porsi_elektronik            kategori       0.093     NaN      0.046     0.074
+sqrt_porsi_makanan_minuman       kategori       0.090     NaN      0.068     0.076
+sqrt_porsi_ibu_bayi              kategori       0.068     NaN      0.040     0.044
+sqrt_porsi_voucher_digital       kategori       0.068     NaN      0.044     0.058
+sqrt_porsi_kecantikan            kategori       0.062     NaN      0.057     0.059
+sqrt_porsi_gadget_aksesoris      kategori       0.053     NaN      0.019     0.042
+sqrt_porsi_rumah_tangga          kategori       0.040     NaN      0.027     0.032
+sqrt_porsi_perabot               kategori       0.027     NaN      0.017     0.027
+sqrt_porsi_pertanian             kategori       0.014     NaN      0.005     0.008
+sqrt_porsi_lainnya               kategori       0.004     NaN      0.007     0.007
+sqrt_porsi_otomotif              kategori       0.003     NaN      0.005     0.006
+sqrt_porsi_kesehatan             kategori       0.003     NaN      0.006     0.007
+sqrt_porsi_olahraga              kategori       0.001     NaN      0.006     0.007
+sqrt_porsi_hobi                  kategori       0.001     NaN      0.006     0.007
+sqrt_porsi_buku_alat_tulis       kategori       0.001     NaN      0.005     0.006
+frekuensi_90h                       nilai       0.998   0.999      0.240     0.344
+belanja_90h                         nilai       0.964   1.000      0.120     0.183
+belanja_30h                         nilai       0.948   1.000      0.125     0.190
+frekuensi_30h                       nilai       0.759   1.000      0.188     0.272
+recency_hari                        nilai       0.399   0.410      0.162     0.233
+rata2_keranjang                     nilai       0.368   0.989      0.234     0.298
+item_per_pesanan                    nilai       0.156   0.172      0.082     0.107
+tren_frek                           nilai      -0.002   0.999      0.000     0.000
+tren_belanja                        nilai      -0.004   0.983      0.000     0.000
+umur                               profil       0.332   0.340      0.321     0.334
+lama_member_bulan                  profil       0.240   0.249      0.117     0.178
+perangkat_ios                      profil       0.123   1.000      0.100     0.125
+perangkat_android                  profil       0.078   1.000      0.065     0.082
+kota_tier                          profil      -0.003  -0.003      0.000     0.000
+jumlah_alamat                      profil      -0.003  -0.003      0.000     0.000
+perangkat_web                      profil      -0.003   1.000      0.004     0.004
+ulasan_90h                   ulasan_retur       0.553   0.554      0.254     0.298
+retur_90h                    ulasan_retur       0.163   0.165      0.082     0.120
+rating_beri_rata2            ulasan_retur      -0.003  -0.003      0.000     0.000
+sqrt_porsi_jam_malam                waktu       0.200     NaN      0.173     0.181
+sqrt_porsi_jam_pagi                 waktu       0.118     NaN      0.095     0.104
+sqrt_porsi_jam_siang                waktu       0.044     NaN      0.038     0.043
+sqrt_porsi_jam_sore                 waktu       0.030     NaN      0.025     0.032
+
+per group (mean):
+              R2_outside  eta2_mean
+group                              
+anon              -0.003      0.000
+kategori           0.041      0.029
+waktu              0.098      0.083
+profil             0.109      0.087
+aktivitas          0.211      0.100
+ulasan_retur       0.238      0.112
+bayar              0.294      0.188
+nilai              0.510      0.128
+
+Test 3: |Spearman rho| >= 0.8
+          level_0       level_1       rho
+      belanja_90h   belanja_30h  0.971633
+    frekuensi_90h frekuensi_30h  0.868242
+perangkat_android perangkat_ios -0.813069
+    frekuensi_90h   belanja_90h  0.809253
