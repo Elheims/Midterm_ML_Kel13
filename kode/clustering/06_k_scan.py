@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
+from sklearn import config_context
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, silhouette_score
 from sklearn.mixture import GaussianMixture
@@ -33,6 +34,7 @@ pd.set_option("display.width", 200)
 
 KS = range(2, 16)
 POOL, SIL_N, PAIRS = 30_000, 10_000, 5
+SIL_MEMORY_MB = 128  # distance matrix in row blocks of this size: same silhouette, much less memory per job
 
 sel = pd.read_csv(TAB / "fs_selection.csv", index_col="column")
 weights = sel[sel.decision == "keep"].weight
@@ -54,6 +56,12 @@ def representations():
     return reps
 
 
+def silhouette(X, labels):
+    """silhouette_score with a memory cap (8 parallel jobs x a full 10,000 x 10,000 matrix can run out of RAM)."""
+    with config_context(working_memory=SIL_MEMORY_MB):
+        return silhouette_score(X, labels)
+
+
 def fit(method, K, X, seed):
     if method == "kmeans":
         return KMeans(K, n_init=5, random_state=seed).fit(X)
@@ -65,7 +73,7 @@ def evaluate(rep_name, X, method, K):
     with threadpool_limits(2):
         main = fit(method, K, X, SEED)
         labels = main.predict(X)
-        sil = silhouette_score(X[:SIL_N], labels[:SIL_N])
+        sil = silhouette(X[:SIL_N], labels[:SIL_N])
         bic = main.bic(X) if method == "gmm" else np.nan
         rng = np.random.default_rng(SEED + K)
         aris = []

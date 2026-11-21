@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score
 from sklearn.mixture import GaussianMixture
 from threadpoolctl import threadpool_limits
 
@@ -44,7 +44,7 @@ def evaluate(X, K, reg):
             la = fit(K, X[a], SEED + 100 + 2 * p, reg).predict(X)
             lb = fit(K, X[b], SEED + 101 + 2 * p, reg).predict(X)
             aris.append(adjusted_rand_score(la, lb))
-    return {"reg_covar": reg, "K": K, "bic": main.bic(X), "silhouette": silhouette_score(X[:SIL_N], labels[:SIL_N]),
+    return {"reg_covar": reg, "K": K, "bic": main.bic(X), "silhouette": scan.silhouette(X[:SIL_N], labels[:SIL_N]),
             "stab_mean": np.mean(aris), "stab_sd": np.std(aris),
             "smallest_cluster": (np.bincount(labels, minlength=K) / len(labels)).min()}
 

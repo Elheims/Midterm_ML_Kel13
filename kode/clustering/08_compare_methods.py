@@ -26,7 +26,7 @@ from joblib import Parallel, delayed
 from scipy.cluster.hierarchy import fcluster, linkage
 from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.decomposition import PCA
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score
 from sklearn.mixture import GaussianMixture
 from threadpoolctl import threadpool_limits
 
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     g_scan = pd.read_csv(TAB / "gmm_regcovar.csv").query("reg_covar == @REG").set_index("K")
     for (m, K), lab in labels.items():
         stab = {"kmeans": k_scan.stab_mean.get(K), "gmm": g_scan.stab_mean.get(K), "ward": np.mean(ward_stab[K])}[m]
-        rows.append({"method": m, "K": K, "silhouette": silhouette_score(XS, lab), "stability": stab,
+        rows.append({"method": m, "K": K, "silhouette": scan.silhouette(XS, lab), "stability": stab,
                      "smallest": sizes[(m, K)].min(), "largest": sizes[(m, K)].max()})
     summary = pd.DataFrame(rows).round(3).sort_values(["K", "method"])
     print("\nSummary (silhouette on the evaluation sample; stability from 3a / Ward refits)")
