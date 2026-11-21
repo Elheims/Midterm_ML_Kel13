@@ -1,10 +1,13 @@
 """Shared paths and seeds for every task. Import this instead of hard-coding paths."""
+import os
 from pathlib import Path
 
 SEED = 42  # global seed; report it in laporan
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_RAW = ROOT / "data" / "raw"
+# Lecturer's data folder (holds clustering.csv.gz etc.): env DATA_DIR if set (same variable as the
+# classification code), else data/raw. Intermediate files always go to data/interim and data/processed.
+DATA_RAW = Path(os.environ["DATA_DIR"]) if os.environ.get("DATA_DIR") else ROOT / "data" / "raw"
 DATA_INTERIM = ROOT / "data" / "interim"
 DATA_PROCESSED = ROOT / "data" / "processed"
 OUTPUTS = ROOT / "outputs"

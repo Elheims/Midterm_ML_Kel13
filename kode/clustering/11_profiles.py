@@ -146,7 +146,7 @@ def main():
     F = pd.read_parquet(scan.DATA_PROCESSED / "clustering_features_sqrt.parquet")
     X = F.to_numpy() * scan.weights[F.columns].to_numpy()
     lab = KMeans(K, n_init=10, random_state=SEED).fit_predict(X)
-    raw = pd.read_csv(scan.DATA_PROCESSED.parent / "raw" / "clustering.csv.gz", index_col="id_pelanggan").loc[F.index]
+    raw = pd.read_csv(scan.DATA_RAW / "clustering.csv.gz", index_col="id_pelanggan").loc[F.index]
     bots = pd.read_csv(scan.DATA_PROCESSED / "clustering_anomalies.csv").id_pelanggan
     assert not raw.index.isin(bots).any(), "bots must not be part of the profiles"
 

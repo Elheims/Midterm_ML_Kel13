@@ -26,7 +26,7 @@ from sklearn.mixture import GaussianMixture
 from threadpoolctl import threadpool_limits
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common.config import DATA_PROCESSED, OUTPUTS, SEED  # noqa: E402
+from common.config import DATA_PROCESSED, DATA_RAW, OUTPUTS, SEED  # noqa: E402
 
 TAB = OUTPUTS / "clustering" / "tables"
 pd.set_option("display.width", 200)

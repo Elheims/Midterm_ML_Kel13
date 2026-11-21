@@ -48,7 +48,7 @@ def titled(fig, title, subtitle):
 F = pd.read_parquet(scan.DATA_PROCESSED / "clustering_features_sqrt.parquet")
 X = F.to_numpy() * scan.weights[F.columns].to_numpy()
 d1 = KMeans(6, n_init=10, random_state=SEED).fit(X).transform(X).min(axis=1)
-raw = pd.read_csv(scan.DATA_PROCESSED.parent / "raw" / "clustering.csv.gz", index_col="id_pelanggan")
+raw = pd.read_csv(scan.DATA_RAW / "clustering.csv.gz", index_col="id_pelanggan")
 bots = pd.read_csv(scan.DATA_PROCESSED / "clustering_bots.csv").id_pelanggan
 
 # ---------------------------------------------------------------- 1. bots

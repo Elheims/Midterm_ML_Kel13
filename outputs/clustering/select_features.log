@@ -1,0 +1,16 @@
+category shares: kept 9, amalgamated 7 -> porsi_lain_gabungan (median 0.217, zero in 2 rows)
+
+sqrt: 118,200 customers x 28 features; weighted variance per group: {'bayar': 1.0, 'kategori': 1.0, 'keterlibatan': 1.0, 'nilai': 1.0, 'profil': 1.0, 'waktu': 1.0}
+
+clr: 118,200 customers x 28 features; weighted variance per group: {'bayar': 1.0, 'kategori': 1.0, 'keterlibatan': 1.0, 'nilai': 1.0, 'profil': 1.0, 'waktu': 1.0}
+
+decisions: {'drop': 29, 'keep': 28, 'amalgamate': 7}
+
+final features per group (weight = 1/sqrt(n)):
+               n  weight
+nilai          4   0.500
+kategori      10   0.316
+waktu          4   0.500
+bayar          4   0.500
+keterlibatan   3   0.577
+profil         3   0.577
