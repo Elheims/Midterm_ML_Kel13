@@ -23,7 +23,7 @@ export DATA_DIR=/path/ke/data_uts_ml          # Windows PowerShell: $env:DATA_DI
 
 | Mode | Isi | Waktu (CPU 16 thread, tanpa GPU) |
 |---|---|---|
-| penuh | semua tahap di tabel bawah | sekitar 45–60 menit |
+| penuh | semua tahap di tabel bawah | sekitar 65 menit (06 dan 07 masing-masing 25–35 menit) |
 | `--quick` | 03, 04, 05, 10, 11, 12 | sekitar 3 menit |
 
 Kedua mode mulai dari data mentah; mode cepat tidak memakai tabel yang tersimpan. Setiap skrip dijalankan

@@ -1,6 +1,6 @@
 """Task 3 (clustering): rerun every stage from the lecturer's raw data, in order.
 
-  python kode/clustering/run_all.py           full run: every table, figure and cluster.csv (about 45-60 minutes)
+  python kode/clustering/run_all.py           full run: every table, figure and cluster.csv (about 65 minutes)
   python kode/clustering/run_all.py --quick   only the stages cluster.csv needs (about 3 minutes)
 
 Run from any folder with the Task 3 environment (kode/clustering/requirements.txt, Python 3.11).
