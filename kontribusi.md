@@ -9,7 +9,7 @@ Bagian bertanda **[ISI]** harus dilengkapi anggota yang bersangkutan sebelum dea
 | --- | --- | --- |
 | Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, bagian Task 2 di `kode/README.md` | [ISI: tautan PR] |
 | Alifia | Task 1 (regresi) | [ISI: tautan PR] |
-| Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [ISI: tautan PR] |
+| Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [#2](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/2), [#3](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/3) |
 
 Peran Alifia baru berisi nama task dari informasi Sandy; rincian file yang dikerjakan dan pembagian penulisan
 `laporan.pdf` perlu ditambahkan oleh yang bersangkutan.
