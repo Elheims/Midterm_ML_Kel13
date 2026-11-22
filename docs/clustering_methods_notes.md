@@ -175,3 +175,15 @@ almost no spread, which the likelihood rewards. K-Means and Ward do not use a li
 
 Limits to state in the report: silhouette is low (0.106), so the segments overlap; GMM agrees only partly at K = 6
 (ARI 0.571) because of the 0/1 iOS column.
+
+## Update 22 Nov: numbers for the report
+
+- `08_compare_methods.py` now saves `methods_diagnostic.csv` (all customers): where each K-Means K = 6 cluster goes at
+  K = 4 and in GMM K = 6, and where each GMM K = 6 cluster goes in K-Means. It reproduces the exploratory numbers above:
+  dormant, active loyal and premium stay whole at K = 4 (99.3-99.8%); promo (98.4%), paylater (97.2%) and new (83.9%)
+  merge into one K = 4 cluster (41.1%); GMM cluster 3 (13.7%) stands out on iOS (+1.67) and matches no K-Means segment
+  (at most 32.5%); 84.1% of paylater and 83.0% of promo customers share one GMM cluster (30.5%).
+- The HDBSCAN space label in `hdbscan_grid.csv` said "30 features" (left over from v1); it now follows the feature
+  count ("28 features"). All other tables of 08 are byte-identical after the rerun.
+- The v1 statements in the first half of this file (K-Means stability 0.832 at K = 6, BIC 649.6k at K = 6, v1 method
+  table) are outdated; the report uses the v2 numbers only.

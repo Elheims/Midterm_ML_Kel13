@@ -1,48 +1,27 @@
-"""Task 3, phase 5 (part g): figures of the anomaly evidence.
+"""Task 3, part g: figures of the anomaly evidence (Indonesian, no titles; see figstyle.py).
 
-  anomaly_1_bots.png       : bots against all other customers on the three columns of the bot rule
-  anomaly_2_distance.png   : distance to the nearest segment centre (is there a separate outlier group?)
-  anomaly_3_detectors.png  : do three outlier detectors flag the same customers?
-  anomaly_4_ari_cost.png   : simulated ARI lost when normal customers are labelled -1
+  clustering_anomali_bot.png        (report)   : bots against all other customers on the columns of the bot rule
+  clustering_anomali_jarak.png      (appendix) : distance to the nearest segment centre (a separate outlier group?)
+  clustering_anomali_detektor.png   (appendix) : do three outlier detectors flag the same customers?
+  clustering_anomali_biaya_ari.png  (appendix) : simulated ARI lost when normal customers are labelled -1
 
-Figures 3 and 4 read the tables written by 10_anomalies.py, so run that script first.
-
+The last two read tables written by 10_anomalies.py, so run that script first.
 Run:  .venv/Scripts/python.exe kode/clustering/fig_anomaly_evidence.py   (under a minute)
 """
 import importlib
 import sys
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from sklearn.cluster import KMeans  # noqa: E402
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import figstyle as fs  # noqa: E402
+from figstyle import plt  # noqa: E402
+
 scan = importlib.import_module("06_k_scan")
 SEED = scan.SEED
-OUT = scan.OUTPUTS / "clustering" / "figures"
-OUT.mkdir(parents=True, exist_ok=True)
-
-SURFACE, INK, INK2, GRID, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#e6e5e0", "#b9b8b1"
-BLUE, ORANGE = "#2a78d6", "#eb6834"
-DASH = (0, (4, 3))
-plt.rcParams.update({
-    "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
-    "font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2,
-    "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True,
-    "xtick.major.size": 0, "ytick.major.size": 0, "xtick.minor.size": 0, "ytick.minor.size": 0,
-})
-
-
-def titled(fig, title, subtitle):
-    fig.text(0.015, 0.975, title, fontsize=13, fontweight="bold", va="top")
-    fig.text(0.015, 0.915, subtitle, fontsize=9.5, color=INK2, va="top")
-
 
 # ---------------------------------------------------------------- data
 F = pd.read_parquet(scan.DATA_PROCESSED / "clustering_features_sqrt.parquet")
@@ -59,89 +38,90 @@ n_high = (raw[B] > limit).sum(axis=1)
 single = n_high.index[n_high == 1]
 rest = raw.index.difference(pd.Index(bots)).difference(single)
 rest = np.random.default_rng(SEED).choice(rest, 20_000, replace=False)
-fig, axes = plt.subplots(1, 2, figsize=(10, 4.7))
-for ax, (col, name) in zip(axes, [("klik_iklan_30h", "Ad clicks in 30 days + 1"), ("wishlist", "Wishlist items + 1")]):
-    ax.scatter(raw.loc[rest, "sesi_per_minggu"], raw.loc[rest, col] + 1, s=4, color=MUTED, alpha=0.35,
-               linewidths=0, rasterized=True, label="Other customers (20,000 shown)")
-    ax.scatter(raw.loc[bots, "sesi_per_minggu"], raw.loc[bots, col] + 1, s=7, color=BLUE, alpha=0.55,
-               linewidths=0, rasterized=True, label="Bots (1,800)")
-    ax.scatter(raw.loc[single, "sesi_per_minggu"], raw.loc[single, col] + 1, s=16, color=ORANGE,
-               edgecolors=SURFACE, linewidths=0.5, label=f"Extreme on one column only ({len(single)})")
-    ax.axvline(limit["sesi_per_minggu"], color=INK2, lw=0.8, ls=DASH)
-    ax.axhline(limit[col] + 1, color=INK2, lw=0.8, ls=DASH)
+fig, axes = plt.subplots(1, 2, figsize=(fs.WIDTH, 2.9))
+for ax, (col, name) in zip(axes, [("klik_iklan_30h", "Klik iklan 30 hari + 1"), ("wishlist", "Barang wishlist + 1")]):
+    ax.scatter(raw.loc[rest, "sesi_per_minggu"], raw.loc[rest, col] + 1, s=2.5, color=fs.LIGHT_GREY, alpha=0.4,
+               linewidths=0, rasterized=True, label=f"Pelanggan lain ({fs.num(len(rest))} ditampilkan)")
+    ax.scatter(raw.loc[bots, "sesi_per_minggu"], raw.loc[bots, col] + 1, s=4, color=fs.BLUE, alpha=0.55,
+               linewidths=0, rasterized=True, label=f"Bot ({fs.num(len(bots))})")
+    ax.scatter(raw.loc[single, "sesi_per_minggu"], raw.loc[single, col] + 1, s=12, color=fs.ORANGE,
+               edgecolors=fs.SURFACE, linewidths=0.5, label=f"Ekstrem di satu kolom saja ({fs.num(len(single))})")
+    ax.axvline(limit["sesi_per_minggu"], color=fs.INK2, lw=0.8, ls=fs.DASH)
+    ax.axhline(limit[col] + 1, color=fs.INK2, lw=0.8, ls=fs.DASH)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("Sessions per week")
+    ax.set_xlabel("Sesi per minggu")
     ax.set_ylabel(name)
 handles, labels = axes[0].get_legend_handles_labels()
-leg = fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, markerscale=2)
+leg = fig.legend(handles, labels, loc="lower center", ncol=3, markerscale=2.5, fontsize=8, handletextpad=0.3)
 for h in leg.legend_handles:
     h.set_alpha(1)
-titled(fig, "The 1,800 bots form their own group",
-       "Dashed lines: robust z = 10, the rule used to find bots. A bot passes it on all three columns.")
-fig.subplots_adjust(left=0.07, right=0.985, top=0.84, bottom=0.2, wspace=0.2)
-fig.savefig(OUT / "anomaly_1_bots.png", dpi=200)
-plt.close(fig)
+fig.subplots_adjust(left=0.08, right=0.99, top=0.97, bottom=0.27, wspace=0.25)
+fs.save(fig, "anomali_bot")
 
 # ---------------------------------------------------------------- 2. distance
-fig, ax = plt.subplots(figsize=(10, 4.4))
-ax.hist(d1, bins=110, color=BLUE, linewidth=0)
+fig, ax = plt.subplots(figsize=(fs.WIDTH, 2.6))
+ax.hist(d1, bins=110, color=fs.BLUE, linewidth=0)
 ax.set_yscale("log")
 ax.set_ylim(0.7, 30_000)
-ax.set_xlim(right=3.75)
-ax.set_xlabel("Distance to the nearest segment centre")
-ax.set_ylabel("Customers (log scale)")
+ax.set_xlim(right=3.8)
+ax.set_xlabel("Jarak ke pusat segmen terdekat")
+ax.set_ylabel("Pelanggan (skala log)")
+fs.axis_format(ax, "x", dec=1)
 ax.grid(axis="x", visible=False)
-for q, name, y in [(0.99, "99%", 9_000), (0.999, "99.9%", 2_500), (1.0, "farthest", 700)]:
+for q, name, y in [(0.99, "P99", 9_000), (0.999, "P99,9", 2_500), (1.0, "terjauh", 700)]:
     v = np.quantile(d1, q)
-    ax.axvline(v, color=INK2, lw=0.8, ls=DASH)
-    ax.text(v + 0.012, y, f"{name}: {v:.2f}", color=INK2, fontsize=9)
-titled(fig, "Beyond the bots, no separate outlier group appears",
-       "118,200 customers, bots excluded. The count falls steadily toward the farthest customer, with no second bump.")
-fig.subplots_adjust(left=0.08, right=0.985, top=0.83, bottom=0.14)
-fig.savefig(OUT / "anomaly_2_distance.png", dpi=200)
-plt.close(fig)
+    ax.axvline(v, color=fs.INK2, lw=0.8, ls=fs.DASH)
+    ax.text(v + 0.012, y, f"{name}: {fs.num(v, 2)}", color=fs.INK2, fontsize=8,
+            bbox=dict(facecolor=fs.SURFACE, edgecolor="none", pad=1))
+fig.subplots_adjust(left=0.1, right=0.99, top=0.96, bottom=0.18)
+fs.save(fig, "anomali_jarak")
 
 # ---------------------------------------------------------------- 3. detectors
 det = pd.read_csv(scan.TAB / "anomaly_detectors.csv")
-vals = {"Distance vs Isolation Forest": det.distance_vs_isolation_forest.tolist(),
-        "Distance vs LOF (30,000 customers)": det.distance_vs_lof_30k.tolist()}
-fig, ax = plt.subplots(figsize=(10, 4.4))
+vals = {"Jarak vs Isolation Forest": det.distance_vs_isolation_forest.tolist(),
+        "Jarak vs LOF (30.000 pelanggan)": det.distance_vs_lof_30k.tolist()}
+fig, ax = plt.subplots(figsize=(fs.WIDTH, 2.6))
 w = 0.34
-for i, ((name, v), col) in enumerate(zip(vals.items(), [BLUE, ORANGE])):
+for i, ((name, v), col) in enumerate(zip(vals.items(), [fs.BLUE, fs.ORANGE])):
     pos = np.arange(3) + (i - 0.5) * (w + 0.02)
     ax.bar(pos, v, w, color=col, label=name)
     for p, y in zip(pos, v):
-        ax.text(p, y + 0.02, f"{y:.2f}", ha="center", fontsize=9.5, color=INK)
-ax.axhline(1, color=INK2, lw=0.8, ls=DASH)
-ax.text(2.54, 0.97, "1.00 = same customers", ha="right", va="top", fontsize=9, color=INK2)
-ax.set_xticks(range(3), ["Top 0.1% most unusual", "Top 0.5%", "Top 1%"])
+        ax.text(p, y + 0.02, fs.num(y, 2), ha="center", fontsize=8, color=fs.INK)
+ax.axhline(1, color=fs.INK2, lw=0.8, ls=fs.DASH)
+ax.text(2.54, 0.97, "1,00 = pelanggan yang sama", ha="right", va="top", fontsize=8, color=fs.INK2)
+ax.set_xticks(range(3), [f"{fs.pct(s, 1)} paling tidak biasa" for s in det.top_share])
 ax.set_ylim(0, 1.05)
 ax.set_xlim(-0.56, 2.56)
-ax.set_ylabel("Overlap of flagged customers (Jaccard)")
+ax.set_ylabel("Irisan pelanggan yang ditandai\n(Jaccard)")
+fs.axis_format(ax, "y", dec=1)
 ax.grid(axis="x", visible=False)
-ax.legend(frameon=True, facecolor=SURFACE, edgecolor="none", framealpha=1, loc="upper left", bbox_to_anchor=(0, 0.93))
-titled(fig, "Three detectors flag mostly different customers",
-       "A real outlier group should be flagged by all three, which would push the bars toward 1.")
-fig.subplots_adjust(left=0.08, right=0.985, top=0.83, bottom=0.1)
-fig.savefig(OUT / "anomaly_3_detectors.png", dpi=200)
-plt.close(fig)
+ax.legend(loc="upper left", bbox_to_anchor=(0, 0.9), fontsize=8)
+fig.subplots_adjust(left=0.11, right=0.99, top=0.96, bottom=0.12)
+fs.save(fig, "anomali_detektor")
 
-# ---------------------------------------------------------------- 4. cost
+# ---------------------------------------------------------------- 4. ARI cost
+LABELS = {  # option in anomaly_ari_cost.csv -> Indonesian label
+    "A. Bots only": "A. Hanya bot",
+    "Bots + 118 farthest (0.1%)": "Bot + 118 terjauh (0,1%)",
+    "B. Bots + 317 farthest in segment (z > 3)": "B. Bot + 317 terjauh di segmennya (z > 3)",
+    "Bots + 591 farthest (0.5%)": "Bot + 591 terjauh (0,5%)",
+    "Bots + 1,182 farthest (1%)": "Bot + 1.182 terjauh (1%)",
+    "Bots + 2,364 farthest (2%)": "Bot + 2.364 terjauh (2%)",
+    "C. Bots + 13,346 boundary customers": "C. Bot + 13.346 pelanggan di perbatasan",
+}
 cost = pd.read_csv(scan.TAB / "anomaly_ari_cost.csv")
-rows = list(zip(cost.option, cost.ari_lost, cost.main))
-fig, ax = plt.subplots(figsize=(10, 4.4))
-y = np.arange(len(rows))[::-1]
-ax.barh(y, [r[1] for r in rows], 0.62, color=[BLUE if r[2] else MUTED for r in rows])
-for yy, r in zip(y, rows):
-    ax.text(r[1] + 0.002, yy, f"{r[1]:.4f}", va="center", fontsize=9.5, color=INK)
-ax.set_yticks(y, [r[0] for r in rows])
+assert set(cost.option) == set(LABELS), "options in anomaly_ari_cost.csv changed; update LABELS"
+fig, ax = plt.subplots(figsize=(fs.WIDTH, 2.6))
+y = np.arange(len(cost))[::-1]
+ax.barh(y, cost.ari_lost, 0.62, color=[fs.BLUE if m else fs.LIGHT_GREY for m in cost.main])
+for yy, v in zip(y, cost.ari_lost):
+    ax.text(v + 0.002, yy, fs.num(v, 4), va="center", fontsize=8, color=fs.INK)
+ax.set_yticks(y, [LABELS[o] for o in cost.option], fontsize=8)
 ax.set_xlim(0, 0.185)
-ax.set_xlabel("ARI lost (simulation)")
+ax.set_xticks(np.arange(0, 0.19, 0.05))
+ax.set_xlabel("ARI yang hilang (simulasi)")
+fs.axis_format(ax, "x", dec=2)
 ax.grid(axis="y", visible=False)
-titled(fig, "Each normal customer labelled -1 costs ARI",
-       "Simulation: K-Means labels are treated as the truth, and -1 counts as one extra group. Blue: options A, B and C.")
-fig.subplots_adjust(left=0.33, right=0.985, top=0.83, bottom=0.14)
-fig.savefig(OUT / "anomaly_4_ari_cost.png", dpi=200)
-plt.close(fig)
-print("saved to", OUT)
+fig.subplots_adjust(left=0.37, right=0.99, top=0.97, bottom=0.17)
+fs.save(fig, "anomali_biaya_ari")

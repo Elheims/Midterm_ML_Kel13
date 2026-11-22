@@ -38,6 +38,7 @@ STAGES = [
     ("10_anomalies.py", "anomalies", "g", True),
     ("11_profiles.py", "profiles", "f", True),
     ("12_cluster_csv.py", "cluster_csv", "file", True),
+    ("13_report_figures.py", "report_figures", "figures", False),
     ("fig_anomaly_evidence.py", "fig_anomaly", "figures", False),
 ]
 

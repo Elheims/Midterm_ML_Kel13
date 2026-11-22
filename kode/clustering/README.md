@@ -49,9 +49,11 @@ Urutan tetap, karena setiap tahap membaca file dari tahap sebelumnya. Tabel ada 
 | `10_anomalies.py` | g | anomali (bot) untuk label −1 | `anomaly_*.csv` |
 | `11_profiles.py` | f | nama segmen, profil, dan aksi pemasaran | `profile_*.csv` |
 | `12_cluster_csv.py` | – | tulis dan cek `cluster.csv` | `cluster.csv` |
-| `fig_anomaly_evidence.py` | g | gambar bukti anomali | `outputs/clustering/figures/` |
+| `13_report_figures.py` | c, d, f | gambar pemilihan K, profil segmen, porsi pendapatan | `laporan/figures/clustering_*.png` |
+| `fig_anomaly_evidence.py` | g | gambar bukti anomali | `laporan/figures/clustering_anomali_*.png` |
 
-`coda.py` berisi fungsi bantu untuk data porsi (dipakai oleh 03 dan 05). `00_explore.ipynb` hanya untuk
+`coda.py` berisi fungsi bantu untuk data porsi (dipakai oleh 03 dan 05). `figstyle.py` mengatur gaya
+gambar laporan (bahasa Indonesia, desimal koma, palet yang sama untuk semua gambar). `00_explore.ipynb` hanya untuk
 melihat data dan tidak dijalankan oleh `run_all.py`.
 
 ## Model final

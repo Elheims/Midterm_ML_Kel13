@@ -1,7 +1,8 @@
 # Task 3: Anomalies (phase 5, part g)
 
 Script: `kode/clustering/10_anomalies.py` (log `outputs/clustering/anomalies.log`; tables `anomaly_*.csv`).
-Figures: `kode/clustering/fig_anomaly_evidence.py` (`outputs/clustering/figures/anomaly_1..4_*.png`).
+Figures: `kode/clustering/fig_anomaly_evidence.py` (`laporan/figures/clustering_anomali_*.png`, Indonesian, redone
+on 21 Nov; the English `outputs/clustering/figures/anomaly_1..4_*.png` were removed).
 Output: `data/processed/clustering_anomalies.csv` (`id_pelanggan`, `reason`), used for `cluster.csv` in phase 7.
 
 ## Decision (approved by member 1, 18 Nov)
@@ -49,6 +50,7 @@ The purchases of bots look like those of other customers; only their activity in
 | Extreme on one rule column | 85 | Normal session length (8.11 min), normal wishlist and ad clicks; mostly new members who browse a lot | Cluster 3, new and browsing (76.5%) |
 | Very high conversion | 1,173 | Heavy buyers: median 40 orders in 90 days | Cluster 1, active loyal (68.6%) |
 | No order in 90 days | 6,647 | Real low-activity customers (phase 1 test) | Cluster 0, dormant (77.2%) |
+| More returns than orders (added 22 Nov) | 5,997 | Median 1 order and 1 extra return; 2.8% are in the farthest 1% (1% if by chance); normal session length (7.99 min). Likely returns of orders placed before the 90-day window (not tested: the data dictionary does not say how returns are counted). No fraud label exists in this data, so "scammers" can be neither confirmed nor ruled out | Cluster 0, dormant (49.7%) |
 
 ## Options compared (simulation)
 

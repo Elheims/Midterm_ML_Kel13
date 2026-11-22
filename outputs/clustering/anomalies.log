@@ -36,10 +36,11 @@ Overlap of flagged customers (Jaccard)
      0.010                         0.196                0.325
 
 Groups checked and kept
-                                         group  customers  median_sessions_week  median_session_minutes  median_orders_90d  most_common_segment  share_in_that_segment
-                    extreme on one rule column         85                 48.11                    8.11                4.0                    3                  0.765
-very high conversion (robust z > 6, log scale)       1173                  2.76                    8.09               40.0                    1                  0.686
-                           no order in 90 days       6647                  2.51                    7.99                0.0                    0                  0.772
+                                         group  customers  median_sessions_week  median_session_minutes  median_orders_90d  median_returns_minus_orders  share_in_farthest_1pct  most_common_segment  share_in_that_segment
+                    extreme on one rule column         85                 48.11                    8.11                4.0                         -4.0                   0.024                    3                  0.765
+very high conversion (robust z > 6, log scale)       1173                  2.76                    8.09               40.0                        -39.0                   0.051                    1                  0.686
+                           no order in 90 days       6647                  2.51                    7.99                0.0                          0.0                   0.013                    0                  0.772
+                      more returns than orders       5997                  3.91                    7.99                1.0                          1.0                   0.028                    0                  0.497
 
 Simulated ARI lost
                                    option  extra_customers  ari_lost  main

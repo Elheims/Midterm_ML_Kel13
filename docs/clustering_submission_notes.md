@@ -4,8 +4,8 @@ Phase 7 plan (approved by member 1, 21 Nov), one step at a time with a review af
 
 1. `cluster.csv` (done, see below)
 2. `run_all.py` and the Task 3 README, tested in a clean clone with a new venv (done, see below)
-3. Report figures in Indonesian (the four anomaly figures are redone)
-4. Task 3 section of the report in LaTeX, about 6 of 18 pages, drafted part by part (a to g) and reviewed by member 1
+3. Report figures in Indonesian (the four anomaly figures are redone) (done, see below)
+4. Task 3 section of the report in LaTeX, about 6 of 18 pages, drafted part by part (a to g) and reviewed by member 1 (draft done 22 Nov, see below)
 5. `kontribusi.md`: Task 3 row and the AI statement
 
 Agreed rules: Task 3 keeps Python 3.11 and its own pinned versions; scripts also read `DATA_DIR` like the
@@ -73,3 +73,46 @@ Time per stage of the full run: 06 k-scan 33.5 min, 07 GMM 24.7 min, 08 methods 
 
 Logs differ only in the byte-order mark (old logs were written by PowerShell) and in blank lines from joblib's
 progress output. No log holds a local path.
+
+## Step 3: report figures
+
+Scripts: `kode/clustering/13_report_figures.py` (new), `kode/clustering/fig_anomaly_evidence.py` (redone), shared style
+in `kode/clustering/figstyle.py`. Both run in `run_all.py` (full run only). Output: `laporan/figures/clustering_*.png`.
+
+Decisions of member 1 (21 Nov): four figures in the report body and three in the appendix (appendices do not count
+toward the 18 pages); parts a, b and e use tables instead of figures; decimal comma in figures, like the report text
+(Sandy's figures use a decimal point, to be raised with Sandy); no title inside a figure, the LaTeX caption carries
+the message; figures are written straight to `laporan/figures/`.
+
+| File | Where | Part | Shows | Height (in) |
+|---|---|---|---|---|
+| `clustering_pemilihan_k.png` | body | c, d | a. K-Means stability (ARI, +-1 sd), b. GMM BIC (reg_covar 0.03), c. K-Means silhouette; K = 2-15, K = 6 marked | 2.35 |
+| `clustering_profil_segmen.png` | body | f | 6 segments x 16 measures; colour = segment / all customers (log scale, 1/4x to 4x); cell = real value; "all customers" column | 5.0 |
+| `clustering_porsi_pendapatan.png` | body | f | share of customers vs share of 90-day revenue per segment | 2.7 |
+| `clustering_anomali_bot.png` | body | g | bots vs other customers on the bot-rule columns, rule lines at robust z = 10 | 2.9 |
+| `clustering_anomali_jarak.png` | appendix | g | distance to the nearest segment centre, P99 / P99.9 / farthest | 2.6 |
+| `clustering_anomali_detektor.png` | appendix | g | Jaccard overlap of the customers flagged by distance, Isolation Forest and LOF | 2.6 |
+| `clustering_anomali_biaya_ari.png` | appendix | g | simulated ARI lost per option of extra -1 labels | 2.6 |
+
+Panel c of the K figure shows silhouette although it favours K = 3: the two criteria for K are stability and BIC
+(methods notes), and the report must say that silhouette is low (about 0.1) at every K. The BIC values are those of
+the corrected v2 run (746.1 thousand at K = 6); the 649.6 thousand in the v1 part of the methods notes is outdated.
+
+Checks: every figure inspected as an image (label collisions and clipped text fixed); both scripts run twice give
+byte-identical PNGs; numbers in the figures come from the saved tables (no number typed by hand, except the
+Indonesian labels of the ARI-cost options, which the script checks against the table). The English figures in
+`outputs/clustering/figures/` were removed.
+
+## Step 4: report draft (22 Nov)
+
+Files: `laporan/sections/clustering.tex` (parts a-g), `laporan/sections/clustering_lampiran.tex` (appendix: three
+anomaly figures), one `\input` line added to `laporan/main.tex` after the reproducibility appendix.
+Member 1 reviewed parts a-e piece by piece, then asked for the rest as a full draft to trim personally.
+
+- Length: Task 3 body runs to about 7.3 pages (pages 1-8 of the current PDF), over the 6-page budget; member 1 trims.
+- Every number was traced to a table or log written by the code. New code outputs added for the report:
+  `methods_diagnostic.csv` (08), the returns group in `anomaly_checked_groups.csv` (10), logs of 01 and 02.
+- Corrections made while writing: v2 numbers replace outdated v1 statements (weights, BIC, stability); the
+  non-reproducible 7.7% web cluster was dropped; combined shares are exact (36.9% customers, 78.5% revenue).
+- Open for the team: `main.tex` is still English (captions read "Table"/"Figure"); `\usepackage[indonesian]{babel}`
+  would fix captions and hyphenation. Sandy's figures use a decimal point.

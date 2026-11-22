@@ -237,4 +237,4 @@ sk = pd.DataFrame({c: [df.loc[fpos, c].skew(), np.log1p(df.loc[fpos, c]).skew()]
 print(sk)
 sk.to_csv(TAB / "audit_skew.csv")
 
-print("\nAudit tables written to", TAB)
+print("\nAudit tables written to", TAB.relative_to(OUTPUTS.parent).as_posix())  # relative: no local path in the log

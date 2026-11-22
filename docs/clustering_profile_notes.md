@@ -29,7 +29,7 @@ Report language: Indonesian (matches the classification work in the team repo), 
 | Pelanggan Baru Penjelajah | 9.5% | 2.4% | 155,500 | 3 | 11.4 |
 | All customers | 100% | 100% | 183,900 | 7 | 10.1 |
 
-Loyal Aktif and Premium are 36.8% of customers and 78.6% of revenue. Capping spending at p99.5 gives 77.8%, so a few
+Loyal Aktif and Premium are 36.9% of customers and 78.5% of revenue (exact sums; the 36.8% and 78.6% written here first were sums of rounded shares). Capping spending at p99.5 gives 77.9%, so a few
 very large spenders do not drive this result.
 
 | Segment | What sets it apart (segment vs all customers) |

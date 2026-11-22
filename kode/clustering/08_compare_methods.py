@@ -5,11 +5,12 @@
   Ward         : hierarchical clustering on a 15,000-customer sample (needs n^2 memory); one tree, cut at K;
                  other customers go to the nearest cluster centre. Stability: 2 extra trees on other samples.
   HDBSCAN      : density-based, finds its own number of clusters and labels sparse points -1. Grid over
-                 min_cluster_size / min_samples, on the 30 features and on the first 10 principal components
+                 min_cluster_size / min_samples, on all features and on the first 10 principal components
                  (density estimates degrade in many dimensions, so reducing dimensions first is common).
 
 Comparison on the same 15,000-customer evaluation sample:
   agreement  : ARI between methods at the same K (high = different methods find the same groups)
+  diagnostic : methods_diagnostic.csv, where each K-Means K = 6 cluster goes at K = 4 and in GMM K = 6
   silhouette : on the evaluation sample
   sizes      : cluster shares on all customers (HDBSCAN: on its sample)
 
@@ -67,18 +68,20 @@ if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
     s_idx = rng.choice(len(X), S_N, replace=False)
     XS = X[s_idx]
-    labels, sizes, rows = {}, {}, []
+    labels, sizes, rows, full_labels = {}, {}, [], {}
 
     # ------------------------------------------------------------ K-Means and GMM on all customers
     for K in KS:
         km = KMeans(K, n_init=10, random_state=SEED).fit(X)
         full = km.labels_
         labels[("kmeans", K)] = full[s_idx]
+        full_labels[("kmeans", K)] = full
         sizes[("kmeans", K)] = np.bincount(full, minlength=K) / len(full)
         gm = GaussianMixture(K, covariance_type="full", reg_covar=REG, n_init=3, max_iter=300,
                              random_state=SEED).fit(X)
         full = gm.predict(X)
         labels[("gmm", K)] = full[s_idx]
+        full_labels[("gmm", K)] = full
         sizes[("gmm", K)] = np.bincount(full, minlength=K) / len(full)
         print(f"K={K}: kmeans + gmm done", flush=True)
 
@@ -117,7 +120,7 @@ if __name__ == "__main__":
 
     # ------------------------------------------------------------ HDBSCAN grid
     pca = PCA(10, random_state=SEED).fit(X)
-    spaces = {"30 features": XS, "10 PCs": pca.transform(XS)}
+    spaces = {f"{XS.shape[1]} features": XS, "10 PCs": pca.transform(XS)}  # label follows the feature count
     grid = [(spaces[s], mcs, ms, s) for s in spaces for mcs in [75, 150, 300, 750] for ms in [10, 50]]
     res = Parallel(n_jobs=8)(delayed(run_hdbscan)(*g) for g in grid)
     hrows = []
@@ -135,3 +138,25 @@ if __name__ == "__main__":
     print(hdb.to_string(index=False))
     hdb.to_csv(TAB / "hdbscan_grid.csv", index=False)
     print(f"\nPCA: first 10 components explain {pca.explained_variance_ratio_.sum():.1%} of the variance")
+
+    # ------------------------------------------------------------ diagnostic: how the clusterings relate
+    # (added 22 Nov so the report can cite these numbers; all customers, same fits as above)
+    def standout(lab, c, n=2):
+        m = F[lab == c].mean()
+        top = m.abs().sort_values(ascending=False).index[:n]
+        return ", ".join(f"{col} {m[col]:+.2f}" for col in top)
+
+    diag = []
+    for name, a, b in [("kmeans6 -> kmeans4", ("kmeans", 6), ("kmeans", 4)),
+                       ("kmeans6 -> gmm6", ("kmeans", 6), ("gmm", 6)),
+                       ("gmm6 -> kmeans6", ("gmm", 6), ("kmeans", 6))]:
+        la, lb = full_labels[a], full_labels[b]
+        tab = pd.crosstab(la, lb, normalize="index")
+        for c in tab.index:
+            diag.append({"comparison": name, "cluster": c, "size_share": (la == c).mean(),
+                         "partner_cluster": tab.loc[c].idxmax(), "share_in_partner": tab.loc[c].max(),
+                         "partner_size_share": (lb == tab.loc[c].idxmax()).mean(), "stands_out": standout(la, c)})
+    diag = pd.DataFrame(diag).round(3)
+    diag.to_csv(TAB / "methods_diagnostic.csv", index=False)
+    print("\nDiagnostic: where each cluster goes in the other clustering (all customers; stands_out = mean in sd units)")
+    print(diag.to_string(index=False))

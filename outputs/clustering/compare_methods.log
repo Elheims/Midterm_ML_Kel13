@@ -1,8 +1,9 @@
-﻿K=4: kmeans + gmm done
+K=4: kmeans + gmm done
 K=5: kmeans + gmm done
 K=6: kmeans + gmm done
 K=7: kmeans + gmm done
 ward done
+
 Summary (silhouette on the evaluation sample; stability from 3a / Ward refits)
 method  K  silhouette  stability  smallest  largest
    gmm  4       0.107      0.839     0.136    0.422
@@ -17,6 +18,7 @@ kmeans  6       0.106      0.979     0.095    0.237
    gmm  7       0.087      0.722     0.048    0.295
 kmeans  7       0.096      0.939     0.090    0.235
   ward  7       0.082      0.792     0.084    0.244
+
 Agreement between methods (ARI on the evaluation sample)
 pair  gmm vs ward  kmeans vs gmm  kmeans vs ward   mean
 K                                                      
@@ -24,16 +26,17 @@ K
 5           0.746          0.706           0.642  0.698
 6           0.532          0.571           0.739  0.614
 7           0.535          0.544           0.683  0.587
+
 HDBSCAN grid (evaluation sample; ARI computed on non-noise points)
       space  min_cluster_size  min_samples  n_clusters  noise_share  largest_share  ARI_vs_kmeans5  ARI_vs_kmeans6
-30 features                75           10           2        0.926          0.059           0.330           0.326
-30 features                75           50           0        1.000            NaN             NaN             NaN
-30 features               150           10           2        0.926          0.059           0.330           0.326
-30 features               150           50           0        1.000            NaN             NaN             NaN
-30 features               300           10           0        1.000            NaN             NaN             NaN
-30 features               300           50           0        1.000            NaN             NaN             NaN
-30 features               750           10           0        1.000            NaN             NaN             NaN
-30 features               750           50           0        1.000            NaN             NaN             NaN
+28 features                75           10           2        0.926          0.059           0.330           0.326
+28 features                75           50           0        1.000            NaN             NaN             NaN
+28 features               150           10           2        0.926          0.059           0.330           0.326
+28 features               150           50           0        1.000            NaN             NaN             NaN
+28 features               300           10           0        1.000            NaN             NaN             NaN
+28 features               300           50           0        1.000            NaN             NaN             NaN
+28 features               750           10           0        1.000            NaN             NaN             NaN
+28 features               750           50           0        1.000            NaN             NaN             NaN
      10 PCs                75           10           2        0.176          0.643           0.085           0.076
      10 PCs                75           50           2        0.558          0.381           0.126           0.121
      10 PCs               150           10           2        0.176          0.643           0.085           0.076
@@ -42,4 +45,26 @@ HDBSCAN grid (evaluation sample; ARI computed on non-noise points)
      10 PCs               300           50           2        0.558          0.381           0.126           0.121
      10 PCs               750           10           2        0.176          0.643           0.085           0.076
      10 PCs               750           50           2        0.558          0.381           0.126           0.121
+
 PCA: first 10 components explain 66.7% of the variance
+
+Diagnostic: where each cluster goes in the other clustering (all customers; stands_out = mean in sd units)
+        comparison  cluster  size_share  partner_cluster  share_in_partner  partner_size_share                                     stands_out
+kmeans6 -> kmeans4        0       0.201                3             0.995               0.206      recency_hari +1.36, sesi_per_minggu -1.22
+kmeans6 -> kmeans4        1       0.228                2             0.993               0.238    frekuensi_90h +0.90, item_per_pesanan +0.81
+kmeans6 -> kmeans4        2       0.140                1             0.998               0.146     rata2_keranjang +1.33, perangkat_ios +1.17
+kmeans6 -> kmeans4        3       0.095                0             0.839               0.411 lama_member_bulan -1.69, sesi_per_minggu +1.09
+kmeans6 -> kmeans4        4       0.099                0             0.972               0.411         persen_paylater +2.11, retur_90h +1.42
+kmeans6 -> kmeans4        5       0.237                0             0.984               0.411  persen_voucher +1.06, persen_flash_sale +1.01
+   kmeans6 -> gmm6        0       0.201                5             0.775               0.191      recency_hari +1.36, sesi_per_minggu -1.22
+   kmeans6 -> gmm6        1       0.228                0             0.833               0.198    frekuensi_90h +0.90, item_per_pesanan +0.81
+   kmeans6 -> gmm6        2       0.140                2             0.832               0.123     rata2_keranjang +1.33, perangkat_ios +1.17
+   kmeans6 -> gmm6        3       0.095                1             0.493               0.047 lama_member_bulan -1.69, sesi_per_minggu +1.09
+   kmeans6 -> gmm6        4       0.099                4             0.841               0.305         persen_paylater +2.11, retur_90h +1.42
+   kmeans6 -> gmm6        5       0.237                4             0.830               0.305  persen_voucher +1.06, persen_flash_sale +1.01
+   gmm6 -> kmeans6        0       0.198                1             0.962               0.228    frekuensi_90h +0.95, item_per_pesanan +0.86
+   gmm6 -> kmeans6        1       0.047                3             1.000               0.095 lama_member_bulan -2.07, sesi_per_minggu +1.39
+   gmm6 -> kmeans6        2       0.123                2             0.949               0.140    rata2_keranjang +1.46, persen_voucher -1.18
+   gmm6 -> kmeans6        3       0.137                0             0.325               0.201       perangkat_ios +1.67, frekuensi_90h -0.34
+   gmm6 -> kmeans6        4       0.305                5             0.645               0.237  persen_flash_sale +0.83, persen_voucher +0.80
+   gmm6 -> kmeans6        5       0.191                0             0.816               0.201      recency_hari +1.08, sesi_per_minggu -1.01

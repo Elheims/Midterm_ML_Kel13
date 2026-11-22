@@ -9,6 +9,7 @@ This script checks the rule again on the raw data and saves the evidence that no
   anomaly_distance.csv       : distance to the nearest segment centre of the final model (K-Means, K = 6)
   anomaly_detectors.csv      : overlap of the customers flagged by distance, Isolation Forest and LOF
   anomaly_checked_groups.csv : unusual-looking groups that were checked and kept in their segments
+                               (incl. customers with more returns than orders, added 22 Nov)
   anomaly_ari_cost.csv       : simulated ARI lost if normal customers were labelled -1
 
 The simulation treats the K-Means labels as the truth and counts -1 as one extra group; the real scoring is unknown.
@@ -111,14 +112,20 @@ def main():
     seg = pd.Series(lab, index=F.index)
     clean = raw.loc[others]
     conv = robust_z(np.log1p(clean.rasio_konversi.clip(lower=0)))
+    # added 22 Nov (member 1 asked whether customers with more returns than orders could be scammers)
     groups = {"extreme on one rule column": single, "very high conversion (robust z > 6, log scale)": conv.index[conv > 6],
-              "no order in 90 days": clean.index[clean.frekuensi_90h == 0]}
+              "no order in 90 days": clean.index[clean.frekuensi_90h == 0],
+              "more returns than orders": clean.index[clean.retur_90h > clean.frekuensi_90h]}
+    excess = clean.retur_90h - clean.frekuensi_90h
+    farthest_1pct = pd.Series(d1 > np.quantile(d1, 0.99), index=F.index)  # 0.01 if a group sat there by chance
     rows = []
     for name, ids in groups.items():
         top, share = modal_segment(seg.loc[ids])
         rows.append({"group": name, "customers": len(ids), "median_sessions_week": clean.loc[ids, "sesi_per_minggu"].median(),
                      "median_session_minutes": clean.loc[ids, "durasi_sesi_menit"].median(),
                      "median_orders_90d": clean.loc[ids, "frekuensi_90h"].median(),
+                     "median_returns_minus_orders": excess.loc[ids].median(),
+                     "share_in_farthest_1pct": farthest_1pct.loc[ids].mean(),
                      "most_common_segment": top, "share_in_that_segment": share})
     checked = pd.DataFrame(rows).round(3)
     checked.to_csv(TAB / "anomaly_checked_groups.csv", index=False)
