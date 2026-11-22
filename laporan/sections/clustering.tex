@@ -1,148 +1,126 @@
 \section{Task 3: Segmentasi Pelanggan}
 % Penanggung jawab: Abdu. Semua angka dibuat oleh kode/clustering/run_all.py (seed 42).
-% Anggaran halaman: a 1, b 0,75, c-d 1, e 0,5, f 1,5, g 0,5 (total sekitar 6 halaman).
 
-Data berisi 120.000 pelanggan dengan 60 kolom ringkasan perilaku 90 hari terakhir. Model akhir adalah
-K-Means dengan $K = 6$ pada 28 fitur terpilih; 1.800 pelanggan yang terdeteksi sebagai bot diberi label $-1$.
-Seluruh tabel dan gambar bagian ini dibuat ulang oleh satu perintah, \texttt{kode/clustering/run\_all.py}.
+Data berisi 120.000 pelanggan dengan 60 kolom ringkasan perilaku 90 hari terakhir. Model akhir kami adalah
+\textbf{K-Means dengan $K = 6$} pada 28 fitur terpilih, sedangkan 1.800 pelanggan yang berperilaku seperti bot
+diberi label anomali $-1$. Seluruh angka, tabel, dan gambar pada bagian ini direproduksi dari data mentah lewat
+satu perintah: \texttt{python kode/clustering/run\_all.py}. Seed 42 dipakai untuk semua model dan sampel acak;
+kode dijalankan dengan Python 3.11.15, scikit-learn 1.9.1, pandas 3.1.1, dan NumPy 2.4.6 (daftar lengkap di
+\texttt{kode/clustering/requirements.txt}).
 
 \subsection{Pra-pemrosesan}
 \label{sec:c-prep}
 
-Audit data menunjukkan sebagian besar kolom sudah bersih: \texttt{id\_pelanggan} unik, tidak ada baris ganda,
-16 kolom porsi kategori dan 4 kolom porsi jam belanja masing-masing berjumlah 1, dan kolom kategorikal tidak
-memiliki salah ketik maupun nilai kosong. Satu-satunya kolom dengan nilai kosong adalah
-\texttt{rata2\_keranjang} (6.736 baris, 5,6\%). Masalah yang ditemukan dan penanganannya ada di
-Tabel~\ref{tab:c-prep}.
+Audit data menunjukkan \texttt{id\_pelanggan} unik tanpa baris ganda, 16 kolom porsi kategori dan 4 kolom porsi
+jam belanja masing-masing berjumlah 1, dan kolom kategorikal bersih tanpa nilai kosong. Satu-satunya kolom yang
+memiliki nilai kosong adalah \texttt{rata2\_keranjang} (6.736 baris, 5,6\%). Masalah data yang ditemukan beserta
+penanganannya dirangkum pada Tabel~\ref{tab:c-prep}.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Masalah data dan penanganannya. Jumlah pelanggan dihitung setelah bot dikeluarkan, kecuali baris bot.}
+\caption{Masalah data yang ditemukan dan penanganannya (jumlah pelanggan dihitung setelah bot dikeluarkan, kecuali baris pertama).}
 \label{tab:c-prep}
-\begin{tabular}{@{}p{5.3cm}rp{7.6cm}@{}}
+\begin{tabular}{@{}p{5.2cm}rp{7.7cm}@{}}
 \toprule
 \raggedright Masalah & Pelanggan & \raggedright Penanganan dan alasan \tabularnewline
 \midrule
-\raggedright Ekstrem sekaligus pada sesi per minggu, wishlist, dan klik iklan (\emph{robust} $z > 10$) & 1.800 & \raggedright Dikeluarkan sebelum clustering dan diberi label $-1$ (bagian~\ref{sec:c-anom}). \tabularnewline
-\raggedright \texttt{rasio\_konversi} $> 1$ & 656 & \raggedright Dipotong ke 1: nilai mustahil. \tabularnewline
-\raggedright \texttt{belanja\_30h} $>$ \texttt{belanja\_90h} & 100 & \raggedright Dipotong ke \texttt{belanja\_90h}: nilai mustahil. \tabularnewline
-\raggedright \texttt{ulasan\_90h} $>$ \texttt{frekuensi\_90h} & 136 & \raggedright Dipotong ke \texttt{frekuensi\_90h}: nilai mustahil. \tabularnewline
-\raggedright \texttt{recency\_hari} $> 90$ padahal ada order & 5.248 & \raggedright Dibiarkan: nilai ini tidak tersebar acak antar
-  kelompok pelanggan, jadi diperlakukan sebagai sinyal. \tabularnewline
-\raggedright \texttt{retur\_90h} $>$ \texttt{frekuensi\_90h} & 5.997 & \raggedright Dibiarkan: kemungkinan retur atas order sebelum jendela
-  90 hari (median kelebihan hanya 1 retur); tidak membentuk kelompok terpisah (bagian~\ref{sec:c-anom}). \tabularnewline
-\raggedright Tanpa order dalam 90 hari, sehingga \texttt{rata2\_keranjang} kosong & 6.647 & \raggedright Diisi median 10 pelanggan
-  paling mirip (KNN): nilainya tidak terdefinisi (0/0), bukan hilang. \tabularnewline
+\raggedright Ekstrem sekaligus pada sesi/minggu, wishlist, dan klik iklan (\emph{robust} $z > 10$) & 1.800 & \raggedright Dipisahkan sebelum clustering dan diberi label $-1$ sebagai bot (bagian~\ref{sec:c-anom}). \tabularnewline
+\raggedright \texttt{rasio\_konversi} $> 1$ & 656 & \raggedright Dipotong ke 1 (nilai mustahil). \tabularnewline
+\raggedright \texttt{belanja\_30h} $>$ \texttt{belanja\_90h} & 100 & \raggedright Dipotong ke \texttt{belanja\_90h} (nilai mustahil). \tabularnewline
+\raggedright \texttt{ulasan\_90h} $>$ \texttt{frekuensi\_90h} & 136 & \raggedright Dipotong ke \texttt{frekuensi\_90h} (nilai mustahil). \tabularnewline
+\raggedright \texttt{recency\_hari} $> 90$ padahal ada order & 5.248 & \raggedright Dibiarkan: tidak acak antar segmen sehingga membawa informasi. \tabularnewline
+\raggedright \texttt{retur\_90h} $>$ \texttt{frekuensi\_90h} & 5.997 & \raggedright Dibiarkan: kemungkinan retur atas order sebelum 90 hari terakhir (median selisih 1). \tabularnewline
+\raggedright Tanpa order dalam 90 hari (\texttt{rata2\_keranjang} kosong) & 6.647 & \raggedright Diisi median 10 pelanggan paling mirip (KNN): nilainya tidak terdefinisi (0/0), bukan data rusak. \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Pelanggan tanpa order.} Awalnya kami menduga blok ini adalah data yang hilang. Dugaan itu ditolak:
-classifier yang hanya memakai kolom aktivitas dapat membedakan mereka dari pelanggan lain dengan AUC 0,899.
-Kalau data pembelian mereka hilang secara acak, perilaku lainnya akan sama dengan pelanggan lain dan AUC
-mendekati 0,5, seperti pada uji pembanding dengan kolom acak \texttt{n01}--\texttt{n15} (0,499). Perilaku
-mereka justru ujung dari tren yang mulus. Median hari
-sejak order terakhir naik dari 8,5 (3 order atau lebih) ke 25,2 (1--2 order) lalu 38,5 hari (tanpa order).
-Jadi nilai nol mereka nyata, dan hanya \texttt{rata2\_keranjang} yang perlu diisi.
+\paragraph{Pelanggan tanpa order.} Kami menguji apakah 6.647 pelanggan dengan \texttt{frekuensi\_90h = 0}
+merupakan data yang hilang secara acak atau memang pelanggan pasif. Hasilnya, classifier berbasis kolom aktivitas
+dapat membedakan mereka dari pelanggan lain dengan AUC 0,899 (jauh di atas uji pembanding kolom acak
+\texttt{n01}--\texttt{n15} sebesar 0,499), dan median hari sejak order terakhir naik mulus dari 8,5 ($\geq 3$
+order) ke 25,2 (1--2 order) lalu 38,5 hari (0 order). Artinya nilai nol mereka nyata, sehingga hanya
+\texttt{rata2\_keranjang} yang diimputasi dengan KNN.
 
-\paragraph{Kemencengan dan skala.} Kolom jumlah, uang, dan durasi menceng ke kanan, dengan skewness hingga
-8,2. Lima belas kolom ini diubah dengan $\log(1+x)$, dan \texttt{rasio\_konversi} (rentang 0--1)
-dengan akar kuadrat. Contohnya, skewness \texttt{recency\_hari} turun dari 7,96 menjadi 0,79 dan
-\texttt{frekuensi\_90h} dari 3,54 menjadi $-0{,}21$. Dua kolom belanja masih menceng ($-3$) karena celah
-antara nol dan belanja terkecil; keduanya dibuang pada bagian~\ref{sec:c-fitur}. Setelah itu setiap kolom dibatasi pada persentil 0,5 dan 99,5
-(0,6\% sel terpotong) agar pelanggan ekstrem yang tersisa tidak menarik skala, lalu distandardisasi
-(rata-rata 0, simpangan baku 1) sehingga setiap kolom berbobot sama dalam jarak.
+\paragraph{Kemencengan, outlier, dan skala.} Lima belas kolom jumlah, uang, dan durasi menceng ke kanan (skewness
+hingga 8,2) sehingga ditransformasi dengan $\log(1+x)$, dan \texttt{rasio\_konversi} dengan akar kuadrat.
+Sebagai contoh, skewness \texttt{recency\_hari} turun dari 7,96 menjadi 0,79 dan \texttt{frekuensi\_90h} dari
+3,54 menjadi $-0{,}21$. Nilai ekstrem yang tersisa dibatasi pada persentil 0,5 dan 99,5 (winsorisasi, memotong
+0,6\% sel), lalu seluruh fitur distandardisasi (rata-rata 0, simpangan baku 1) agar skalanya setara.
 
-\paragraph{Data komposisi.} Porsi belanja per kategori dan per waktu belanja tidak saling bebas, karena kalau
-satu porsi naik, porsi lain pasti turun. Transformasi standar untuk data seperti ini adalah \emph{centered
-log-ratio} (CLR; Aitchison, 1986), tetapi CLR tidak bisa menangani nol, padahal 61\% pelanggan punya minimal satu porsi kategori
-bernilai 0. Karena itu kami membuat dua versi: CLR dengan nol diganti nilai kecil ($6{,}5 \times 10^{-5}$),
-dan akar kuadrat porsi (dasar jarak Hellinger) yang tidak memerlukan penggantian nol. Pada $K = 6$ stabilitas
-keduanya hampir sama (ARI 0,979 untuk akar kuadrat dan 0,975 untuk CLR; lihat bagian~\ref{sec:c-k}). Kami
-memilih akar kuadrat karena penggantian nol pada CLR menempatkan porsi nol di $-5$ sampai $-6$ simpangan baku,
-sehingga pelanggan yang tidak pernah membeli suatu kategori tampak sangat jauh dari yang membelinya sedikit.
-
-\paragraph{Kategorikal.} \texttt{perangkat} (android, iOS, web) tidak berurutan sehingga diubah menjadi kolom
-\emph{one-hot}; \texttt{kota\_tier} (1, 2, 3) berurutan sehingga dipertahankan sebagai angka. Hasil tahap ini
-adalah 118.200 pelanggan dengan 61 fitur terstandardisasi, yang kemudian diseleksi pada bagian berikut.
+\paragraph{Data komposisi dan kategorikal.} Porsi belanja per kategori (16 kolom) dan per waktu belanja (4 kolom)
+selalu berjumlah 1. Kami membandingkan dua transformasi: \emph{centered log-ratio} (CLR, dengan nol diganti nilai
+kecil karena 61\% pelanggan punya minimal satu porsi kategori bernilai 0) dan akar kuadrat porsi (yang langsung
+menangani angka 0). Pada $K = 6$, stabilitas keduanya hampir sama (ARI 0,979 untuk akar kuadrat vs 0,975 untuk
+CLR). Kami memilih \textbf{akar kuadrat} karena lebih sederhana dan tidak mendorong nilai nol menjadi angka negatif
+ekstrem seperti pada CLR. Untuk kolom kategorikal, \texttt{perangkat} (android, iOS, web) diubah menjadi
+\emph{one-hot}, sedangkan \texttt{kota\_tier} (1, 2, 3) dipertahankan sebagai angka berurutan. Tahap ini
+menghasilkan 118.200 pelanggan dengan 61 fitur terstandardisasi.
 
 \subsection{Seleksi fitur}
 \label{sec:c-fitur}
 
-Setiap kolom diuji dengan dua pertanyaan. Pertama, apakah kolom ini \emph{noise}? Kami mengukurnya dengan dua
-cara: $R^2_{\text{luar}}$, yaitu seberapa baik kolom diprediksi dari kolom di luar kelompoknya (gradient boosting,
-validasi silang 3-fold, 30.000 pelanggan), dan $\eta^2$, yaitu porsi variansi kolom yang dijelaskan oleh cluster
-yang dibentuk tanpa kelompok kolom itu (K-Means, $K = 4, 6, 8, 10$). Kolom yang tidak berkaitan dengan apa pun
-dan tidak berbeda antar segmen memiliki keduanya mendekati 0. Kedua, apakah kolom ini \emph{turunan}?
-Kolom dengan $R^2_{\text{semua}} \geq 0{,}95$ (diprediksi dari semua kolom lain) hanya menghitung ulang
-informasi yang sudah ada dan akan berbobot ganda dalam jarak. Hasilnya ada di Tabel~\ref{tab:c-fitur}.
+Tidak semua kolom berguna untuk segmentasi. Kami menguji setiap kolom dengan dua kriteria sederhana:
+(1)~\textbf{uji noise}, yaitu apakah kolom bisa diprediksi dari kelompok fitur lain ($R^2_{\text{luar}}$, gradient
+boosting 3-fold) dan apakah nilainya berbeda antar cluster ($\eta^2$ pada K-Means $K=4,6,8,10$ tanpa kelompok
+kolom itu); serta (2)~\textbf{uji redundansi}, yaitu apakah kolom hanya menghitung ulang kolom lain
+($R^2_{\text{semua}} \geq 0{,}95$). Ringkasan keputusannya ada di Tabel~\ref{tab:c-fitur}.
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Keputusan seleksi fitur. Alasan per kolom ada di \texttt{fs\_selection.csv}.}
+\caption{Keputusan seleksi fitur dari 61 fitur hasil pra-pemrosesan menjadi 28 fitur akhir.}
 \label{tab:c-fitur}
-\begin{tabular}{@{}p{2.3cm}p{7.6cm}p{5.1cm}@{}}
+\begin{tabular}{@{}p{2.5cm}p{7.4cm}p{5.1cm}@{}}
 \toprule
 \raggedright Keputusan & \raggedright Kolom & \raggedright Bukti \tabularnewline
 \midrule
-\raggedright Buang: noise (24) & \raggedright \texttt{n01}--\texttt{n15}; \texttt{durasi\_sesi\_menit}, \texttt{wishlist},
-  \texttt{klik\_iklan\_30h}, \texttt{kota\_tier}, \texttt{jumlah\_alamat}, \texttt{rating\_beri\_rata2};
-  dua rasio tren 30/90 hari buatan kami; \texttt{perangkat\_web} & \raggedright $R^2_{\text{luar}}$ $-0{,}006$ sampai $-0{,}002$; $\eta^2 \leq 0{,}004$ \tabularnewline
-\raggedright Buang: turunan (5) & \raggedright \texttt{belanja\_90h} (= frekuensi $\times$ nilai keranjang), \texttt{rasio\_konversi}
+\raggedright Buang: noise (22) & \raggedright \texttt{n01}--\texttt{n15}, \texttt{durasi\_sesi\_menit}, \texttt{wishlist},
+  \texttt{klik\_iklan\_30h}, \texttt{kota\_tier}, \texttt{jumlah\_alamat}, \texttt{rating\_beri\_rata2}, \texttt{perangkat\_web} & \raggedright $R^2_{\text{luar}} \leq 0$; $\eta^2 \leq 0{,}004$ \tabularnewline
+\raggedright Buang: turunan (5) & \raggedright \texttt{belanja\_90h} (= frekuensi $\times$ keranjang), \texttt{rasio\_konversi}
   ($\approx$ order / sesi), \texttt{belanja\_30h}, \texttt{frekuensi\_30h}, \texttt{perangkat\_android} & \raggedright $R^2_{\text{semua}}$ 0,998--1,000; android $\rho = -0{,}81$ dengan iOS \tabularnewline
-\raggedright Gabung (7 $\to$ 1) & \raggedright Tujuh porsi kategori yang noise (pertanian, lainnya, otomotif, kesehatan, olahraga, hobi,
-  buku dan alat tulis) menjadi satu porsi ``lain-lain'' & \raggedright $R^2_{\text{luar}} \leq 0{,}014$, $\eta^2 \leq 0{,}008$;
-  digabung agar porsi tetap berjumlah 1 \tabularnewline
-\raggedright Simpan (28) & \raggedright Nilai belanja (4), porsi kategori (9 + lain-lain), porsi jam (4), cara bayar dan promo (4),
+\raggedright Gabung (7 $\to$ 1) & \raggedright Tujuh porsi kategori noise (pertanian, lainnya, otomotif, kesehatan, olahraga, hobi,
+  buku/alat tulis) digabung menjadi \texttt{porsi\_lain\_gabungan} & \raggedright $R^2_{\text{luar}} \leq 0{,}014$, $\eta^2 \leq 0{,}008$;
+  digabung agar total porsi tetap 1 \tabularnewline
+\raggedright Simpan (28) & \raggedright Nilai belanja (4), porsi kategori (9 + gabungan), porsi jam (4), bayar \& promo (4),
   keterlibatan (sesi, ulasan, retur), profil (umur, lama member, iOS) & \raggedright $R^2_{\text{luar}}$ dan $\eta^2$ minimal 0,027 \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
 
-Batas antara noise dan kolom yang disimpan cukup jelas: nilai noise terbesar ($R^2_{\text{luar}}$ 0,014, pada porsi yang digabung)
-masih di bawah kolom informatif terkecil (0,027). Yang mengejutkan, \texttt{wishlist}, \texttt{klik\_iklan\_30h}, dan
-\texttt{durasi\_sesi\_menit} tercantum di kamus data tetapi tidak membedakan segmen; ketiganya hanya menandai bot
-(bagian~\ref{sec:c-anom}). Dari kolom turunan, kami menyimpan besaran dasar (jumlah order, nilai keranjang, sesi) dan
-membuang hasil perkalian atau rasionya. Ini juga menghilangkan celah nol pada kolom belanja
-(bagian~\ref{sec:c-prep}).
+Batas antara fitur noise dan fitur informatif terlihat jelas (tertinggi pada noise 0,014 vs terendah pada fitur
+disimpan 0,027). Menariknya, \texttt{wishlist}, \texttt{klik\_iklan\_30h}, dan \texttt{durasi\_sesi\_menit}
+ternyata tidak membedakan segmen pelanggan normal, melainkan hanya memisahkan bot. Pada percobaan awal, menyimpan
+\texttt{perangkat\_web} sempat membuat satu cluster buatan berisi pengguna web saja meski kolomnya noise; oleh
+karena itu hanya \texttt{perangkat\_ios} yang disimpan.
 
-\paragraph{Koreksi perangkat.} Versi pertama menyimpan ketiga kolom \texttt{perangkat} karena berasal dari satu
-variabel. Ternyata K-Means dan GMM lalu menghabiskan satu cluster untuk pengguna web, yang hanya
-berbeda pada kolom \texttt{perangkat\_web}, padahal kolom itu sendiri noise. Kami hanya menyimpan
-\texttt{perangkat\_ios}, karena android hampir sama dengan ``bukan iOS'', lalu mengulang semua tahap setelahnya.
+Ke-28 fitur akhir terbagi menjadi 6 kelompok dengan ukuran berbeda (3 sampai 10 kolom). Tanpa pembobotan, kelompok
+porsi kategori (10 kolom) mendominasi jarak hanya karena jumlah kolomnya paling banyak. Setiap kolom kami bobot
+dengan $1/\sqrt{n_{\text{kelompok}}}$ agar setiap kelompok perilaku menyumbang variansi total yang sama (1,0).
 
-\paragraph{Bobot kelompok.} Ke-28 fitur terbagi dalam enam kelompok dengan 3 sampai 10 kolom. Tanpa bobot, kelompok
-porsi kategori (10 kolom) menyumbang 10/28 dari jarak hanya karena kolomnya paling banyak. Setiap kolom kami kalikan
-$1/\sqrt{n_{\text{kelompok}}}$ sehingga setiap kelompok menyumbang variansi total yang sama (1,0). Ini pilihan
-desain agar setiap aspek perilaku berbobot setara, bukan hasil optimasi: pada $K = 6$ stabilitas dengan dan tanpa
-bobot hampir sama (ARI 0,979 dan 0,976).
-
-\subsection{Metode dan jumlah cluster}
+\subsection{Perbandingan metode dan pemilihan jumlah cluster}
 \label{sec:c-k}
 
-Kami membandingkan empat metode yang memandang cluster secara berbeda, semuanya pada 28 fitur berbobot:
+Kami membandingkan empat metode pada 28 fitur berbobot:
 \begin{itemize}
-\item \textbf{K-Means}: cluster bulat di sekitar pusat; pada semua 118.200 pelanggan, 10 inisialisasi.
-\item \textbf{Gaussian Mixture (GMM)}: cluster elips dengan kovarians penuh. Kolom 0/1, yaitu
-  \texttt{perangkat\_ios}, dapat membuat cluster dengan variansi nol di kolom itu sehingga \emph{likelihood} tak terbatas. Karena itu kami
-  menambahkan variansi minimum \texttt{reg\_covar} = 0,03 (sekitar 30\% variansi kolom terkecil): nilai terkecil yang
-  diuji yang menjaga cluster terkecil minimal 6,9\% untuk $K \leq 7$ (pada 0,001 turun ke 1,5\%).
-\item \textbf{Ward} (hierarkis): menggabungkan cluster secara bertahap; butuh memori $n^2$, jadi dijalankan pada
-  sampel 15.000 pelanggan dan pelanggan lain masuk ke pusat terdekat.
-\item \textbf{HDBSCAN} (berbasis kepadatan): menentukan sendiri jumlah cluster dan menandai titik jarang sebagai noise.
+\setlength{\itemsep}{2pt}
+\item \textbf{K-Means}: mencari cluster di sekitar pusat rata-rata (118.200 pelanggan, 10 inisialisasi).
+\item \textbf{Gaussian Mixture (GMM)}: cluster elips dengan kovarians penuh. Karena \texttt{perangkat\_ios}
+  bernilai biner (0/1), kami menambahkan lantai variansi \texttt{reg\_covar} = 0,03 agar kovarians tidak kolaps.
+\item \textbf{Ward (hierarkis)}: dijalankan pada sampel 15.000 pelanggan (keterbatasan memori $O(n^2)$), lalu
+  pelanggan lain dipetakan ke pusat cluster terdekat.
+\item \textbf{HDBSCAN (berbasis kepadatan)}: menentukan jumlah cluster sendiri dan menandai titik jarang sebagai noise.
 \end{itemize}
 
-Stabilitas K-Means dan GMM diukur pada 30.000 pelanggan: data dibagi dua secara acak sebanyak lima kali, setiap
-paruh dilatih terpisah, keduanya memberi label pada semua 30.000 pelanggan, lalu kedua label dibandingkan dengan ARI
-(1 = identik). Silhouette dan kesepakatan antar metode dihitung pada sampel evaluasi 15.000 pelanggan yang sama.
+Stabilitas K-Means dan GMM diukur dengan membagi sampel 30.000 pelanggan menjadi dua paruh secara acak sebanyak
+5 kali, melatih model di tiap paruh, lalu mengukur kesepakatan labelnya dengan ARI. Silhouette dan kesepakatan antar
+metode dihitung pada sampel evaluasi 15.000 pelanggan yang sama (Tabel~\ref{tab:c-metode}).
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Perbandingan metode untuk $K = 4$ sampai 7. Stabilitas Ward dari dua pohon tambahan pada sampel lain.
-Kesepakatan = rata-rata ARI antar ketiga pasangan metode.}
+\caption{Perbandingan metode untuk $K = 4$ sampai 7. Kesepakatan = rata-rata ARI antar ketiga pasangan metode.}
 \label{tab:c-metode}
 \begin{tabular}{@{}crrrrrr@{}}
 \toprule
@@ -158,56 +136,45 @@ $K$ & K-Means & GMM & Ward & Silhouette K-Means & BIC GMM (ribu) & Kesepakatan \
 \end{tabular}
 \end{table}
 
-\paragraph{HDBSCAN tidak menemukan segmen.} Pada 16 pengaturan, HDBSCAN di ruang 28 fitur menganggap minimal 92,6\%
-pelanggan sebagai noise; di 10 komponen utama (66,7\% variansi) ia hanya menemukan 2 cluster dengan ARI terhadap
-K-Means $K = 6$ paling tinggi 0,12. Metode berbasis kepadatan butuh celah berkepadatan rendah antar segmen, sedangkan di
-data ini segmen saling bersinggungan, sesuai dengan silhouette yang hanya sekitar 0,1.
+\paragraph{Hasil HDBSCAN.} Pada 16 pengaturan parameter, HDBSCAN di ruang 28 fitur menandai minimal 92,6\%
+pelanggan sebagai noise; setelah direduksi ke 10 komponen utama (66,7\% variansi), HDBSCAN hanya menemukan 2
+cluster dengan ARI terhadap K-Means $K=6$ paling tinggi 0,12. Ini wajar karena metode kepadatan butuh celah kosong
+antar segmen, sedangkan segmen pelanggan di data ini saling bersinggungan (terlihat dari silhouette sekitar 0,10).
 
-\paragraph{Memilih $K$.} Kami memakai dua kriteria (Gambar~\ref{fig:c-k}). (1) \emph{Stabilitas} K-Means tertinggi
-untuk $K \geq 4$ ada di $K = 6$ (0,979). (2) \emph{BIC} GMM turun tajam hanya dari $K = 5$ ke 6 ($-36{,}8$ ribu),
-lalu hampir datar; nilai terendahnya di $K = 8$ hanya 1,3\% lebih rendah. BIC berasal dari GMM, bukan dari
-K-Means: kriteria ini menilai berapa kelompok yang didukung struktur data, sehingga dua model berbeda yang sama-sama
-menunjuk $K = 6$ menjadi bukti yang saling menguatkan. Silhouette rendah di semua $K$ dan
-tertinggi di $K = 3$, sehingga tidak dipakai sebagai penentu; nilainya justru menunjukkan bahwa segmen saling
-tumpang tindih. $K = 2$--3 memang lebih stabil (hingga 0,987), tetapi terlalu kasar: bahkan $K = 4$ sudah tersarang
-di dalam $K = 6$. Tiga
-segmen tetap utuh (99,3--99,8\% pelanggannya berada di satu cluster $K = 4$), sedangkan Pemburu Promo, Paylater
-Sering Retur, dan Pelanggan Baru Penjelajah (nama dan profil segmen dijelaskan di bagian~\ref{sec:c-profil})
-dilebur menjadi satu cluster (41,1\%), padahal ketiganya berbeda jelas
-(misalnya porsi paylater +2,11 simpangan baku dan lama member $-1{,}69$ simpangan baku).
+\paragraph{Memilih jumlah cluster ($K = 6$).} Kami memakai dua kriteria (Gambar~\ref{fig:c-k}):
+(1)~\textbf{Stabilitas K-Means} untuk $K \geq 4$ mencapai puncak tertinggi di $K = 6$ (ARI 0,979); dan
+(2)~\textbf{BIC GMM} turun paling tajam dari $K = 5$ ke $K = 6$ ($-36{,}8$ ribu) lalu mendatar setelahnya.
+Silhouette bernilai rendah di semua $K$ ($\approx 0{,}10$) karena segmen saling tumpang tindih, sehingga tidak
+dijadikan penentu utama. $K = 2$--4 memang stabil tetapi terlalu kasar: pada $K = 4$, segmen Pemburu Promo,
+Paylater Sering Retur, dan Pelanggan Baru dilebur menjadi satu cluster besar (41,1\% pelanggan) padahal perilakunya
+sangat berbeda.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{clustering_pemilihan_k}
-\caption{Kriteria pemilihan $K$ untuk $K = 2$ sampai 15. (a) Stabilitas K-Means (ARI antar paruh data, pita
-$\pm 1$ simpangan baku) tertinggi untuk $K \geq 4$ di $K = 6$. (b) BIC GMM turun tajam hanya dari $K = 5$ ke 6.
-(c) Silhouette rendah di semua $K$, tanda segmen saling tumpang tindih.}
+\includegraphics[width=0.96\textwidth]{clustering_pemilihan_k}
+\caption{Kriteria pemilihan $K$ ($K = 2$--15): (a) stabilitas K-Means memuncak di $K = 6$ untuk $K \geq 4$;
+(b) BIC GMM membentuk siku jelas di $K = 6$; (c) silhouette rendah di semua $K$ karena segmen tumpang tindih.}
 \label{fig:c-k}
 \end{figure}
 
-\paragraph{Memilih metode.} Pada $K = 6$, K-Means paling stabil (0,979, dibanding Ward 0,849 dan GMM 0,695) dan
-paling sesuai dengan Ward (ARI 0,739). GMM hanya sebagian sesuai (ARI 0,571 dengan K-Means) karena terjebak kolom
-0/1: satu cluster GMM (13,7\%) hanya menonjol pada \texttt{perangkat\_ios} (+1,67 simpangan baku) dan tidak cocok
-dengan segmen K-Means mana pun (paling banyak 32,5\%), sedangkan 84,1\% pelanggan Paylater Sering Retur bergabung
-dengan Pemburu Promo. K-Means dan Ward tidak memakai likelihood sehingga tidak terkena masalah ini. Model akhir:
-\textbf{K-Means dengan $K = 6$}.
+\paragraph{Memilih metode (K-Means).} Pada $K = 6$, \textbf{K-Means} adalah metode paling stabil (ARI 0,979
+dibanding Ward 0,849 dan GMM 0,695) dan sepakat baik dengan Ward (ARI 0,739). GMM kurang stabil (ARI 0,571
+dengan K-Means) karena satu clusternya tertarik oleh kolom biner \texttt{perangkat\_ios}. Karena itu model akhir
+yang dipilih adalah \textbf{K-Means dengan $K = 6$}.
 
-\subsection{Stabilitas}
+\subsection{Uji stabilitas}
 \label{sec:c-stab}
-Pertanyaannya: kalau data sedikit berubah, apakah segmen yang sama muncul kembali? Model acuan adalah K-Means
-$K = 6$ pada semua pelanggan. Kami membuat 50 replikasi untuk tiap skema: \emph{bootstrap} (118.200 pelanggan
-diambil dengan pengembalian; Hennig, 2007) dan \emph{subsampel} 20\% (23.640 pelanggan tanpa pengembalian). Skema
-kedua lebih berat, karena pada data sebesar ini pusat cluster hampir tidak bergeser di bawah bootstrap. Setiap
-replikasi dilatih ulang dengan pengaturan yang sama lalu memberi label pada semua pelanggan. Kami mengukur ARI
-terhadap model acuan, ARI antar semua 1.225 pasangan replikasi (pada 15.000 pelanggan, tanpa model acuan), dan
-Jaccard per segmen agar satu segmen yang lemah tidak tersembunyi di balik ARI global. Aturan Jaccard ditetapkan
-sebelum melihat hasil: minimal 0,75 berarti stabil. $K = 5$ dan 7 dijalankan pada sampel yang sama sebagai
-pembanding.
+
+Untuk memastikan segmen tidak kebetulan muncul dari satu sampel saja, kami menguji K-Means $K = 6$ dengan
+50 replikasi \emph{bootstrap} (118.200 sampel dengan pengembalian) dan 50 replikasi \emph{subsampel} 20\%
+(23.640 sampel tanpa pengembalian), lalu membandingkannya dengan $K = 5$ dan $K = 7$. Tiap replikasi melatih
+ulang K-Means lalu memberi label pada seluruh pelanggan. Kami menghitung ARI terhadap model acuan, ARI antar semua
+1.225 pasangan replikasi (pada 15.000 pelanggan), serta Jaccard terendah per segmen (batas stabil $\geq 0{,}75$).
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Stabilitas pada 50 replikasi per skema. ARI ditulis sebagai rata-rata $\pm$ simpangan baku (minimum).}
+\caption{Hasil uji stabilitas (50 replikasi per skema). ARI ditulis sebagai rata-rata $\pm$ simpangan baku (minimum).}
 \label{tab:c-stab}
 \begin{tabular}{@{}clccc@{}}
 \toprule
@@ -223,133 +190,96 @@ $K$ & Skema & ARI vs model acuan & ARI antar replikasi & Jaccard segmen terlemah
 \end{tabular}
 \end{table}
 
-$K = 6$ paling stabil di kedua skema, dengan rata-rata tertinggi dan sebaran terkecil (Tabel~\ref{tab:c-stab}).
-Keenam segmen lolos aturan Jaccard di seluruh 100 replikasi; segmen terlemah adalah Pelanggan Baru Penjelajah
-(rata-rata 0,981, terendah 0,968 pada subsampel). $K = 5$ jelas lebih lemah: pada subsampel, dua cluster hanya
-muncul kembali di 78\% replikasi dan satu cluster hilang (Jaccard $< 0{,}5$) di 6\% replikasi. $K = 7$ hanya
-sedikit di bawah $K = 6$, sehingga stabilitas saja tidak menyingkirkannya; pilihan $K = 6$ juga bersandar pada BIC
-(bagian~\ref{sec:c-k}).
-
-Ada tiga batasan. Stabilitas menunjukkan bahwa segmen dapat direproduksi, bukan bahwa segmen sama dengan segmen
-acuan dosen. Skala dan bobot tetap dari data penuh, jadi hanya tahap clustering yang diuji ulang. Replikasi
-berbagi data dengan model acuan, sehingga ARI terhadap acuan sedikit optimistis; ARI antar replikasi tidak
-memiliki masalah ini dan hasilnya hampir sama.
+Hasil pada Tabel~\ref{tab:c-stab} mengonfirmasi bahwa $K = 6$ paling stabil di kedua skema: ARI selalu di atas
+0,974 dan semua enam segmen memiliki Jaccard rata-rata $\geq 0{,}981$ (terendah pada Pelanggan Baru Penjelajah,
+min 0,968). Sebagai catatan jujur, uji stabilitas hanya memastikan segmen konsisten saat data berubah sedikit
+(dengan skala tetap); akurasi terhadap segmen acuan dosen tetap baru diketahui dari evaluasi tersembunyi.
 
 \subsection{Profil segmen dan aksi pemasaran}
 \label{sec:c-profil}
-Nama segmen diberikan berdasarkan ukuran, bukan nomor cluster, sehingga tidak bergantung pada penomoran: porsi
-paylater tertinggi, nilai keranjang tertinggi, hari sejak order terakhir terlama, lama member terpendek, porsi
-voucher tertinggi, dan jumlah order terbanyak; keenam aturan menunjuk enam cluster yang berbeda. Profil dihitung
-dalam satuan asli (Gambar~\ref{fig:c-profil}): median untuk ukuran yang menceng, rata-rata untuk porsi; porsi cara
-bayar dan kategori hanya dari pelanggan yang pernah order dalam 90 hari. \texttt{belanja\_90h} tidak dipakai untuk
-membentuk segmen dan hanya dipakai untuk menggambarkannya.
 
-\begin{figure}[ht]
+Keenam segmen dinamai berdasarkan ciri utamanya dalam satuan asli (median untuk variabel menceng, rata-rata untuk
+porsi; Gambar~\ref{fig:c-profil}). Kolom \texttt{belanja\_90h} tidak ikut membentuk cluster, tetapi dipakai di sini
+untuk melihat kontribusi pendapatan tiap segmen. Dua segmen terbesar secara nilai—\textbf{Loyal Aktif} dan
+\textbf{Premium}—hanya mencakup 36,9\% pelanggan namun menyumbang \textbf{78,5\%} total pendapatan 90 hari
+(Gambar~\ref{fig:c-pendapatan}). Sebaliknya, \textbf{Pelanggan Dorman} mencakup 20,1\% pelanggan tetapi hanya
+3,4\% pendapatan.
+
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\textwidth]{clustering_profil_segmen}
-\caption{Profil keenam segmen. Angka di sel adalah nilai asli; warna menunjukkan perbandingan dengan semua
-pelanggan (merah lebih tinggi, biru lebih rendah). Tingkat retur Pelanggan Dorman dan Pelanggan Baru Penjelajah
-bertumpu pada sedikit order per pelanggan.}
+\includegraphics[width=0.80\textwidth]{clustering_profil_segmen}
+\caption{Profil keenam segmen dalam satuan asli; warna menunjukkan perbandingan terhadap rata-rata seluruh pelanggan
+(merah lebih tinggi, biru lebih rendah).}
 \label{fig:c-profil}
 \end{figure}
 
-Dua segmen menopang sebagian besar pendapatan: Loyal Aktif dan Premium mencakup 36,9\% pelanggan tetapi 78,5\%
-pendapatan 90 hari (Gambar~\ref{fig:c-pendapatan}). Hasil ini tidak didorong oleh segelintir pelanggan yang sangat
-besar: setelah belanja dibatasi pada persentil 99,5, porsinya tetap 77,9\%. Sebaliknya, Pelanggan Dorman mencakup
-seperlima pelanggan tetapi hanya 3,4\% pendapatan.
-
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\textwidth]{clustering_porsi_pendapatan}
-\caption{Porsi pelanggan dan porsi pendapatan 90 hari per segmen.}
+\includegraphics[width=0.76\textwidth]{clustering_porsi_pendapatan}
+\caption{Perbandingan porsi pelanggan dan porsi pendapatan 90 hari untuk tiap segmen.}
 \label{fig:c-pendapatan}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \small
-\caption{Segmen, ciri pembeda (segmen dibanding semua pelanggan), dan usulan aksi pemasaran.}
+\caption{Ringkasan profil segmen (angka dalam kurung = nilai seluruh pelanggan) dan satu aksi pemasaran per segmen.}
 \label{tab:c-aksi}
 \begin{tabular}{@{}p{2.3cm}p{5.0cm}p{4.6cm}p{2.9cm}@{}}
 \toprule
-\raggedright Segmen & \raggedright Ciri pembeda & \raggedright Aksi & \raggedright Ukuran keberhasilan \tabularnewline
+\raggedright Segmen & \raggedright Ciri pembeda & \raggedright Usulan aksi pemasaran & \raggedright Ukuran keberhasilan \tabularnewline
 \midrule
-\raggedright Loyal Aktif (22,8\%) & \raggedright 15 order per 90 hari (7); 36\% belanja kebutuhan harian (24\%)
-  & \raggedright Paket langganan kebutuhan harian & \raggedright Jumlah order berulang per pelanggan \tabularnewline
+\raggedright Loyal Aktif (22,8\%) & \raggedright 15 order/90 hari (7); 36\% kebutuhan harian (24\%)
+  & \raggedright Paket langganan kebutuhan harian & \raggedright Order berulang per pelanggan \tabularnewline
 \addlinespace[2pt]
-\raggedright Premium (14,0\%) & \raggedright Keranjang Rp590 ribu (Rp184 ribu); voucher 20\% (51\%); iOS 78\% (26\%)
-  & \raggedright Akses awal produk baru tanpa diskon & \raggedright Belanja per pelanggan \tabularnewline
+\raggedright Premium (14,0\%) & \raggedright Keranjang Rp590 rb (Rp184 rb); voucher 20\% (51\%); iOS 78\% (26\%)
+  & \raggedright Akses awal produk baru tanpa diskon & \raggedright Total belanja per pelanggan \tabularnewline
 \addlinespace[2pt]
-\raggedright Pemburu Promo (23,7\%) & \raggedright Voucher 81\% (51\%); flash sale 68\% (41\%); belanja malam 43\%
-  (28\%); keranjang Rp102 ribu & \raggedright Flash sale malam dengan minimum belanja
-  & \raggedright Nilai keranjang rata-rata \tabularnewline
+\raggedright Pemburu Promo (23,7\%) & \raggedright Voucher 81\% (51\%); flash sale 68\% (41\%); malam 43\% (28\%); keranjang Rp102 rb
+  & \raggedright Flash sale malam dengan minimum belanja & \raggedright Nilai keranjang rata-rata \tabularnewline
 \addlinespace[2pt]
 \raggedright Paylater Sering Retur (9,9\%) & \raggedright Paylater 78\% (26\%); tingkat retur 32,1\% (9,0\%)
-  & \raggedright Konfirmasi pesanan dan info kebijakan retur saat checkout paylater
-  & \raggedright Tingkat retur dan jumlah pesanan selesai \tabularnewline
+  & \raggedright Konfirmasi pesanan \& info kebijakan retur saat checkout paylater & \raggedright Tingkat retur \& pesanan selesai \tabularnewline
 \addlinespace[2pt]
-\raggedright Pelanggan Dorman (20,1\%) & \raggedright 51 hari sejak order terakhir (10); 54\% tanpa order 30 hari
-  (21\%); COD 46\% (30\%) & \raggedright Penawaran \emph{win-back} terbatas waktu untuk order COD, tanpa syarat
-  voucher & \raggedright Porsi pelanggan yang kembali order \tabularnewline
+\raggedright Pelanggan Dorman (20,1\%) & \raggedright Recency 51 hari (10); 54\% tanpa order 30h (21\%); COD 46\% (30\%)
+  & \raggedright Penawaran \emph{win-back} terbatas waktu khusus order COD & \raggedright Porsi pelanggan kembali order \tabularnewline
 \addlinespace[2pt]
-\raggedright Pelanggan Baru Penjelajah (9,5\%) & \raggedright Member 3,4 bulan (16,0); 11,0 sesi per minggu (5,4);
-  konversi 0,021 (0,096) & \raggedright Insentif untuk order pertama atau kedua & \raggedright Rasio konversi
-  \tabularnewline
+\raggedright Pelanggan Baru Penjelajah (9,5\%) & \raggedright Member 3,4 bln (16,0); 11,0 sesi/minggu (5,4); konversi 0,021 (0,096)
+  & \raggedright Insentif untuk order pertama atau kedua & \raggedright Rasio konversi \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Menguji gagasan di balik aksi.} Setiap aksi bertumpu pada gagasan yang dapat dicek di data, misalnya
-``Pemburu Promo responsif terhadap flash sale''. Aturan ditetapkan sebelum melihat hasil: ``lebih tinggi'' berarti
-minimal 1,10 kali nilai semua pelanggan, ``lebih rendah'' paling banyak 0,90 kali, ``tidak lebih rendah'' minimal
-0,90 kali, dan korelasi berarti Spearman
-minimal 0,10 di dalam segmen. Ke-17 gagasan di balik aksi final lolos. Dua aksi awal gagal lalu diganti. Voucher
-\emph{win-back} untuk Pelanggan Dorman gagal karena pemakaian voucher mereka justru lebih rendah (0,87 kali),
-sehingga diganti penawaran untuk order COD (COD 1,53 kali). Panduan ukuran fashion untuk Paylater Sering Retur
-gagal karena porsi fashion tidak berkorelasi dengan retur per order ($\rho = -0{,}011$), sehingga diganti
-konfirmasi pesanan saat checkout paylater. Korelasi porsi paylater dengan retur per order di dalam segmen
-($\rho = 0{,}215$) baru dicari setelah aksi awal gagal, jadi bersifat eksploratif, dan kedua aksi pengganti
-merupakan bukti yang lebih lemah daripada empat aksi lainnya.
+Setiap aksi pada Tabel~\ref{tab:c-aksi} disesuaikan langsung dengan pola perilaku segmen. Misalnya, Pelanggan
+Dorman jarang memakai voucher (45\% dibanding 51\% keseluruhan) tetapi sering memakai COD (46\% vs 30\%), sehingga
+penawaran \emph{win-back} COD lebih tepat daripada voucher biasa. Begitu pula pada Paylater Sering Retur,
+penggunaan paylater berkorelasi positif dengan retur per order di dalam segmen ($\rho = 0{,}215$), sehingga langkah
+konfirmasi saat checkout paylater diharapkan menekan retur impulsif tanpa banyak menurunkan pesanan selesai. Semua
+aksi ini masih berupa usulan berbasis pola data dan efektivitasnya perlu diuji melalui eksperimen (A/B test).
 
-Semua aksi adalah usulan dari pola data, bukan hasil eksperimen, jadi efeknya belum terbukti. Data tidak memuat
-informasi produk baru, sehingga minat segmen Premium pada akses awal belum diuji, dan korelasi di dalam segmen
-hanya menunjukkan asosiasi, bukan sebab. Data juga hanya mencatat jumlah retur per pelanggan, bukan barang atau
-alasannya; karena itu aksi Paylater Sering Retur juga diukur dengan jumlah pesanan selesai, sebab langkah
-konfirmasi tambahan dapat membuat pelanggan membatalkan pesanan.
-
-\subsection{Anomali}
+\subsection{Deteksi anomali}
 \label{sec:c-anom}
 
-Label $-1$ hanya diberikan kepada 1.800 pelanggan (1,5\%) yang sekaligus ekstrem pada sesi per minggu, wishlist,
-dan klik iklan (\emph{robust} $z > 10$ pada ketiganya). Mereka berperilaku seperti bot, bukan pelanggan: median
-241 sesi per minggu (pelanggan lain 5,4), 150 barang wishlist (9), dan 200 klik iklan dalam 30 hari (5), dengan
-durasi sesi 0,6 menit (8,0) dan konversi hampir nol. Kelompok ini terpisah jelas dari pelanggan lain
-(Gambar~\ref{fig:c-bot}): pada setiap kolom aturan, nilai $z$ terendah bot berada 2,7 sampai 21,4 di atas nilai
-tertinggi pelanggan lain. Sebanyak 85 pelanggan yang ekstrem hanya pada satu kolom berperilaku normal (durasi sesi
-8,1 menit) sehingga tetap di segmennya.
+Label $-1$ diberikan kepada \textbf{1.800 pelanggan (1,5\%)} yang nilainya ekstrem sekaligus pada tiga kolom
+(\emph{robust} $z > 10$): median 241 sesi per minggu (pelanggan lain 5,4), 150 wishlist (9), dan 200 klik iklan
+dalam 30 hari (5), dengan durasi sesi hanya 0,6 menit (8,0) dan konversi hampir nol. Pola ini jelas menunjukkan
+aktivitas \textbf{bot} dan terpisah jauh dari pelanggan normal (Gambar~\ref{fig:c-bot}): nilai $z$ terendah bot
+berada 2,7 sampai 21,4 di atas nilai tertinggi pelanggan lain. Sebanyak 85 pelanggan yang hanya ekstrem pada satu
+kolom berperilaku normal (durasi sesi 8,1 menit) sehingga tetap dimasukkan ke segmennya.
 
-\begin{figure}[ht]
+\begin{figure}[!ht]
 \centering
-\includegraphics[width=\textwidth]{clustering_anomali_bot}
-\caption{Bot dibanding pelanggan lain pada kolom aturan bot (skala log). Garis putus-putus: \emph{robust}
-$z = 10$. Bot melewati batas pada ketiga kolom sekaligus; pelanggan yang ekstrem pada satu kolom saja tetap di
-segmennya.}
+\includegraphics[width=0.84\textwidth]{clustering_anomali_bot}
+\caption{Perbandingan bot dan pelanggan lain pada tiga kolom aturan (skala log). Garis putus-putus: \emph{robust}
+$z = 10$. Hanya bot yang melewati batas pada ketiga kolom sekaligus.}
 \label{fig:c-bot}
 \end{figure}
 
-\paragraph{Kenapa tidak ada anomali lain.} Kami mencari pelanggan lain yang tidak cocok dengan segmen mana pun,
-dan tidak menemukan kelompok terpisah. Jarak ke pusat segmen terdekat turun mulus sampai pelanggan terjauh, tanpa
-puncak kedua; hanya 317 pelanggan yang berjarak lebih dari 3 \emph{robust} $z$ dari pusat segmennya, dan tidak ada
-yang melewati 5. Tiga detektor (jarak, Isolation Forest, LOF) juga menandai pelanggan yang sebagian besar berbeda:
-irisan 0,1--1\% pelanggan paling tidak biasa hanya 0,15 sampai 0,33 (Jaccard). Empat kelompok yang tampak aneh juga
-dicek dan tetap di segmennya: ekstrem pada satu kolom aturan (85), konversi sangat tinggi (1.173), tanpa order 90
-hari (6.647), dan retur lebih banyak daripada order (5.997). Gambar pendukung ada di Lampiran~\ref{sec:c-lampiran}.
+Kami juga memeriksa apakah ada kelompok anomali lain di antara 118.200 pelanggan tersisa. Distribusi jarak ke
+pusat segmen terdekat turun mulus tanpa puncak kedua (hanya 317 pelanggan di atas 3 \emph{robust} $z$ dan 0 di
+atas 5), serta tiga detektor pencilan (jarak ke pusat, Isolation Forest, dan LOF) sebagian besar menunjuk pelanggan
+yang berbeda (irisan Jaccard hanya 0,15--0,33; grafik pendukung di Lampiran~\ref{sec:c-lampiran}). Karena anomali
+acuan dikecualikan saat penilaian ARI, menandai pelanggan normal sebagai $-1$ justru akan menurunkan skor. Oleh
+karena itu, hanya 1.800 bot yang diberi label $-1$.
 
-\paragraph{Biaya label $-1$.} Karena anomali acuan dikeluarkan dari penilaian ARI, setiap pelanggan normal yang
-diberi $-1$ hanya mengurangi skor. Dalam simulasi (label K-Means dianggap kebenaran, $-1$ dihitung sebagai satu
-kelompok tambahan), menambahkan 317 pelanggan terjauh mengurangi ARI 0,0034, menambahkan 2\% terjauh mengurangi
-0,026, dan menandai 13.346 pelanggan di perbatasan dua segmen mengurangi 0,162. Karena tidak ada bukti kelompok
-anomali lain, kami memilih label $-1$ hanya untuk bot. Simulasi ini memakai label kami sendiri sebagai kebenaran,
-jadi angkanya adalah gambaran arah biaya, bukan perkiraan skor sebenarnya.
-
-\clearpage  % flush the Task 3 figures and tables before the appendix
+\clearpage

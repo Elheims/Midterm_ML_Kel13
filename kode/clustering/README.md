@@ -31,6 +31,36 @@ sebagai proses terpisah dan keluarannya disimpan di `outputs/clustering/<nama>.l
 tahap pertama yang gagal. Di akhir, `run_all.py` mencetak MD5 `cluster.csv`; hasil kami
 `02dadaa8c1d141b631796d2c9148c81a`.
 
+## Mereproduksi satu angka (misalnya saat ujian lisan)
+
+Tidak perlu run penuh 65 menit. Setiap skrip bisa dijalankan sendiri, karena tabel dari tahap yang lama
+(`fs_relevance.csv`, `fs_selection.csv`, `k_scan.csv`, `gmm_regcovar.csv`, `profile_segments.csv`) sudah ada di
+repositori. Pada clone baru, jalankan dulu persiapan (sekitar 25 detik), yang membuat data olahan di
+`data/processed/`:
+
+```bash
+python kode/clustering/03_preprocess.py && python kode/clustering/05_select_features.py
+```
+
+Lalu jalankan skrip untuk angka yang diminta. Hasilnya tercetak di layar dan tersimpan di
+`outputs/clustering/tables/`; bandingkan dengan `git diff`.
+
+| Angka di laporan | Bagian | Skrip | Waktu | File hasil |
+|---|---|---|---|---|
+| Tabel 1 (masalah data), skewness | a | `03_preprocess.py` | 20 detik | `prep_rules.csv`, `prep_skew.csv` |
+| AUC blok tanpa order, recency 8,5 / 25,2 / 38,5 hari | a | `02_check_zero_block.py` | 20 detik | `zero_block_auc.csv`, log |
+| Tabel 2 (seleksi fitur) | b | `04_feature_tests.py`, lalu `05_select_features.py` | 2 menit | `fs_relevance.csv`, `fs_selection.csv` |
+| Tabel 3, diagnostik K = 4 dan GMM | c, d | `08_compare_methods.py` | 3 menit | `methods_*.csv`, `hdbscan_grid.csv` |
+| Gambar 1a, 1c (stabilitas, silhouette) | d | `06_k_scan.py` | 34 menit | `k_scan.csv` |
+| Gambar 1b (BIC), `reg_covar` | c, d | `07_gmm_regcovar.py` | 25 menit | `gmm_regcovar.csv` |
+| Tabel 4 (stabilitas) | e | `09_stability.py` | 2 menit | `stability_*.csv` |
+| Bagian g (bot, jarak, detektor, biaya ARI) | g | `10_anomalies.py` | 10 detik | `anomaly_*.csv` |
+| Gambar 2–3, Tabel 5, uji gagasan aksi | f | `10_anomalies.py`, lalu `11_profiles.py` | 20 detik | `profile_*.csv` |
+| `cluster.csv` | – | `10_anomalies.py`, `11_profiles.py`, lalu `12_cluster_csv.py` | 25 detik | `cluster.csv` (MD5 di atas) |
+
+Jalur ini sudah diuji pada clone baru: persiapan + `09_stability.py` dan persiapan + 10 → 12 menghasilkan tabel
+dan `cluster.csv` yang identik dengan versi di repositori.
+
 ## Tahap
 
 Urutan tetap, karena setiap tahap membaca file dari tahap sebelumnya. Tabel ada di `outputs/clustering/tables/`.
