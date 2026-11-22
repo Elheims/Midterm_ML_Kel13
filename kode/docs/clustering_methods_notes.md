@@ -1,12 +1,12 @@
 # Task 3: Methods and number of clusters (phase 3, parts c and d)
 
 > **Read first.** Sections 3a and 3b below are **version 1** (30 features, three device columns). They are kept
-> because they show how the web artefact was found; their logs are in `outputs/clustering/archive_v1_device3/`.
+> because they show how the web artefact was found; their logs are in `kode/outputs/clustering/archive_v1_device3/`.
 > The numbers for the report are in **"Rerun with 28 features (v2)"** at the end.
 
 ## 3a. K scan (18 Nov)
 
-Script: `kode/clustering/06_k_scan.py` (log `outputs/clustering/k_scan.log`, table `outputs/clustering/tables/k_scan.csv`).
+Script: `kode/clustering/06_k_scan.py` (log `kode/outputs/clustering/k_scan.log`, table `kode/outputs/clustering/tables/k_scan.csv`).
 K-Means and GMM (full covariance), K = 2–15, four representations (sqrt/CLR shares × weights A/B), 30k-customer pool.
 Stability = ARI between models fitted on two random halves, 5 repeats.
 
@@ -44,7 +44,7 @@ which K-Means could merge.
 
 ### GMM fix: variance floor (`reg_covar`)
 
-Script: `kode/clustering/07_gmm_regcovar.py` (table `gmm_regcovar.csv`, log `outputs/clustering/gmm_regcovar.log`).
+Script: `kode/clustering/07_gmm_regcovar.py` (table `gmm_regcovar.csv`, log `kode/outputs/clustering/gmm_regcovar.log`).
 `reg_covar` adds a minimum variance to every column in every cluster, so a 0/1 column can no longer make a
 cluster "infinitely thin". Weighted column variances in sqrt_B run from 0.099 (category shares) to 0.331.
 
@@ -75,7 +75,7 @@ differently is the tie-breaker.
 
 ## 3b. Four methods compared, K = 4–7 (18 Nov)
 
-Script: `kode/clustering/08_compare_methods.py` (log `outputs/clustering/compare_methods.log`; tables
+Script: `kode/clustering/08_compare_methods.py` (log `kode/outputs/clustering/compare_methods.log`; tables
 `methods_summary.csv`, `methods_agreement.csv`, `hdbscan_grid.csv`). sqrt_B; K-Means and GMM on all customers,
 Ward on a 15k sample, HDBSCAN on the same 15k sample.
 
@@ -117,7 +117,7 @@ web users.
 
 ## Rerun with 28 features (v2, 18 Nov)
 
-Same scripts (06, 07, 08), same seeds; only change: device = `perangkat_ios` only. Logs in `outputs/clustering/`.
+Same scripts (06, 07, 08), same seeds; only change: device = `perangkat_ios` only. Logs in `kode/outputs/clustering/`.
 
 ### Criteria per K (sqrt_B)
 

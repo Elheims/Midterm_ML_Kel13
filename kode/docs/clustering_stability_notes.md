@@ -1,6 +1,6 @@
 # Task 3: Stability of the final clustering (phase 4, part e)
 
-Script: `kode/clustering/09_stability.py` (log `outputs/clustering/stability.log`; tables `stability_global.csv`,
+Script: `kode/clustering/09_stability.py` (log `kode/outputs/clustering/stability.log`; tables `stability_global.csv`,
 `stability_jaccard.csv`). Final model: K-Means, K = 6, sqrt_B, `n_init = 10`, seed 42.
 
 ## Design (approved by member 1, 18 Nov)

@@ -1,6 +1,6 @@
 # Task 3: Preprocessing (phase 1, part a)
 
-Script: `kode/clustering/03_preprocess.py`. Tables: `outputs/clustering/tables/prep_rules.csv`, `prep_skew.csv`.
+Script: `kode/clustering/03_preprocess.py`. Tables: `kode/outputs/clustering/tables/prep_rules.csv`, `prep_skew.csv`.
 Output: `data/processed/clustering_prep_clr.parquet` and `clustering_prep_sqrt.parquet` (118,200 customers × 61
 standardized features each), `clustering_bots.csv` (1,800 ids).
 

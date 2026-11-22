@@ -1,7 +1,7 @@
 """Task 3, phase 2 (part b): apply the feature selection and group weights.
 
 Evidence for every decision: 04_feature_tests.py (fs_relevance.csv, fs_redundancy.csv) and
-docs/clustering_feature_selection_notes.md.
+kode/docs/clustering_feature_selection_notes.md.
 
   - Drop noise: R2_outside < 0.02 and eta2_max < 0.01.
   - Device: keep perangkat_ios only (android ~ not-iOS; web is noise and made a fake cluster in 3b).
@@ -13,7 +13,7 @@ docs/clustering_feature_selection_notes.md.
 
 Outputs (data/processed/): clustering_features_clr.parquet, clustering_features_sqrt.parquet
   (standardized, NOT weighted; multiply by the weights to get option B)
-Tables: outputs/clustering/tables/fs_selection.csv (every column: decision, reason, group, weight)
+Tables: kode/outputs/clustering/tables/fs_selection.csv (every column: decision, reason, group, weight)
 
 Run:  .venv/Scripts/python.exe kode/clustering/05_select_features.py
 """

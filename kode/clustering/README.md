@@ -27,7 +27,7 @@ export DATA_DIR=/path/ke/data_uts_ml          # Windows PowerShell: $env:DATA_DI
 | `--quick` | 03, 04, 05, 10, 11, 12 | sekitar 3 menit |
 
 Kedua mode mulai dari data mentah; mode cepat tidak memakai tabel yang tersimpan. Setiap skrip dijalankan
-sebagai proses terpisah dan keluarannya disimpan di `outputs/clustering/<nama>.log`. Proses berhenti pada
+sebagai proses terpisah dan keluarannya disimpan di `kode/outputs/clustering/<nama>.log`. Proses berhenti pada
 tahap pertama yang gagal. Di akhir, `run_all.py` mencetak MD5 `cluster.csv`; hasil kami
 `02dadaa8c1d141b631796d2c9148c81a`.
 
@@ -43,7 +43,7 @@ python kode/clustering/03_preprocess.py && python kode/clustering/05_select_feat
 ```
 
 Lalu jalankan skrip untuk angka yang diminta. Hasilnya tercetak di layar dan tersimpan di
-`outputs/clustering/tables/`; bandingkan dengan `git diff`.
+`kode/outputs/clustering/tables/`; bandingkan dengan `git diff`.
 
 | Angka di laporan | Bagian | Skrip | Waktu | File hasil |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ dan `cluster.csv` yang identik dengan versi di repositori.
 
 ## Tahap
 
-Urutan tetap, karena setiap tahap membaca file dari tahap sebelumnya. Tabel ada di `outputs/clustering/tables/`.
+Urutan tetap, karena setiap tahap membaca file dari tahap sebelumnya. Tabel ada di `kode/outputs/clustering/tables/`.
 
 | Skrip | Bagian soal | Isi | Keluaran utama |
 |---|---|---|---|
@@ -79,8 +79,8 @@ Urutan tetap, karena setiap tahap membaca file dari tahap sebelumnya. Tabel ada 
 | `10_anomalies.py` | g | anomali (bot) untuk label −1 | `anomaly_*.csv` |
 | `11_profiles.py` | f | nama segmen, profil, dan aksi pemasaran | `profile_*.csv` |
 | `12_cluster_csv.py` | – | tulis dan cek `cluster.csv` | `cluster.csv` |
-| `13_report_figures.py` | c, d, f | gambar pemilihan K, profil segmen, porsi pendapatan | `laporan/figures/clustering_*.png` |
-| `fig_anomaly_evidence.py` | g | gambar bukti anomali | `laporan/figures/clustering_anomali_*.png` |
+| `13_report_figures.py` | c, d, f | gambar pemilihan K, profil segmen, porsi pendapatan | `kode/laporan/figures/clustering_*.png` |
+| `fig_anomaly_evidence.py` | g | gambar bukti anomali | `kode/laporan/figures/clustering_anomali_*.png` |
 
 `coda.py` berisi fungsi bantu untuk data porsi (dipakai oleh 03 dan 05). `figstyle.py` mengatur gaya
 gambar laporan (bahasa Indonesia, desimal koma, palet yang sama untuk semua gambar). `00_explore.ipynb` hanya untuk

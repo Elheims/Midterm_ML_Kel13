@@ -1,6 +1,6 @@
 # Task 3: Clustering data audit (part 1)
 
-Source: `kode/clustering/01_audit.py` (all numbers below come from it; tables in `outputs/clustering/tables/audit_*.csv`).
+Source: `kode/clustering/01_audit.py` (all numbers below come from it; tables in `kode/outputs/clustering/tables/audit_*.csv`).
 Data: `clustering.csv.gz`, 120,000 customers × 60 columns, one row per customer, 90-day summary.
 
 ## Clean (no action needed)

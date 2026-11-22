@@ -18,7 +18,7 @@ Measures:
 
 Limit: preprocessing (scaling, weights) stays fixed from the full data; only the clustering step is resampled.
 
-Outputs (outputs/clustering/tables/): stability_global.csv, stability_jaccard.csv
+Outputs (kode/outputs/clustering/tables/): stability_global.csv, stability_jaccard.csv
 
 Run:  .venv/Scripts/python.exe kode/clustering/09_stability.py   (a few minutes, 8 parallel jobs)
 """

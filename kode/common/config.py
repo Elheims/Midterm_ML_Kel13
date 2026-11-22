@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_RAW = Path(os.environ["DATA_DIR"]) if os.environ.get("DATA_DIR") else ROOT / "data" / "raw"
 DATA_INTERIM = ROOT / "data" / "interim"
 DATA_PROCESSED = ROOT / "data" / "processed"
-OUTPUTS = ROOT / "outputs"
-LAPORAN_FIG = ROOT / "laporan" / "figures"
+# Everything except the six graded items lives under kode/, so the repo root holds only those items.
+OUTPUTS = ROOT / "kode" / "outputs"
+LAPORAN_FIG = ROOT / "kode" / "laporan" / "figures"
 
 # Final submission files live at the repo root (names are graded automatically)
 PRED_REGRESI = ROOT / "prediksi_regresi.csv"

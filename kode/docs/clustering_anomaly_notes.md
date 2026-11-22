@@ -1,8 +1,8 @@
 # Task 3: Anomalies (phase 5, part g)
 
-Script: `kode/clustering/10_anomalies.py` (log `outputs/clustering/anomalies.log`; tables `anomaly_*.csv`).
-Figures: `kode/clustering/fig_anomaly_evidence.py` (`laporan/figures/clustering_anomali_*.png`, Indonesian, redone
-on 21 Nov; the English `outputs/clustering/figures/anomaly_1..4_*.png` were removed).
+Script: `kode/clustering/10_anomalies.py` (log `kode/outputs/clustering/anomalies.log`; tables `anomaly_*.csv`).
+Figures: `kode/clustering/fig_anomaly_evidence.py` (`kode/laporan/figures/clustering_anomali_*.png`, Indonesian, redone
+on 21 Nov; the English `kode/outputs/clustering/figures/anomaly_1..4_*.png` were removed).
 Output: `data/processed/clustering_anomalies.csv` (`id_pelanggan`, `reason`), used for `cluster.csv` in phase 7.
 
 ## Decision (approved by member 1, 18 Nov)

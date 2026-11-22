@@ -13,7 +13,7 @@ classification code; no pull request to the group repo until member 1 asks (plan
 
 ## Step 1: cluster.csv
 
-Script: `kode/clustering/12_cluster_csv.py` (log `outputs/clustering/cluster_csv.log`). Output: `cluster.csv` at the repo root.
+Script: `kode/clustering/12_cluster_csv.py` (log `kode/outputs/clustering/cluster_csv.log`). Output: `cluster.csv` at the repo root.
 
 | Cluster | Segment | Customers | Share |
 |---|---|---|---|
@@ -77,12 +77,12 @@ progress output. No log holds a local path.
 ## Step 3: report figures
 
 Scripts: `kode/clustering/13_report_figures.py` (new), `kode/clustering/fig_anomaly_evidence.py` (redone), shared style
-in `kode/clustering/figstyle.py`. Both run in `run_all.py` (full run only). Output: `laporan/figures/clustering_*.png`.
+in `kode/clustering/figstyle.py`. Both run in `run_all.py` (full run only). Output: `kode/laporan/figures/clustering_*.png`.
 
 Decisions of member 1 (21 Nov): four figures in the report body and three in the appendix (appendices do not count
 toward the 18 pages); parts a, b and e use tables instead of figures; decimal comma in figures, like the report text
 (Sandy's figures use a decimal point, to be raised with Sandy); no title inside a figure, the LaTeX caption carries
-the message; figures are written straight to `laporan/figures/`.
+the message; figures are written straight to `kode/laporan/figures/`.
 
 | File | Where | Part | Shows | Height (in) |
 |---|---|---|---|---|
@@ -101,12 +101,12 @@ the corrected v2 run (746.1 thousand at K = 6); the 649.6 thousand in the v1 par
 Checks: every figure inspected as an image (label collisions and clipped text fixed); both scripts run twice give
 byte-identical PNGs; numbers in the figures come from the saved tables (no number typed by hand, except the
 Indonesian labels of the ARI-cost options, which the script checks against the table). The English figures in
-`outputs/clustering/figures/` were removed.
+`kode/outputs/clustering/figures/` were removed.
 
 ## Step 4: report draft (22 Nov)
 
-Files: `laporan/sections/clustering.tex` (parts a-g), `laporan/sections/clustering_lampiran.tex` (appendix: three
-anomaly figures), one `\input` line added to `laporan/main.tex` after the reproducibility appendix.
+Files: `kode/laporan/sections/clustering.tex` (parts a-g), `kode/laporan/sections/clustering_lampiran.tex` (appendix: three
+anomaly figures), one `\input` line added to `kode/laporan/main.tex` after the reproducibility appendix.
 Member 1 reviewed parts a-e piece by piece, then asked for the rest as a full draft to trim personally.
 
 - Length: Task 3 body runs to about 7.3 pages (pages 1-8 of the current PDF), over the 6-page budget; member 1 trims.

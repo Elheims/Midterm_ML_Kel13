@@ -1,6 +1,6 @@
 """Task 3, phase 1 (part a): preprocessing.
 
-Decisions (see docs/clustering_preprocessing_notes.md for the why):
+Decisions (see kode/docs/clustering_preprocessing_notes.md for the why):
   1. Set aside the bot-like customers (audit F10); they become cluster -1 later.
   2. Clip three small groups of invalid values (F5-F7). Leave recency/returns as they are (F4, F8).
   3. Keep the zero-order customers' zeros (they are real, see 02_check_zero_block.py).
@@ -16,7 +16,7 @@ Feature selection (dropping n*, redundancy, weights) is phase 2, so all columns 
 Outputs (data/processed/, not committed):
   clustering_prep_clr.parquet, clustering_prep_sqrt.parquet  standardized features, index id_pelanggan
   clustering_bots.csv                                        ids set aside as anomalies
-Tables (outputs/clustering/tables/): prep_rules.csv, prep_skew.csv
+Tables (kode/outputs/clustering/tables/): prep_rules.csv, prep_skew.csv
 
 Run:  .venv/Scripts/python.exe kode/clustering/03_preprocess.py
 """

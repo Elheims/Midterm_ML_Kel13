@@ -1,7 +1,7 @@
 # Task 3: Feature selection (phase 2, part b)
 
-Script: `kode/clustering/04_feature_tests.py` (log: `outputs/clustering/fs_tests.log`).
-Tables: `outputs/clustering/tables/fs_relevance.csv`, `fs_redundancy.csv`. Bots excluded; sqrt version of shares.
+Script: `kode/clustering/04_feature_tests.py` (log: `kode/outputs/clustering/fs_tests.log`).
+Tables: `kode/outputs/clustering/tables/fs_relevance.csv`, `fs_redundancy.csv`. Bots excluded; sqrt version of shares.
 
 ## Tests
 
@@ -51,12 +51,12 @@ alone is noise (R²_outside −0.003, η² 0.004).
 
 > **Correction (18 Nov).** The first version kept all three device columns "because device is one variable".
 > Phase 3b showed this was wrong: K-Means and GMM spent a whole cluster on web users (7.7%, standing out on
-> `perangkat_web` only). The results of that version are archived in `outputs/clustering/archive_v1_device3/`.
+> `perangkat_web` only). The results of that version are archived in `kode/outputs/clustering/archive_v1_device3/`.
 
 ## Applied (17 Nov)
 
 Script: `kode/clustering/05_select_features.py`. Table with the decision and reason for every column:
-`outputs/clustering/tables/fs_selection.csv`. Output: `data/processed/clustering_features_{sqrt,clr}.parquet`
+`kode/outputs/clustering/tables/fs_selection.csv`. Output: `data/processed/clustering_features_{sqrt,clr}.parquet`
 (118,200 × 28, standardized, unweighted).
 
 | Decision | Columns |
