@@ -1,0 +1,2 @@
+# graded file: same bytes (LF) on every checkout, so its MD5 matches kode/clustering/README.md
+cluster.csv text eol=lf

@@ -1,0 +1,8 @@
+option,extra_customers,ari_lost,main
+A. Bots only,0,0.0,True
+Bots + 118 farthest (0.1%),118,0.0013,False
+B. Bots + 317 farthest in segment (z > 3),317,0.0034,True
+Bots + 591 farthest (0.5%),591,0.0064,False
+"Bots + 1,182 farthest (1%)",1182,0.0128,False
+"Bots + 2,364 farthest (2%)",2364,0.0258,False
+"C. Bots + 13,346 boundary customers",13346,0.162,True

@@ -1,0 +1,29 @@
+\section{Task 3: Bukti tambahan anomali}
+\label{sec:c-lampiran}
+% Dibuat oleh kode/clustering/fig_anomaly_evidence.py (tabel anomaly_distance.csv, anomaly_detectors.csv,
+% anomaly_ari_cost.csv dari 10_anomalies.py).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{clustering_anomali_jarak}
+\caption{Jarak setiap pelanggan (bot tidak termasuk) ke pusat segmen terdekat, skala log. Jumlah pelanggan turun
+mulus sampai pelanggan terjauh tanpa puncak kedua, jadi tidak ada kelompok pencilan terpisah.}
+\label{fig:c-lamp-jarak}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{clustering_anomali_detektor}
+\caption{Irisan (Jaccard) pelanggan yang ditandai paling tidak biasa oleh jarak ke pusat segmen, Isolation Forest,
+dan LOF (LOF pada 30.000 pelanggan). Kelompok pencilan yang nyata akan ditandai oleh semua detektor sehingga
+irisannya mendekati 1.}
+\label{fig:c-lamp-detektor}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{clustering_anomali_biaya_ari}
+\caption{Simulasi ARI yang hilang bila pelanggan normal ikut diberi label $-1$. Label K-Means dianggap kebenaran
+dan $-1$ dihitung sebagai satu kelompok tambahan. Biru: opsi yang dibandingkan (A dipilih).}
+\label{fig:c-lamp-biaya}
+\end{figure}

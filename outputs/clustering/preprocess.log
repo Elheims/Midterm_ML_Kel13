@@ -1,0 +1,67 @@
+rata2_keranjang (rupiah), observed vs filled-in, p10/p50/p90:
+      observed    filled
+0.1   69700.0  118400.0
+0.5  183900.0  178800.0
+0.9  596400.0  291000.0 
+
+         step                                                                 rule  rows_affected
+       1 bots   robust z > 10 on sessions, wishlist and ad clicks: set aside as -1           1800
+       2 clip                                              rasio_konversi > 1 -> 1            656
+       2 clip                             belanja_30h > belanja_90h -> belanja_90h            100
+       2 clip                          ulasan_90h > frekuensi_90h -> frekuensi_90h            136
+       2 keep    recency_hari > 90 with orders: kept (carries segment information)           5248
+       2 keep                                      retur_90h > frekuensi_90h: kept           5997
+  4 transform                             log1p on 15 count/money/duration columns         118200
+  4 transform                                               sqrt on rasio_konversi         118200
+     3 impute rata2_keranjang undefined (0 orders): median of 10 nearest customers           6647
+5 composition              kat: rows with >= 1 zero share replaced (delta=6.5e-05)          72109
+5 composition              jam: rows with >= 1 zero share replaced (delta=6.5e-05)            146
+6 categorical              perangkat -> 3 one-hot columns; kota_tier kept as 1/2/3         118200
+  7 winsorize                            clr: values clipped to p0.5/p99.5 (cells)          53771
+  7 winsorize                           sqrt: values clipped to p0.5/p99.5 (cells)          44895
+
+skew before (raw, bots removed) and after (transformed + winsorized):
+                   skew_raw  skew_after
+recency_hari           7.96        0.79
+frekuensi_90h          3.54       -0.21
+belanja_90h            7.50       -2.99
+rata2_keranjang        3.57        0.29
+item_per_pesanan       3.48        0.70
+retur_90h              2.82        0.78
+ulasan_90h             2.95        0.57
+sesi_per_minggu        2.29       -0.01
+durasi_sesi_menit      1.69        0.15
+lama_member_bulan      3.27       -0.25
+jumlah_alamat          1.42        0.91
+wishlist               1.40       -0.60
+klik_iklan_30h         1.61       -0.33
+belanja_30h            8.20       -2.82
+frekuensi_30h          3.38        0.15
+rasio_konversi         2.43        0.74
+
+CLR columns, range after winsorizing (zero replacement makes long left tails):
+                             min   50%   max
+clr_porsi_fashion          -4.95  1.69  5.01
+clr_porsi_elektronik       -5.66  0.67  3.89
+clr_porsi_kecantikan       -5.43  1.17  4.32
+clr_porsi_rumah_tangga     -5.37  1.20  4.29
+clr_porsi_makanan_minuman  -4.62  1.76  5.06
+clr_porsi_ibu_bayi         -5.73  0.55  3.92
+clr_porsi_olahraga         -5.86 -0.08  3.12
+clr_porsi_hobi             -5.85 -0.07  3.15
+clr_porsi_otomotif         -5.94 -0.55  2.85
+clr_porsi_kesehatan        -5.84 -0.07  3.10
+clr_porsi_buku_alat_tulis  -5.93 -0.54  2.83
+clr_porsi_voucher_digital  -5.64  0.77  4.01
+clr_porsi_gadget_aksesoris -5.64  0.72  3.85
+clr_porsi_perabot          -5.83  0.06  3.27
+clr_porsi_pertanian        -6.03 -1.22  2.62
+clr_porsi_lainnya          -5.67  0.52  3.50
+clr_porsi_jam_pagi         -3.15  0.08  2.42
+clr_porsi_jam_siang        -3.19  0.01  2.13
+clr_porsi_jam_sore         -3.31 -0.04  2.02
+clr_porsi_jam_malam        -3.04  0.17  2.59
+
+clr: 118,200 customers x 61 features, NaN=0, mean range [-1.35e-15, 4.23e-16], sd range [1.000, 1.000]
+
+sqrt: 118,200 customers x 61 features, NaN=0, mean range [-1.35e-15, 4.50e-16], sd range [1.000, 1.000]

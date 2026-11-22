@@ -1,0 +1,8 @@
+columns used,n_cols,AUC_mean,AUC_sd
+category shares,16,0.597,0.008
+time-of-day shares,4,0.561,0.005
+payment/promo,4,0.716,0.005
+activity,9,0.899,0.002
+profile,4,0.632,0.007
+all of the above,38,0.907,0.002
+noise check: n01-n15 only,15,0.499,0.01

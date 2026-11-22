@@ -1,0 +1,7 @@
+K,scheme,replicates,ARI_ref_mean,ARI_ref_sd,ARI_ref_min,ARI_pair_mean,ARI_pair_sd,ARI_pair_min,Jaccard_worst_cluster
+5,bootstrap,50,0.988,0.027,0.801,0.981,0.036,0.802,0.979
+5,subsample20,50,0.944,0.08,0.791,0.916,0.086,0.79,0.876
+6,bootstrap,50,0.994,0.001,0.992,0.992,0.001,0.988,0.991
+6,subsample20,50,0.988,0.002,0.984,0.984,0.003,0.974,0.981
+7,bootstrap,50,0.989,0.002,0.984,0.986,0.003,0.975,0.975
+7,subsample20,50,0.98,0.004,0.972,0.972,0.006,0.952,0.952

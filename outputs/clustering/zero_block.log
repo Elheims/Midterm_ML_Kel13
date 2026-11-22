@@ -1,0 +1,91 @@
+after removing 1,800 bots: 6,647 zero-order vs 111,553 normal
+
+Test 1: standardized mean difference, zero-order minus normal (log scale for activity counts)
+                                     group    SMD  median_zero  median_normal
+recency_hari                      activity  1.090        3.676          2.361
+ulasan_90h                        activity -1.058        0.000          1.000
+sesi_per_minggu                   activity -0.760        1.256          1.886
+persen_cod                   payment/promo  0.587        0.417          0.251
+item_per_pesanan                  activity -0.263        2.000          2.000
+lama_member_bulan                  profile  0.233        3.077          2.821
+umur                               profile  0.199       34.000         33.000
+retur_90h                         activity -0.197        0.000          0.000
+persen_voucher               payment/promo -0.191        0.444          0.512
+persen_flash_sale            payment/promo -0.175        0.329          0.371
+porsi_jam_sore          time-of-day shares  0.171        0.218          0.189
+porsi_kesehatan            category shares  0.143        0.022          0.016
+porsi_jam_malam         time-of-day shares -0.140        0.226          0.246
+porsi_olahraga             category shares  0.135        0.022          0.016
+porsi_fashion              category shares -0.133        0.092          0.100
+porsi_lainnya              category shares  0.130        0.038          0.030
+porsi_hobi                 category shares  0.125        0.022          0.016
+porsi_buku_alat_tulis      category shares  0.123        0.014          0.010
+porsi_otomotif             category shares  0.104        0.014          0.010
+porsi_ibu_bayi             category shares -0.098        0.030          0.032
+porsi_makanan_minuman      category shares -0.098        0.102          0.107
+porsi_jam_pagi          time-of-day shares -0.076        0.215          0.220
+porsi_jam_siang         time-of-day shares  0.070        0.218          0.201
+porsi_perabot              category shares  0.069        0.023          0.019
+persen_paylater              payment/promo -0.063        0.169          0.161
+porsi_kecantikan           category shares -0.059        0.058          0.059
+porsi_pertanian            category shares  0.047        0.007          0.005
+porsi_voucher_digital      category shares -0.039        0.040          0.040
+kota_tier                          profile -0.012        2.000          2.000
+porsi_elektronik           category shares  0.007        0.039          0.035
+durasi_sesi_menit                 activity -0.007        7.990          8.020
+porsi_gadget_aksesoris     category shares  0.006        0.040          0.037
+rating_beri_rata2                 activity -0.006        4.400          4.400
+porsi_rumah_tangga         category shares -0.005        0.061          0.060
+wishlist                          activity  0.003        2.303          2.303
+klik_iklan_30h                    activity  0.002        1.792          1.792
+jumlah_alamat                      profile -0.001        1.000          1.000
+
+largest |SMD| per group:
+group
+activity              1.090
+category shares       0.143
+payment/promo         0.587
+profile               0.233
+time-of-day shares    0.171
+
+perangkat share:
+            normal  zero-order
+perangkat                    
+android     0.646       0.677
+ios         0.266       0.235
+web         0.088       0.088
+
+Test 2: can a model tell zero-order customers apart? (5-fold ROC-AUC; 0.5 = no)
+             columns used  n_cols  AUC_mean  AUC_sd
+          category shares      16     0.597   0.008
+       time-of-day shares       4     0.561   0.005
+            payment/promo       4     0.716   0.005
+                 activity       9     0.899   0.002
+                  profile       4     0.632   0.007
+         all of the above      38     0.907   0.002
+noise check: n01-n15 only      15     0.499   0.010
+
+Test 3a: customers per frekuensi_90h (bots excluded)
+frekuensi_90h
+0    6647
+1    9526
+2    9520
+3    8781
+4    8461
+5    7677
+6    7214
+7    6612
+
+Test 3b: zero-order (6,647) vs 1-2 orders (19,046), activity + all non-purchase columns
+    columns used  AUC_mean  AUC_sd
+        activity     0.669   0.004
+all of the above     0.672   0.005
+
+medians:
+                  zero-order  1-2 orders  3+ orders
+recency_hari          38.50       25.20       8.50
+sesi_per_minggu        2.51        3.37       5.90
+ulasan_90h             0.00        0.00       1.00
+persen_cod             0.42        0.37       0.23
+
+ulasan_90h > 0 among zero-order: 0; retur_90h > 0 among zero-order: 2,758

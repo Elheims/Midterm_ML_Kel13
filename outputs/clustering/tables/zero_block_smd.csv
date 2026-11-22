@@ -1,0 +1,38 @@
+,group,SMD,median_zero,median_normal
+recency_hari,activity,1.09,3.676,2.361
+ulasan_90h,activity,-1.058,0.0,1.0
+sesi_per_minggu,activity,-0.76,1.256,1.886
+persen_cod,payment/promo,0.587,0.417,0.251
+item_per_pesanan,activity,-0.263,2.0,2.0
+lama_member_bulan,profile,0.233,3.077,2.821
+umur,profile,0.199,34.0,33.0
+retur_90h,activity,-0.197,0.0,0.0
+persen_voucher,payment/promo,-0.191,0.444,0.512
+persen_flash_sale,payment/promo,-0.175,0.329,0.371
+porsi_jam_sore,time-of-day shares,0.171,0.218,0.189
+porsi_kesehatan,category shares,0.143,0.022,0.016
+porsi_jam_malam,time-of-day shares,-0.14,0.226,0.246
+porsi_olahraga,category shares,0.135,0.022,0.016
+porsi_fashion,category shares,-0.133,0.092,0.1
+porsi_lainnya,category shares,0.13,0.038,0.03
+porsi_hobi,category shares,0.125,0.022,0.016
+porsi_buku_alat_tulis,category shares,0.123,0.014,0.01
+porsi_otomotif,category shares,0.104,0.014,0.01
+porsi_ibu_bayi,category shares,-0.098,0.03,0.032
+porsi_makanan_minuman,category shares,-0.098,0.102,0.107
+porsi_jam_pagi,time-of-day shares,-0.076,0.215,0.22
+porsi_jam_siang,time-of-day shares,0.07,0.218,0.201
+porsi_perabot,category shares,0.069,0.023,0.019
+persen_paylater,payment/promo,-0.063,0.169,0.161
+porsi_kecantikan,category shares,-0.059,0.058,0.059
+porsi_pertanian,category shares,0.047,0.007,0.005
+porsi_voucher_digital,category shares,-0.039,0.04,0.04
+kota_tier,profile,-0.012,2.0,2.0
+porsi_elektronik,category shares,0.007,0.039,0.035
+durasi_sesi_menit,activity,-0.007,7.99,8.02
+porsi_gadget_aksesoris,category shares,0.006,0.04,0.037
+rating_beri_rata2,activity,-0.006,4.4,4.4
+porsi_rumah_tangga,category shares,-0.005,0.061,0.06
+wishlist,activity,0.003,2.303,2.303
+klik_iklan_30h,activity,0.002,1.792,1.792
+jumlah_alamat,profile,-0.001,1.0,1.0
