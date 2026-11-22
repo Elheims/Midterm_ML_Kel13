@@ -15,7 +15,7 @@ standardization → distance → method → number of clusters → interpret, te
 
 | Phase | Part | What | Evidence for the report | Status |
 |---|---|---|---|---|
-| 0. Audit | — | Find data problems | `docs/clustering_audit_notes.md`, `kode/clustering/01_audit.py` | done 12 Nov |
+| 0. Audit | — | Find data problems | `kode/docs/clustering_audit_notes.md`, `kode/clustering/01_audit.py` | done 12 Nov |
 | 1. Preprocessing | a | Fix impossible values; zero-order block as missing + impute; set bots aside; log1p skewed columns; CLR on shares (zero replacement); one-hot `perangkat`, ordinal `kota_tier`; scale | Skew before/after, rule table, plots | next |
 | 2. Feature selection | b | Drop `n*` noise (with a test); remove redundant information; weight feature groups | Keep/drop table with a reason per column | |
 | 3. Methods + K | c, d | K-Means, GMM, Agglomerative (Ward), HDBSCAN; K = 2–15 by silhouette, BIC, stability; agreement between methods | K-selection plot, method comparison table | |

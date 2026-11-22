@@ -1,7 +1,7 @@
 # Task 3: Segment profiles and marketing actions (phase 6, part f)
 
-Script: `kode/clustering/11_profiles.py` (log `outputs/clustering/profiles.log`).
-Tables: `outputs/clustering/tables/profile_segments.csv`, `profile_categories.csv`, `profile_checks.csv`, `profile_actions.csv`.
+Script: `kode/clustering/11_profiles.py` (log `kode/outputs/clustering/profiles.log`).
+Tables: `kode/outputs/clustering/tables/profile_segments.csv`, `profile_categories.csv`, `profile_checks.csv`, `profile_actions.csv`.
 
 Report language: Indonesian (matches the classification work in the team repo), so segment names are in Indonesian.
 

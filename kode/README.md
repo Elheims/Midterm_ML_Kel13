@@ -13,16 +13,16 @@ export DATA_DIR=/path/ke/data_uts_ml          # folder berisi clustering.csv.gz 
 
 Keluaran:
 * `cluster.csv` di root repositori (kolom `id_pelanggan, cluster`, 120.000 baris, −1 = anomali);
-* tabel di `outputs/clustering/tables/` dan gambar laporan di `laporan/figures/clustering_*.png`.
+* tabel di `kode/outputs/clustering/tables/` dan gambar laporan di `kode/laporan/figures/clustering_*.png`.
 
 Task 3 memakai lingkungan sendiri (Python 3.11.15, versi library di `kode/clustering/requirements.txt`) dan seed
 42 (`kode/common/config.py`). Cara mereproduksi satu angka laporan dalam beberapa menit ada di README Task 3.
 
 ## Laporan
 
-Sumber LaTeX ada di `laporan/` (bagian Task 3: `laporan/sections/clustering.tex` dan
+Sumber LaTeX ada di `kode/laporan/` (bagian Task 3: `kode/laporan/sections/clustering.tex` dan
 `clustering_lampiran.tex`). Kompilasi dengan [Tectonic](https://tectonic-typesetting.github.io) 0.17.0:
 
 ```bash
-cd laporan && tectonic -X compile main.tex && cp main.pdf ../laporan.pdf
+cd kode/laporan && tectonic -X compile main.tex && cp main.pdf ../../laporan.pdf
 ```

@@ -26,7 +26,7 @@ The first actions for Paylater Sering Retur and Pelanggan Dorman each failed one
 member 1, 18 Nov). Their checks stay in profile_checks.csv with peran = "aksi awal (diganti)". The correlation behind
 the new paylater action was examined after the first check failed, so it is marked exploratory.
 
-Outputs (outputs/clustering/tables/):
+Outputs (kode/outputs/clustering/tables/):
   profile_segments.csv    : all measures per segment, with the value for all customers
   profile_categories.csv  : the three categories most over-represented in each segment
   profile_actions.csv     : segment name, marketing action, success measure

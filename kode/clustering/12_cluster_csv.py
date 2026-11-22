@@ -10,7 +10,7 @@ Cluster numbers are arbitrary for the ARI score. At seed 42 they are:
 (11_profiles.py names the segments by measure, so a different numbering would not change the names.)
 
 Rows keep the order of the raw file. The script stops with an error if any format check fails, and checks
-that the segment sizes match outputs/clustering/tables/profile_segments.csv from phase 6.
+that the segment sizes match kode/outputs/clustering/tables/profile_segments.csv from phase 6.
 
 Run:  .venv/Scripts/python.exe kode/clustering/12_cluster_csv.py   (under a minute)
 """

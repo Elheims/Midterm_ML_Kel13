@@ -9,7 +9,7 @@ Bagian bertanda **[ISI]** harus dilengkapi anggota yang bersangkutan sebelum dea
 | --- | --- | --- |
 | Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, bagian Task 2 di `kode/README.md` | [ISI: tautan PR] |
 | Alifia | Task 1 (regresi) | [ISI: tautan PR] |
-| Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [ISI: tautan PR] |
+| Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [ISI: tautan PR] |
 
 Peran Alifia baru berisi nama task dari informasi Sandy; rincian file yang dikerjakan dan pembagian penulisan
 `laporan.pdf` perlu ditambahkan oleh yang bersangkutan.
@@ -58,14 +58,14 @@ Pemeriksaan yang sudah dilakukan terhadap pekerjaan Task 2:
 
 #### Alat
 Claude Code (CLI dari Anthropic), model Claude Opus 5.5, dijalankan di komputer Abdu. Catatan rinci per
-langkah (tanggal, apa yang dikerjakan AI, cara verifikasi) ada di `docs/ai_usage_log.md`.
+langkah (tanggal, apa yang dikerjakan AI, cara verifikasi) ada di `kode/docs/ai_usage_log.md`.
 
 #### Bagian yang dibantu
 * penulisan kode Task 3 di `kode/clustering/` (audit, pra-pemrosesan, uji dan seleksi fitur, pemindaian K,
   perbandingan empat metode, uji stabilitas, deteksi anomali, profil segmen, `cluster.csv`, `run_all.py`,
-  gambar laporan) beserta catatan di `docs/`;
+  gambar laporan) beserta catatan di `kode/docs/`;
 * usulan nama segmen dan aksi pemasaran;
-* draf bagian Task 3 di `laporan/`, yang kemudian disunting oleh Abdu.
+* draf bagian Task 3 di `kode/laporan/`, yang kemudian disunting oleh Abdu.
 
 Setiap pilihan metode diputuskan oleh Abdu setelah AI menjelaskan alasan dan alternatifnya, antara lain:
 penanganan pelanggan tanpa order, fitur yang dibuang dan bobot kelompok, K-Means dengan K = 6, desain uji

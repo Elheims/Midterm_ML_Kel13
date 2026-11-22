@@ -2,7 +2,7 @@
 
 Read-only: checks structure, missing values, validity rules from kamus_data.md,
 internal consistency, distributions/outliers, categoricals and redundancy.
-Writes tables to outputs/clustering/tables/ and prints a summary.
+Writes tables to kode/outputs/clustering/tables/ and prints a summary.
 
 Run:  .venv/Scripts/python.exe kode/clustering/01_audit.py
 """
@@ -237,4 +237,4 @@ sk = pd.DataFrame({c: [df.loc[fpos, c].skew(), np.log1p(df.loc[fpos, c]).skew()]
 print(sk)
 sk.to_csv(TAB / "audit_skew.csv")
 
-print("\nAudit tables written to", TAB.relative_to(OUTPUTS.parent).as_posix())  # relative: no local path in the log
+print("\nAudit tables written to", TAB.relative_to(OUTPUTS.parents[1]).as_posix())  # relative: no local path in the log

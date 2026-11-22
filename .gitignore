@@ -13,21 +13,21 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Large intermediate artifacts
-outputs/**/*.parquet
-outputs/**/*.joblib
+kode/outputs/**/*.parquet
+kode/outputs/**/*.joblib
 catboost_info/
 
 # LaTeX build files (keep laporan.pdf at repo root)
-laporan/*.aux
-laporan/*.log
-laporan/*.out
-laporan/*.toc
-laporan/*.bbl
-laporan/*.blg
-laporan/*.fls
-laporan/*.fdb_latexmk
-laporan/*.synctex.gz
-laporan/main.pdf
+kode/laporan/*.aux
+kode/laporan/*.log
+kode/laporan/*.out
+kode/laporan/*.toc
+kode/laporan/*.bbl
+kode/laporan/*.blg
+kode/laporan/*.fls
+kode/laporan/*.fdb_latexmk
+kode/laporan/*.synctex.gz
+kode/laporan/main.pdf
 
 # OS / editor
 .DS_Store

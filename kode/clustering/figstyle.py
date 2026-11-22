@@ -2,7 +2,7 @@
 
 - No title inside a figure: the LaTeX caption carries the message.
 - Indonesian text and number format: decimal comma, thousands dot (0,106; 118.200).
-- Saved straight to laporan/figures/ with the prefix clustering_, so run_all.py always refreshes the report.
+- Saved straight to kode/laporan/figures/ with the prefix clustering_, so run_all.py always refreshes the report.
 - Colours: the validated default palette of the dataviz guide (categorical slots 1-2, blue sequential ramp,
   blue <-> red diverging pair with a grey midpoint).
 - Width 6.5 in = the text width of the report (A4, 2.2 cm margins), so 9 pt here prints as 9 pt.
@@ -60,4 +60,4 @@ def save(fig, name):
     path = LAPORAN_FIG / f"clustering_{name}.png"
     fig.savefig(path, dpi=300)
     plt.close(fig)
-    print("saved", path.relative_to(LAPORAN_FIG.parents[1]))
+    print("saved", path.relative_to(LAPORAN_FIG.parents[2]).as_posix())  # path from the repo root

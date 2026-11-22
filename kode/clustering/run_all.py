@@ -7,7 +7,7 @@ Run from any folder with the Task 3 environment (kode/clustering/requirements.tx
 Raw data: env DATA_DIR = folder that holds clustering.csv.gz; default data/raw.
 
 Each script runs in its own process, exactly as if started by hand, and its printed output goes to
-outputs/clustering/<name>.log. The run stops at the first stage that fails, so no later stage can
+kode/outputs/clustering/<name>.log. The run stops at the first stage that fails, so no later stage can
 silently use an old file. The quick run still starts from the raw data: no saved table is reused.
 """
 import argparse
