@@ -1,3 +1,63 @@
+# Kode UTS Machine Learning, Kelompok 13
+
+Setiap task punya bagian sendiri di bawah ini dengan perintah reproduksinya. Bagian Task 1 (regresi) ditambahkan
+oleh anggota yang mengerjakannya.
+
+## Task 2 (klasifikasi): deteksi fraud transaksi
+
+Kode ada di satu file, `kode/klasifikasi_fraud.ipynb` (fungsi pendukung ada di bagian 0 notebook). Semua angka dan gambar Task 2 di laporan dicetak
+dan dibuat oleh notebook itu, mulai dari data mentah, dengan satu perintah:
+
+```bash
+pip install -r kode/requirements.txt                           # Python 3.14 (diuji pada 3.14.7)
+# lokasi data: folder berisi klasifikasi_train.csv.gz dan klasifikasi_test.csv.gz
+export DATA_DIR=/path/ke/data_uts_ml          # Windows PowerShell: $env:DATA_DIR = "C:\path\ke\data_uts_ml"
+jupyter nbconvert --to notebook --execute --inplace kode/klasifikasi_fraud.ipynb
+```
+
+Jika `DATA_DIR` tidak diset, kode mencari `data/` atau `data_uts_ml/` di root repositori, lalu
+`~/Downloads/data_uts_ml`. Waktu eksekusi sekitar 9 menit (Linux) sampai 24 menit (Windows) pada CPU 12 inti, tanpa GPU.
+
+| File | Fungsi |
+| --- | --- |
+| `klasifikasi_fraud.ipynb` | Satu-satunya file kode: fungsi pendukung (pemuatan data, fitur riwayat, fitur label dengan jeda, skema validasi, model, metrik), audit data, validasi, imbalance, pergeseran pola, kalibrasi, keputusan, prediksi final, analisis error. |
+| `requirements.txt` | Versi library Task 2. |
+
+Keluaran:
+* `prediksi_klasifikasi.csv` di root repositori (kolom `id_transaksi, prob, tandai`, 106.674 baris);
+* gambar laporan di `kode/laporan/figures/klasifikasi_*.png`.
+
+Variabel lingkungan opsional: `OUT_DIR` (folder keluaran CSV, bawaan `..`).
+
+Task 2 memakai lingkungan sendiri (Python 3.14, versi library di `kode/requirements.txt`) dan seed 42; prediksi final
+adalah rata-rata 3 seed (42, 43, 44). Pembagian data berbasis waktu sehingga deterministik. Versi library dicetak di
+sel pertama notebook. Hasil bisa berbeda di digit terakhir bila jumlah thread LightGBM/XGBoost berbeda.
+
+### Keputusan desain utama
+
+* **Fitur dikeluarkan:** `flag_review_manual` (terbentuk setelah transaksi dan tidak informatif di data uji)
+  dan `v15` (tren waktu). Bukti dan dampaknya ada di bagian 1 notebook.
+* **Label belum matang:** 28 hari terakhir data latih (mulai 4 Agt 2025) tidak dipakai sebagai label latih
+  maupun fitur berbasis label; validasi memakai embargo 28 hari yang sama.
+* **Fitur riwayat berjendela tetap**, bukan akumulasi sejak awal log (akumulasi menjadi proxy waktu).
+* **Keputusan:** `tandai = 1` jika `k x prob x nominal > 25.000`, dengan `prob` terkalibrasi (Platt dengan
+  jangkar prevalensi) dan `k = 1` kecuali tuning pada validasi menghemat biaya paling sedikit 3%.
+
+### Google Colab (opsional)
+
+Notebook bisa **Run All** di runtime Colab, baik lewat browser maupun lewat ekstensi Colab di VS Code, tanpa
+menyalin apa pun ke Drive. Kernel Colab berjalan di mesin Colab dan tidak melihat file lokal, jadi sel setup di bagian
+atas notebook (aktif hanya di Colab) membuat folder kerja `/content/kode_klasifikasi` dan mengunduh
+`klasifikasi_train.csv.gz` dan `klasifikasi_test.csv.gz` dari folder Google Drive kelompok (`DATA_GDRIVE_URL` di sel
+setup) ke `/content/data_uts_ml`, sekitar 87 MB. Karena semua kode ada di notebook, tidak ada file lain yang perlu diunggah.
+
+Pilih kernel Colab lalu jalankan semua sel. Jangan menjalankan `pip install -r kode/requirements.txt`: Colab sudah
+punya library yang dibutuhkan dengan versinya sendiri, sedangkan versi di `requirements.txt` dikunci untuk Python 3.14.
+Hasil ditulis ke `/content/prediksi_klasifikasi.csv` dan `/content/kode_klasifikasi/laporan/figures/`; unduh bila perlu.
+Waktu jalan sekitar 55 menit (diukur, Colab dengan Python 3.13, pandas 2.2.3, scikit-learn 1.6.1, LightGBM 4.6.0)
+karena CPU Colab jauh lebih lambat. Angka utama (prob rata-rata 0,6826%, 1.431 transaksi ditandai) sama dengan run
+lokal; hanya perbandingan XGBoost/blend di bagian model yang bergeser sedikit.
+
 ## Task 3 (clustering): segmentasi pelanggan
 
 Kode ada di `kode/clustering/`, dengan penjelasan lengkap di [`kode/clustering/README.md`](clustering/README.md).

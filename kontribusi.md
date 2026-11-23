@@ -7,7 +7,7 @@ Bagian bertanda **[ISI]** harus dilengkapi anggota yang bersangkutan sebelum dea
 
 | Anggota | Peran / bagian yang dikerjakan | Pull request |
 | --- | --- | --- |
-| Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, bagian Task 2 di `kode/README.md` | [ISI: tautan PR] |
+| Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, gambar Task 2 di `kode/laporan/figures/`, bagian Task 2 di `kode/README.md` | [#1](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/1) |
 | Alifia | Task 1 (regresi) | [ISI: tautan PR] |
 | Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [#2](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/2), [#3](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/3) |
 
@@ -25,10 +25,11 @@ Claude Code (CLI dari Anthropic), model Claude Sonnet 5.5, dijalankan di kompute
 Bantuan AI untuk **Task 2 (klasifikasi fraud detection)** mencakup:
 
 * eksplorasi dan audit data latih/uji (kebocoran label, kematangan label, pergeseran distribusi);
-* penulisan kode: `kode/fraud_lib.py` dan `kode/klasifikasi_fraud.ipynb` (fitur riwayat, skema validasi
+* penulisan kode di satu notebook, `kode/klasifikasi_fraud.ipynb` (fungsi pendukung di bagian 0; fitur riwayat, skema validasi
   berbasis waktu, model LightGBM/XGBoost/regresi logistik, penanganan imbalance, kalibrasi, keputusan berbasis
   biaya, analisis error);
-* penyusunan `kode/README.md`, `kode/requirements.txt`, dan `.gitignore`;
+* sel setup Google Colab di notebook (unduh data otomatis) agar notebook bisa Run All di Colab;
+* penyusunan `kode/README.md` dan `kode/requirements.txt`;
 * penulisan dokumen ini (kerangka dan bagian alat AI).
 
 Tidak ada data eksternal yang dipakai. Model yang dipakai hanya ML klasik (LightGBM dengan seed tetap,
@@ -53,6 +54,9 @@ Pemeriksaan yang sudah dilakukan terhadap pekerjaan Task 2:
 7. **Keterbatasan dicatat apa adanya**: efek fitur label-lag kecil (+0,003 PR-AUC), selisih pemilihan
    `class_weight` berada di level noise, kalibrasi bergantung pada asumsi prevalensi stabil, dan skor hidden
    test tidak bisa dipastikan dari validasi.
+8. **Notebook dijalankan ulang di lingkungan lain**: di Python 3.12 dengan library lebih lama (pandas 2.2.2,
+   scikit-learn 1.6.1) `prediksi_klasifikasi.csv` identik dengan yang ada di repositori, dan di runtime Colab
+   (Python 3.13, pandas 2.2.3) angka utama sama (rata-rata `prob` 0,6826%, 1.431 transaksi ditandai).
 
 ### Task 3 (Abdu)
 
