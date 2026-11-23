@@ -25,11 +25,10 @@ Claude Code (CLI dari Anthropic), model Claude Sonnet 5.5, dijalankan di kompute
 Bantuan AI untuk **Task 2 (klasifikasi fraud detection)** mencakup:
 
 * eksplorasi dan audit data latih/uji (kebocoran label, kematangan label, pergeseran distribusi);
-* penulisan kode: `kode/fraud_lib.py` dan `kode/klasifikasi_fraud.ipynb` (fitur riwayat, skema validasi
+* penulisan kode di satu notebook, `kode/klasifikasi_fraud.ipynb` (fungsi pendukung di bagian 0; fitur riwayat, skema validasi
   berbasis waktu, model LightGBM/XGBoost/regresi logistik, penanganan imbalance, kalibrasi, keputusan berbasis
   biaya, analisis error);
-* sel setup Google Colab di notebook (unduh data otomatis dan salinan `fraud_lib.py`) agar notebook bisa Run All
-  di Colab;
+* sel setup Google Colab di notebook (unduh data otomatis) agar notebook bisa Run All di Colab;
 * penyusunan `kode/README.md` dan `kode/requirements.txt`;
 * penulisan dokumen ini (kerangka dan bagian alat AI).
 

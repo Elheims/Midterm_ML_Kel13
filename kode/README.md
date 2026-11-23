@@ -5,7 +5,7 @@ oleh anggota yang mengerjakannya.
 
 ## Task 2 (klasifikasi): deteksi fraud transaksi
 
-Kode ada di `kode/` (`klasifikasi_fraud.ipynb` dan `fraud_lib.py`). Semua angka dan gambar Task 2 di laporan dicetak
+Kode ada di satu file, `kode/klasifikasi_fraud.ipynb` (fungsi pendukung ada di bagian 0 notebook). Semua angka dan gambar Task 2 di laporan dicetak
 dan dibuat oleh notebook itu, mulai dari data mentah, dengan satu perintah:
 
 ```bash
@@ -20,8 +20,7 @@ Jika `DATA_DIR` tidak diset, kode mencari `data/` atau `data_uts_ml/` di root re
 
 | File | Fungsi |
 | --- | --- |
-| `klasifikasi_fraud.ipynb` | Notebook utama: audit data, validasi, fitur, model, imbalance, pergeseran pola, kalibrasi, keputusan, prediksi final, analisis error. |
-| `fraud_lib.py` | Fungsi pendukung: pemuatan data, fitur riwayat, fitur label dengan jeda, skema validasi, model, metrik. |
+| `klasifikasi_fraud.ipynb` | Satu-satunya file kode: fungsi pendukung (pemuatan data, fitur riwayat, fitur label dengan jeda, skema validasi, model, metrik), audit data, validasi, imbalance, pergeseran pola, kalibrasi, keputusan, prediksi final, analisis error. |
 | `requirements.txt` | Versi library Task 2. |
 
 Keluaran:
@@ -48,10 +47,9 @@ sel pertama notebook. Hasil bisa berbeda di digit terakhir bila jumlah thread Li
 
 Notebook bisa **Run All** di runtime Colab, baik lewat browser maupun lewat ekstensi Colab di VS Code, tanpa
 menyalin apa pun ke Drive. Kernel Colab berjalan di mesin Colab dan tidak melihat file lokal, jadi sel setup di bagian
-atas notebook (aktif hanya di Colab) melakukan dua hal:
-1. menulis `fraud_lib.py` dari salinan yang ditanam di notebook ke `/content/kode_klasifikasi/`;
-2. mengunduh `klasifikasi_train.csv.gz` dan `klasifikasi_test.csv.gz` dari folder Google Drive kelompok
-   (`DATA_GDRIVE_URL` di sel setup) ke `/content/data_uts_ml`, sekitar 87 MB.
+atas notebook (aktif hanya di Colab) membuat folder kerja `/content/kode_klasifikasi` dan mengunduh
+`klasifikasi_train.csv.gz` dan `klasifikasi_test.csv.gz` dari folder Google Drive kelompok (`DATA_GDRIVE_URL` di sel
+setup) ke `/content/data_uts_ml`, sekitar 87 MB. Karena semua kode ada di notebook, tidak ada file lain yang perlu diunggah.
 
 Pilih kernel Colab lalu jalankan semua sel. Jangan menjalankan `pip install -r kode/requirements.txt`: Colab sudah
 punya library yang dibutuhkan dengan versinya sendiri, sedangkan versi di `requirements.txt` dikunci untuk Python 3.14.
@@ -59,9 +57,6 @@ Hasil ditulis ke `/content/prediksi_klasifikasi.csv` dan `/content/kode_klasifik
 Waktu jalan sekitar 55 menit (diukur, Colab dengan Python 3.13, pandas 2.2.3, scikit-learn 1.6.1, LightGBM 4.6.0)
 karena CPU Colab jauh lebih lambat. Angka utama (prob rata-rata 0,6826%, 1.431 transaksi ditandai) sama dengan run
 lokal; hanya perbandingan XGBoost/blend di bagian model yang bergeser sedikit.
-
-Salinan `fraud_lib.py` di notebook (sel tersembunyi di bagian atas) harus sama dengan `fraud_lib.py`: bila file itu
-diubah, salin ulang isinya ke sel tersebut.
 
 ## Task 3 (clustering): segmentasi pelanggan
 
