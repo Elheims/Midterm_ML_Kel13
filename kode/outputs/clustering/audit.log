@@ -1,0 +1,283 @@
+
+======== 1. Structure ================================================
+rows=120,000  cols=60
+porsi kategori: 16 cols | porsi jam: 4 | anonymous n*: 15
+columns not in kamus_data.md: ['n11', 'n12', 'n13', 'n14', 'n15']
+duplicate id_pelanggan: 0
+fully duplicated rows (all cols): 0
+duplicated rows ignoring id_pelanggan: 0
+
+======== 2. Missing values ===========================================
+                 n_missing   pct
+rata2_keranjang       6736  5.61
+rows with any missing: 6,736 (5.6%)
+
+======== 3. Validity rules (from kamus_data.md) ======================
+                                 n_rows    pct
+recency_hari < 0                      0  0.000
+recency_hari > 90                  6655  5.546
+frekuensi_90h <= 0                 6736  5.613
+belanja_90h <= 0                   6736  5.613
+rata2_keranjang <= 0                  0  0.000
+item_per_pesanan <= 0                 0  0.000
+porsi_kategori outside [0,1]          0  0.000
+porsi_jam outside [0,1]               0  0.000
+persen_* outside [0,1]                0  0.000
+rating_beri_rata2 outside [1,5]       0  0.000
+rasio_konversi outside [0,1]        656  0.547
+umur < 15                             0  0.000
+umur > 90                             0  0.000
+lama_member_bulan < 0                 0  0.000
+retur_90h > frekuensi_90h          6086  5.072
+ulasan_90h > frekuensi_90h          136  0.113
+frekuensi_30h > frekuensi_90h         0  0.000
+belanja_30h > belanja_90h           101  0.084
+sesi_per_minggu < 0                   0  0.000
+durasi_sesi_menit < 0                 0  0.000
+jumlah_alamat < 1                     0  0.000
+wishlist < 0                          0  0.000
+klik_iklan_30h < 0                    0  0.000
+
+======== 4. Compositional sums (should be 1) =========================
+                         porsi_kategori  porsi_jam
+rows_with_missing_part           0.0000     0.0000
+|sum-1| > 0.01                   0.0000     0.0000
+|sum-1| > 0.05                   0.0000     0.0000
+sum min                          0.9996     0.9999
+sum max                          1.0005     1.0001
+zeros per row (mean)             0.9700     0.0000
+rows with >=1 zero part      73187.0000   146.0000
+
+share of exact zeros per category column:
+porsi_pertanian           0.186
+porsi_buku_alat_tulis     0.119
+porsi_otomotif            0.119
+porsi_olahraga            0.081
+porsi_kesehatan           0.081
+porsi_hobi                0.079
+porsi_perabot             0.075
+porsi_ibu_bayi            0.045
+porsi_lainnya             0.042
+porsi_elektronik          0.038
+porsi_gadget_aksesoris    0.034
+porsi_voucher_digital     0.031
+porsi_kecantikan          0.016
+porsi_rumah_tangga        0.014
+porsi_fashion             0.006
+porsi_makanan_minuman     0.004
+porsi_jam_pagi            0.000
+porsi_jam_siang           0.000
+porsi_jam_sore            0.000
+porsi_jam_malam           0.000
+
+======== 5. Internal consistency: belanja_90h vs frekuensi_90h x rata2_keranjang 
+count    113264.000
+mean          1.000
+std           0.000
+min           0.997
+0.1%          0.999
+1%            0.999
+5%            1.000
+50%           1.000
+95%           1.000
+99%           1.001
+99.9%         1.001
+max           1.004
+dtype: float64
+ratio in [0.9, 1.1]: 113,264
+ratio in [0.0009, 0.0011]: 0
+ratio in [900, 1100]: 0
+
+belanja_30h / belanja_90h:
+count    113264.000
+mean          0.355
+std           0.128
+min           0.069
+25%           0.263
+50%           0.334
+75%           0.423
+max           1.651
+dtype: float64
+
+======== 6. Distributions, skew, outliers ============================
+                             min       p0.1         p1       median           p99         p99.9           max     skew  n_unique  pct_zero  n_robust_z>10
+recency_hari               0.200      0.700      1.300       10.100  2.321010e+02  5.436000e+02  2.039800e+03    7.943      3114       0.0           5967
+frekuensi_90h              0.000      0.000      0.000        7.000  5.300000e+01  9.900000e+01  2.040000e+02    3.527       153       5.6            263
+belanja_90h                0.000      0.000      0.000  1136500.000  2.669561e+07  6.299064e+07  2.618368e+08    7.468     50843       5.6           4083
+rata2_keranjang         9800.000  20600.000  33900.000   183900.000  1.526322e+06  2.622402e+06  6.457500e+06    3.566     12193       0.0           1080
+item_per_pesanan           1.000      1.000      1.000        2.000  1.300000e+01  2.400000e+01  5.100000e+01    3.476        45       0.0            577
+porsi_fashion              0.000      0.000      0.000        0.100  6.120000e-01  7.990000e-01  9.700000e-01    1.595      6770       0.6              0
+porsi_elektronik           0.000      0.000      0.000        0.035  3.840000e-01  6.120000e-01  9.130000e-01    2.547      4597       3.8            390
+porsi_kecantikan           0.000      0.000      0.000        0.059  4.610000e-01  6.540000e-01  9.370000e-01    2.014      5322       1.6             37
+porsi_rumah_tangga         0.000      0.000      0.000        0.060  4.550000e-01  6.510000e-01  9.040000e-01    1.983      5258       1.4             24
+porsi_makanan_minuman      0.000      0.000      0.000        0.107  6.260000e-01  8.100000e-01  9.870000e-01    1.533      6917       0.4              0
+porsi_ibu_bayi             0.000      0.000      0.000        0.032  3.610000e-01  5.710000e-01  8.590000e-01    2.537      4364       4.5            439
+porsi_olahraga             0.000      0.000      0.000        0.017  2.340000e-01  3.720000e-01  7.160000e-01    2.736      3113       8.1            873
+porsi_hobi                 0.000      0.000      0.000        0.017  2.330000e-01  3.980000e-01  8.010000e-01    2.795      3104       7.9            867
+porsi_otomotif             0.000      0.000      0.000        0.010  1.910000e-01  3.240000e-01  6.360000e-01    2.945      2643      11.9           2093
+porsi_kesehatan            0.000      0.000      0.000        0.017  2.300000e-01  3.790000e-01  6.440000e-01    2.701      3097       8.1            783
+porsi_buku_alat_tulis      0.000      0.000      0.000        0.010  1.870000e-01  3.120000e-01  7.160000e-01    2.931      2610      11.9           1928
+porsi_voucher_digital      0.000      0.000      0.000        0.040  3.870000e-01  5.930000e-01  8.260000e-01    2.338      4622       3.1            215
+porsi_gadget_aksesoris     0.000      0.000      0.000        0.037  3.630000e-01  5.650000e-01  8.110000e-01    2.351      4392       3.4            239
+porsi_perabot              0.000      0.000      0.000        0.019  2.530000e-01  4.210000e-01  7.920000e-01    2.714      3317       7.5            721
+porsi_pertanian            0.000      0.000      0.000        0.005  1.570000e-01  2.780000e-01  6.010000e-01    3.395      2285      18.6           6378
+porsi_lainnya              0.000      0.000      0.000        0.030  2.980000e-01  4.740000e-01  7.520000e-01    2.366      3774       4.2            247
+porsi_jam_pagi             0.000      0.000      0.007        0.220  7.780000e-01  9.030000e-01  9.900000e-01    0.893      8452       0.0              0
+porsi_jam_siang            0.000      0.000      0.007        0.202  7.120000e-01  8.570000e-01  9.700000e-01    0.923      7804       0.0              0
+porsi_jam_sore             0.000      0.000      0.006        0.191  6.870000e-01  8.340000e-01  9.530000e-01    0.951      7566       0.0              0
+porsi_jam_malam            0.000      0.000      0.008        0.244  8.070000e-01  9.120000e-01  9.980000e-01    0.776      8729       0.0              0
+persen_voucher             0.003      0.012      0.030        0.508  9.740000e-01  9.890000e-01  9.980000e-01   -0.009       996       0.0              0
+persen_flash_sale          0.002      0.010      0.026        0.368  9.410000e-01  9.750000e-01  9.940000e-01    0.356       993       0.0              0
+persen_paylater            0.001      0.003      0.008        0.161  9.550000e-01  9.870000e-01  9.970000e-01    1.319       997       0.0              0
+persen_cod                 0.001      0.008      0.019        0.258  8.800000e-01  9.550000e-01  9.920000e-01    0.784       989       0.0              0
+retur_90h                  0.000      0.000      0.000        0.000  6.000000e+00  1.000000e+01  2.500000e+01    2.819        20      51.0              0
+rating_beri_rata2          2.440      2.990      3.350        4.400  5.000000e+00  5.000000e+00  5.000000e+00   -0.385       239       0.0              0
+ulasan_90h                 0.000      0.000      0.000        1.000  9.000000e+00  1.600000e+01  3.500000e+01    2.946        34      41.1            154
+sesi_per_minggu            0.190      0.430      0.740        5.510  1.870630e+02  3.829610e+02  3.999000e+02    9.194      4944       0.0           1882
+durasi_sesi_menit          0.200      0.250      0.740        7.940  2.543000e+01  3.708000e+01  6.728000e+01    1.594      3215       0.0             15
+rasio_konversi             0.000      0.000      0.000        0.094  8.350000e-01  1.530000e+00  4.277000e+00    3.633      1428       5.6            602
+lama_member_bulan          0.300      0.700      1.400       16.000  8.820000e+01  1.659000e+02  3.766000e+02    3.268      1468       0.0            325
+umur                      17.000     17.000     17.000       33.000  5.200000e+01  5.800000e+01  6.600000e+01    0.100        49       0.0              0
+kota_tier                  1.000      1.000      1.000        2.000  3.000000e+00  3.000000e+00  3.000000e+00    0.268         3       0.0              0
+jumlah_alamat              1.000      1.000      1.000        1.000  4.000000e+00  5.000000e+00  6.000000e+00    1.416         6       0.0              0
+wishlist                   0.000      0.000      0.000       10.000  1.450000e+02  1.680000e+02  1.850000e+02    5.763       152       2.2           1801
+klik_iklan_30h             0.000      0.000      0.000        5.000  1.940000e+02  2.210010e+02  2.440000e+02    7.448       135       8.8           1802
+belanja_30h                0.000      0.000      0.000   377950.000  9.950544e+06  2.423961e+07  1.011585e+08    8.190     30683       5.6           4637
+frekuensi_30h              0.000      0.000      0.000        2.000  1.800000e+01  3.400000e+01  8.000000e+01    3.371        61      20.6            175
+n01                        0.001      0.100      0.980       50.114  9.900100e+01  9.989800e+01  9.999900e+01   -0.002     69277       0.0              0
+n02                        0.017      0.096      0.283        7.356  1.921760e+02  5.675690e+02  2.533811e+03   13.821     40814       0.0           4426
+n03                        0.000      0.000      0.000        4.000  9.000000e+00  1.200000e+01  1.500000e+01    0.512        16       1.7              0
+n04                     -500.000   -353.157    -32.201       -0.002  3.135800e+01  3.366160e+02  5.000000e+02   -0.337     21490       0.0           5214
+n05                        0.000      0.006      0.067        5.858  2.041220e+02  1.009376e+03  2.562943e+04  115.322     37086       0.0           4803
+n06                        0.000      0.000      0.000        0.501  1.000000e+00  1.000000e+00  1.000000e+00   -0.001      1001       1.4              0
+n07                       -4.509     -3.077     -2.325        0.002  2.337000e+00  3.054000e+00  4.024000e+00   -0.002      5887       0.0              0
+n08                        0.002      0.101      0.974       49.832  9.898200e+01  9.991500e+01  9.999900e+01    0.004     69219       0.0              0
+n09                        0.015      0.094      0.281        7.422  1.889480e+02  5.466900e+02  2.843352e+03   12.533     41214       0.0           4349
+n10                        0.000      0.000      0.000        4.000  9.000000e+00  1.200000e+01  1.600000e+01    0.509        16       1.8              0
+n11                     -500.000   -336.428    -31.556        0.001  3.126100e+01  2.880750e+02  5.000000e+02   -0.874     21332       0.0           5167
+n12                        0.000      0.008      0.068        5.880  2.083060e+02  1.003465e+03  3.932884e+04  149.412     37128       0.0           4827
+n13                        0.000      0.000      0.000        0.499  1.000000e+00  1.000000e+00  1.000000e+00    0.002      1001       1.4              0
+n14                       -4.069     -3.090     -2.328        0.007  2.319000e+00  3.053000e+00  4.518000e+00   -0.011      5899       0.0              0
+n15                        0.000      0.111      0.995       49.727  9.900100e+01  9.991900e+01  9.999900e+01    0.007     69565       0.0              0
+
+rows with any robust z > 10 (any column): 47,281
+
+======== 6b. Possible sentinel or heaped values (one value >= 2% of a continuous column) 
+frekuensi_90h          value= np.int64(2)  share=8.1%
+belanja_90h            value=np.float64(0.0)  share=5.6%
+porsi_elektronik       value=np.float64(0.0)  share=3.8%
+porsi_ibu_bayi         value=np.float64(0.0)  share=4.5%
+porsi_olahraga         value=np.float64(0.0)  share=8.1%
+porsi_hobi             value=np.float64(0.0)  share=7.9%
+porsi_otomotif         value=np.float64(0.0)  share=11.9%
+porsi_kesehatan        value=np.float64(0.0)  share=8.1%
+porsi_buku_alat_tulis  value=np.float64(0.0)  share=11.9%
+porsi_voucher_digital  value=np.float64(0.0)  share=3.1%
+porsi_gadget_aksesoris value=np.float64(0.0)  share=3.4%
+porsi_perabot          value=np.float64(0.0)  share=7.5%
+porsi_pertanian        value=np.float64(0.0)  share=18.6%
+porsi_lainnya          value=np.float64(0.0)  share=4.2%
+rating_beri_rata2      value=np.float64(5.0)  share=9.3%
+rasio_konversi         value=np.float64(0.0)  share=5.6%
+wishlist               value= np.int64(5)  share=5.9%
+klik_iklan_30h         value= np.int64(2)  share=10.5%
+belanja_30h            value=np.float64(0.0)  share=5.6%
+frekuensi_30h          value= np.int64(0)  share=20.6%
+
+======== 7. Categorical columns ======================================
+
+kota_tier:
+kota_tier
+1    47961
+2    41741
+3    30298
+
+perangkat:
+perangkat
+android    77760
+ios        31710
+web        10530
+
+======== 8. Redundancy: |Spearman| >= 0.8 between columns ============
+      level_0       level_1      rho
+  belanja_90h   belanja_30h 0.971562
+frekuensi_90h frekuensi_30h 0.868118
+frekuensi_90h   belanja_90h 0.809055
+
+======== 8b. Anonymous n* columns: strongest link to a documented column 
+col  documented       best_documented    rho best_anon  rho_anon  n_unique   skew
+n01        True              wishlist -0.006       n08    -0.005     69277  -0.00
+n02        True              wishlist  0.010       n10    -0.005     40814  13.82
+n03        True       porsi_pertanian  0.007       n02     0.004        16   0.51
+n04        True            ulasan_90h  0.007       n07    -0.005     21490  -0.34
+n05        True     persen_flash_sale -0.006       n14     0.010     37086 115.32
+n06        True      porsi_elektronik -0.007       n07    -0.005      1001  -0.00
+n07        True    porsi_rumah_tangga -0.007       n04    -0.005      5887  -0.00
+n08        True     lama_member_bulan  0.007       n01    -0.005     69219   0.00
+n09        True       persen_paylater  0.007       n15     0.006     41214  12.53
+n10        True porsi_buku_alat_tulis  0.006       n12     0.007        16   0.51
+n11       False            porsi_hobi -0.006       n15    -0.006     21332  -0.87
+n12       False porsi_buku_alat_tulis  0.007       n10     0.007     37128 149.41
+n13       False            persen_cod  0.009       n12     0.005      1001   0.00
+n14       False                  umur -0.009       n05     0.010      5899  -0.01
+n15       False         jumlah_alamat -0.006       n11    -0.006     69565   0.01
+
+shape of n* columns (compare: U(0,100) sd=28.87, Beta(.5,.5) sd=0.354, N(0,1) sd=1):
+       mean       sd      min        max  rows_at_min_or_max
+n01  50.032   28.874    0.001     99.999                   5
+n02  19.587   47.312    0.017   2533.811                   2
+n03   4.013    1.998    0.000     15.000                2089
+n04  -0.066   25.829 -500.000    500.000                 168
+n05  19.381  135.802    0.000  25629.432                   7
+n06   0.500    0.353    0.000      1.000                3359
+n07   0.003    1.002   -4.509      4.024                   2
+n08  49.924   28.849    0.002     99.999                   2
+n09  19.538   44.861    0.015   2843.352                   2
+n10   4.008    2.004    0.000     16.000                2155
+n11  -0.069   24.921 -500.000    500.000                 155
+n12  19.791  158.245    0.000  39328.844                  13
+n13   0.500    0.353    0.000      1.000                3334
+n14   0.005    0.998   -4.069      4.518                   2
+n15  49.902   28.831    0.000     99.999                   2
+
+======== 9a. Zero-order block (frekuensi_90h == 0) ===================
+rows: 6,736
+rata2_keranjang missing exactly on these rows: True
+belanja_90h == 0 on same rows: True  belanja_30h == 0 on same rows: True
+rasio_konversi == 0: 6,648 of these rows, 88 elsewhere
+contradictions (a customer with no order in 90 days should have recency > 90, no returns):
+  recency_hari <= 90: 5,400 (median 38.5 days)
+  retur_90h > 0: 2,797
+  porsi_kategori still sums to 1: True
+
+======== 9b. Other contradictions ====================================
+recency_hari > 90 although frekuensi_90h > 0: 5,319
+retur_90h > frekuensi_90h with frekuensi_90h > 0: 3,289
+membership years > umur - 17: 6,404; lama_member_bulan > 120: 415
+rasio_konversi > 1           n= 656  overlap with others: 2, 0
+belanja_30h > belanja_90h    n= 101  overlap with others: 2, 0
+ulasan_90h > frekuensi_90h   n= 136  overlap with others: 0, 0
+
+======== 9c. Extreme-activity group (robust z > 10) ==================
+per column: {'sesi_per_minggu': 1882, 'wishlist': 1801, 'klik_iklan_30h': 1802}  all three: 1,800  any: 1,885
+     sesi_per_minggu  wishlist  klik_iklan_30h  durasi_sesi_menit  rasio_konversi  frekuensi_90h
+min            80.25     114.0           149.0                0.2            0.00            0.0
+50%           241.11     150.0           200.0                0.6            0.00            7.0
+max           399.90     185.0           244.0                1.0            0.01           95.0
+rest of customers (median): {'sesi_per_minggu': 5.44, 'wishlist': 9.0, 'klik_iklan_30h': 5.0, 'durasi_sesi_menit': 8.01, 'rasio_konversi': 0.1}
+
+======== 9d. Skew before/after log1p (customers with orders) =========
+                   skew_raw  skew_log1p
+recency_hari           8.09        0.87
+frekuensi_90h          3.57        0.15
+belanja_90h            7.35        0.07
+rata2_keranjang        3.57        0.28
+item_per_pesanan       3.46        0.77
+sesi_per_minggu        9.17        1.68
+lama_member_bulan      3.24       -0.24
+wishlist               5.75       -0.07
+klik_iklan_30h         7.42        0.52
+retur_90h              2.81        0.81
+ulasan_90h             2.89        0.53
+
+Audit tables written to kode/outputs/clustering/tables

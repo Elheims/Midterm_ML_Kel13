@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+
+\title{UTS Machine Learning:\\Regression, Classification, and Clustering}
+\author{Member 1 \and Member 2 \and Member 3}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+% Page limit: 18 pages excluding appendices.
+\input{sections/regresi}
+\input{sections/klasifikasi}
+\input{sections/clustering}
+
+\appendix
+\section{Reproducibility}
+All numbers are produced by one command (see \texttt{kode/README.md}).
+Seed and library versions: see \texttt{kode/requirements.txt} (Task 2), \texttt{kode/clustering/requirements.txt}
+(Task 3) and \texttt{kode/common/config.py}.
+
+\input{sections/clustering_lampiran}
+
+\end{document}

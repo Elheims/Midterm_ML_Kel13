@@ -1,5 +1,37 @@
+# Data is distributed by the lecturer; never commit it
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.zip
+
+# Python / environments
+.venv/
+.venv-clustering/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-.venv/
-venv/
+
+# Large intermediate artifacts
+kode/outputs/**/*.parquet
+kode/outputs/**/*.joblib
+catboost_info/
+
+# LaTeX build files (keep laporan.pdf at repo root)
+kode/laporan/*.aux
+kode/laporan/*.log
+kode/laporan/*.out
+kode/laporan/*.toc
+kode/laporan/*.bbl
+kode/laporan/*.blg
+kode/laporan/*.fls
+kode/laporan/*.fdb_latexmk
+kode/laporan/*.synctex.gz
+kode/laporan/main.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

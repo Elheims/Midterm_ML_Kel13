@@ -1,0 +1,4 @@
+# graded file: same bytes (LF) on every checkout, so its MD5 matches kode/clustering/README.md
+cluster.csv text eol=lf
+# graded file: LF on every checkout (git on Windows with core.autocrlf=true would otherwise write CRLF)
+prediksi_klasifikasi.csv text eol=lf

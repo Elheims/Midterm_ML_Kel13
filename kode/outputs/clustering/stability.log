@@ -1,0 +1,61 @@
+reference models done
+300 refits done
+
+Global stability (ARI)
+ K      scheme  replicates  ARI_ref_mean  ARI_ref_sd  ARI_ref_min  ARI_pair_mean  ARI_pair_sd  ARI_pair_min  Jaccard_worst_cluster
+ 5   bootstrap          50         0.988       0.027        0.801          0.981        0.036         0.802                  0.979
+ 5 subsample20          50         0.944       0.080        0.791          0.916        0.086         0.790                  0.876
+ 6   bootstrap          50         0.994       0.001        0.992          0.992        0.001         0.988                  0.991
+ 6 subsample20          50         0.988       0.002        0.984          0.984        0.003         0.974                  0.981
+ 7   bootstrap          50         0.989       0.002        0.984          0.986        0.003         0.975                  0.975
+ 7 subsample20          50         0.980       0.004        0.972          0.972        0.006         0.952                  0.952
+
+Per-cluster stability (Jaccard), chosen K = 6
+ K      scheme  cluster  share  J_mean  J_sd  J_min  recovered  dissolved
+ 6   bootstrap        0  0.201   0.997 0.001  0.996        1.0        0.0
+ 6   bootstrap        1  0.228   0.996 0.001  0.993        1.0        0.0
+ 6   bootstrap        2  0.140   0.995 0.001  0.992        1.0        0.0
+ 6   bootstrap        3  0.095   0.991 0.002  0.987        1.0        0.0
+ 6   bootstrap        4  0.099   0.992 0.002  0.987        1.0        0.0
+ 6   bootstrap        5  0.237   0.995 0.001  0.992        1.0        0.0
+ 6 subsample20        0  0.201   0.995 0.001  0.993        1.0        0.0
+ 6 subsample20        1  0.228   0.991 0.002  0.985        1.0        0.0
+ 6 subsample20        2  0.140   0.990 0.003  0.980        1.0        0.0
+ 6 subsample20        3  0.095   0.981 0.004  0.968        1.0        0.0
+ 6 subsample20        4  0.099   0.984 0.004  0.974        1.0        0.0
+ 6 subsample20        5  0.237   0.990 0.002  0.986        1.0        0.0
+
+Per-cluster stability (Jaccard), comparison K
+ K      scheme  cluster  share  J_mean  J_sd  J_min  recovered  dissolved
+ 5   bootstrap        0  0.142   0.994 0.003  0.974       1.00       0.00
+ 5   bootstrap        1  0.244   0.987 0.038  0.725       0.98       0.00
+ 5   bootstrap        2  0.202   0.997 0.003  0.975       1.00       0.00
+ 5   bootstrap        3  0.232   0.995 0.004  0.967       1.00       0.00
+ 5   bootstrap        4  0.179   0.979 0.066  0.520       0.98       0.00
+ 5 subsample20        0  0.142   0.985 0.008  0.958       1.00       0.00
+ 5 subsample20        1  0.244   0.928 0.113  0.710       0.78       0.00
+ 5 subsample20        2  0.202   0.990 0.009  0.973       1.00       0.00
+ 5 subsample20        3  0.232   0.985 0.011  0.959       1.00       0.00
+ 5 subsample20        4  0.179   0.876 0.199  0.491       0.78       0.06
+ 7   bootstrap        0  0.235   0.994 0.001  0.992       1.00       0.00
+ 7   bootstrap        1  0.090   0.991 0.002  0.986       1.00       0.00
+ 7   bootstrap        2  0.195   0.997 0.000  0.996       1.00       0.00
+ 7   bootstrap        3  0.098   0.992 0.002  0.987       1.00       0.00
+ 7   bootstrap        4  0.148   0.978 0.007  0.958       1.00       0.00
+ 7   bootstrap        5  0.101   0.975 0.008  0.949       1.00       0.00
+ 7   bootstrap        6  0.132   0.993 0.001  0.990       1.00       0.00
+ 7 subsample20        0  0.235   0.989 0.002  0.985       1.00       0.00
+ 7 subsample20        1  0.090   0.982 0.003  0.974       1.00       0.00
+ 7 subsample20        2  0.195   0.995 0.001  0.993       1.00       0.00
+ 7 subsample20        3  0.098   0.984 0.003  0.973       1.00       0.00
+ 7 subsample20        4  0.148   0.958 0.012  0.932       1.00       0.00
+ 7 subsample20        5  0.101   0.952 0.015  0.919       1.00       0.00
+ 7 subsample20        6  0.132   0.988 0.003  0.978       1.00       0.00
+
+Reference clusters at K = 6 (mean of standardized features, top 3)
+  0: recency_hari +1.36, sesi_per_minggu -1.22, frekuensi_90h -1.11
+  1: frekuensi_90h +0.90, item_per_pesanan +0.81, ulasan_90h +0.81
+  2: rata2_keranjang +1.33, perangkat_ios +1.17, persen_voucher -1.08
+  3: lama_member_bulan -1.69, sesi_per_minggu +1.09, frekuensi_90h -0.66
+  4: persen_paylater +2.11, retur_90h +1.42, umur -0.72
+  5: persen_voucher +1.06, persen_flash_sale +1.01, umur -0.84
