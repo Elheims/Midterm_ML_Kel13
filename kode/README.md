@@ -25,13 +25,32 @@ jupyter nbconvert --to notebook --execute --inplace kode/klasifikasi_fraud.ipynb
 
 Jika `DATA_DIR` tidak diset, kode mencari `data/` atau `data_uts_ml/` di root repositori, lalu
 `~/Downloads/data_uts_ml`. Semua angka pada bagian Task 2 di laporan dicetak oleh notebook ini.
-Waktu eksekusi sekitar 20-25 menit pada CPU 12 inti, tanpa GPU.
+Waktu eksekusi sekitar 9 menit (Linux) sampai 24 menit (Windows) pada CPU 12 inti, tanpa GPU.
 
 Keluaran:
 * `prediksi_klasifikasi.csv` di root repositori (kolom `id_transaksi, prob, tandai`, 106.674 baris);
-* `kode/figures/*.png`, gambar yang dipakai di laporan.
+* `kode/laporan/figures/klasifikasi_*.png`, gambar yang dipakai di laporan.
 
 Variabel lingkungan opsional: `OUT_DIR` (folder keluaran CSV, bawaan `..`).
+
+### Google Colab (opsional)
+
+Notebook bisa **Run All** di runtime Colab, baik lewat browser maupun lewat ekstensi Colab di VS Code, tanpa
+menyalin apa pun ke Drive. Kernel Colab berjalan di mesin Colab dan tidak melihat file lokal, jadi sel setup di bagian
+atas notebook (aktif hanya di Colab) melakukan dua hal:
+1. menulis `fraud_lib.py` dari salinan yang ditanam di notebook ke `/content/kode_klasifikasi/`;
+2. mengunduh `klasifikasi_train.csv.gz` dan `klasifikasi_test.csv.gz` dari folder Google Drive kelompok
+   (`DATA_GDRIVE_URL` di sel setup) ke `/content/data_uts_ml`, sekitar 87 MB.
+
+Pilih kernel Colab lalu jalankan semua sel. Jangan menjalankan `pip install -r requirements.txt`: Colab sudah punya
+library yang dibutuhkan dengan versinya sendiri, sedangkan versi di `requirements.txt` dikunci untuk Python 3.14.
+Hasil ditulis ke `/content/prediksi_klasifikasi.csv` dan `/content/kode_klasifikasi/laporan/figures/`; unduh bila perlu.
+Waktu jalan sekitar 55 menit (diukur, Colab dengan Python 3.13, pandas 2.2.3, scikit-learn 1.6.1, LightGBM 4.6.0)
+karena CPU Colab jauh lebih lambat. Angka utama (prob rata-rata 0,6826%, 1.431 transaksi ditandai) sama dengan run
+lokal; hanya perbandingan XGBoost/blend di bagian model yang bergeser sedikit.
+
+Salinan `fraud_lib.py` di notebook (sel tersembunyi di bagian atas) harus sama dengan `fraud_lib.py`: bila file itu
+diubah, salin ulang isinya ke sel tersebut.
 
 ## Reproduksibilitas
 
