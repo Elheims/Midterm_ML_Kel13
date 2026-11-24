@@ -22,8 +22,8 @@ Ujian ini terdiri atas 3 tugas utama dengan alokasi total 100 poin (85 poin tuga
 
 ```text
 kode/
+├── run_all.py              # Satu perintah untuk mereproduksi Task 1, 2, dan 3
 ├── regresi.ipynb           # Notebook utama Task 1: Estimasi waktu pengiriman (P50 & P90)
-├── regesi.ipynb            # Salinan alternatif / backward compatibility notebook Task 1
 ├── klasifikasi_fraud.ipynb # Notebook utama Task 2: Deteksi fraud transaksi
 ├── requirements.txt        # Dependensi pustaka untuk Task 1 dan Task 2 (Python 3.11–3.14)
 ├── README.md               # Dokumentasi utama folder kode ini
@@ -52,6 +52,20 @@ kode/
     ├── sections/           # Bagian teks laporan per-task (.tex)
     └── figures/            # Visualisasi keluaran Task 1, 2, dan 3 untuk laporan
 ```
+
+### Reproduksi Semua Task (Satu Perintah)
+
+Letakkan seluruh berkas data mentah dosen di `data/raw/` (atau atur variabel lingkungan `DATA_DIR`), lalu jalankan dari root repositori:
+
+```bash
+python kode/run_all.py                  # jalankan Task 1, 2, dan 3 secara berurutan
+python kode/run_all.py --task 1         # hanya Task 1 (regresi)
+python kode/run_all.py --task 2         # hanya Task 2 (klasifikasi)
+python kode/run_all.py --task 3         # hanya Task 3 (clustering, penuh ±65 menit)
+python kode/run_all.py --task 3 --quick # hanya Task 3 mode cepat (±3 menit, hasilkan cluster.csv)
+```
+
+> **Catatan lingkungan:** Task 1 & 2 menggunakan `kode/requirements.txt` (plus `shap` untuk Task 1), sedangkan Task 3 menggunakan `kode/clustering/requirements.txt` (Python 3.11). Untuk reproduksi terpisah tiap task, lihat bagian 3–5 di bawah.
 
 ---
 
@@ -231,15 +245,17 @@ export DATA_DIR=/path/ke/data_uts_ml          # folder data mentah clustering.cs
 * **File Submission:** `cluster.csv` di root repositori (kolom: `id_pelanggan, cluster`, 120.000 baris; label 0–5 untuk segmen, dan −1 untuk anomali bot).
 * **Model Final:** K-Means dengan $K = 6$ (`n_init=10, random_state=42`) pada 28 fitur hasil seleksi berbobot. Diterapkan pada 118.200 pelanggan normal, sedangkan 1.800 akun bot diisolasi dengan label $-1$.
 
-| Label Cluster | Nama Segmen | Karakteristik Utama & Strategi Aksi |
+| Label Cluster | Nama Segmen | Karakteristik Utama & Usulan Aksi Pemasaran |
 |:---:|---|---|
-| **-1** | **Anomali / Bot** | Pola akses ekstrem, rasio pembatalan tidak wajar. *Aksi: Blokir/investigasi fraud.* |
-| **0** | **Pelanggan Dorman** | Recency tinggi, interaksi minimal. *Aksi: Kampanye reaktivasi "Kami Rindu Anda".* |
-| **1** | **Loyal Aktif** | Frekuensi transaksi tinggi, nilai belanja stabil. *Aksi: Program apresiasi loyalitas VIP.* |
-| **2** | **Premium** | Rata-rata nominal belanja (AOV) tertinggi. *Aksi: Layanan concierge & penawaran eksklusif.* |
-| **3** | **Pelanggan Baru Penjelajah** | Akun baru, banyak browsing produk. *Aksi: Voucer sambutan transaksi kedua.* |
-| **4** | **Pemburu Promo** | Transaksi didominasi diskon, margin tipis. *Aksi: Penawaran bundling hemat.* |
-| **5** | **Reguler Selektif** | Frekuensi belanja sedang, kategori produk spesifik. *Aksi: Rekomendasi produk terpersonalisasi.* |
+| **-1** | **Anomali (Bot)** | 1.800 akun (1,5%): median 241 sesi/minggu, 150 wishlist, 200 klik iklan, durasi sesi 0,6 menit, konversi ~0. *Dikeluarkan dari segmentasi & kampanye.* |
+| **0** | **Pelanggan Dorman** | 20,1% non-bot: recency 51 hari, 54% tanpa order 30 hari, COD 46% (vs 30%), voucher 45% (vs 51%). *Aksi: Penawaran win-back terbatas waktu khusus order COD.* |
+| **1** | **Loyal Aktif** | 22,8% non-bot (47,7% pendapatan): 15 order/90 hari, 36% kebutuhan harian. *Aksi: Paket langganan kebutuhan harian.* |
+| **2** | **Premium** | 14,0% non-bot (30,9% pendapatan): keranjang Rp590 rb (vs Rp184 rb), voucher 20%, iOS 78%. *Aksi: Akses awal produk baru tanpa diskon.* |
+| **3** | **Pelanggan Baru Penjelajah** | 9,5% non-bot: member 3,4 bulan, 11,0 sesi/minggu, konversi 0,021. *Aksi: Insentif untuk order pertama atau kedua.* |
+| **4** | **Paylater Sering Retur** | 9,9% non-bot: paylater 78% (vs 26%), tingkat retur 32,1% (vs 9,0%). *Aksi: Konfirmasi pesanan & info kebijakan retur saat checkout paylater.* |
+| **5** | **Pemburu Promo** | 23,7% non-bot: voucher 81%, flash sale 68%, belanja malam 43%, keranjang Rp102 rb. *Aksi: Flash sale malam dengan minimum belanja.* |
+
+Detail lengkap tiap skrip dan reproduksibilitas Task 3 ada di `kode/clustering/README.md`.
 
 ---
 
