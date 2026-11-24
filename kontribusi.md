@@ -8,7 +8,7 @@ Bagian bertanda **[ISI]** harus dilengkapi anggota yang bersangkutan sebelum dea
 | Anggota | Peran / bagian yang dikerjakan | Pull request |
 | --- | --- | --- |
 | Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, gambar Task 2 di `kode/laporan/figures/`, bagian Task 2 di `kode/README.md` | [#1](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/1) |
-| Alifia | Task 1 (regresi) | 'prediksi_regresi.csv' |
+| Alifia | Task 1 (regresi estimasi waktu pengiriman): kode `kode/regresi/` (audit data, validasi berbasis waktu vs random CV, baseline, Ridge dan LightGBM quantile, tuning, target encoding `kota_tujuan`, kalibrasi conformal, analisis error, SHAP dan PDP), `prediksi_regresi.csv`, gambar Task 1 di `kode/laporan/figures/`, bagian Task 1 di `kode/README.md` dan di `kode/laporan/` (`sections/regresi.tex`, `sections/regresi_lampiran.tex`) | [#4]( |
 | Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [#2](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/2), [#3](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/3) |
 
 Peran Alifia baru berisi nama task dari informasi Sandy; rincian file yang dikerjakan dan pembagian penulisan
