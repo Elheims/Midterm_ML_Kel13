@@ -1,2 +1,166 @@
-\section{Task 2: Fraud Detection}
-% Owner: member 3
+\section{Task 2: Deteksi Fraud Transaksi}
+% Penanggung jawab: Sandy. Semua angka dicetak oleh kode/klasifikasi_fraud.ipynb (seed 42; ensemble seed 42, 43, 44).
+
+Data latih berisi 403.077 transaksi (Januari--Agustus 2025, 2.622 fraud, 0,65\%) dan data uji 106.674 transaksi
+(September--Oktober 2025). Setiap transaksi yang ditandai memakan biaya tinjau Rp25.000, dan fraud yang lolos
+merugikan sebesar nominalnya. Seluruh angka bagian ini dibuat ulang oleh \texttt{python kode/run\_all.py --task 2}, yang menjalankan
+\texttt{kode/klasifikasi\_fraud.ipynb} (sekitar 8 menit), dengan Python 3.14,
+scikit-learn 1.9.1, LightGBM 4.7.0, dan XGBoost 3.4.1 (\texttt{kode/requirements.txt}).
+
+\subsection{Audit label dan fitur}
+
+\paragraph{Label belum matang.} Fraud baru terkonfirmasi beberapa minggu setelah transaksi, sehingga fraud
+terbaru masih tercatat 0. Dibanding tingkat dasar Maret--Juli (0,69\%), fraud rate mingguan turun menjadi 0,52 kali
+pada minggu 18 Agustus dan 0,13 kali pada minggu 25 Agustus (Gambar~\ref{fig:k-label}). Fraud yang sudah
+terkonfirmasi di jendela itu juga bias: median nominal fraud Agustus Rp671.100, sedangkan bulan lain
+Rp298.300--399.600, karena fraud bernominal besar dikonfirmasi lebih cepat. Karena itu 28 hari terakhir
+(mulai 4 Agustus) tidak dipakai sebagai label.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{klasifikasi_kematangan_label}
+\caption{Fraud rate mingguan terhadap tingkat dasar Maret--Juli. Penurunan di akhir Agustus menunjukkan label yang
+belum lengkap, bukan berkurangnya fraud.}
+\label{fig:k-label}
+\end{figure}
+
+\paragraph{Fitur yang tidak tersedia saat transaksi.} Menurut kamus data, \texttt{flag\_review\_manual} bernilai 1
+jika transaksi \emph{pernah} ditinjau tim risiko, jadi nilainya baru ada setelah transaksi. Di data latih fitur ini
+sangat kuat (AUC univariat 0,894; 79,9\% fraud ditandai), tetapi di data uji tingkat flag hanya 1,23\%, sama dengan
+tingkat latar non-fraud (1,20\%), bukan 1,74\% yang diharapkan jika hubungannya berlaku. \texttt{v15} naik
+hampir linear sekitar 0,3 per bulan tanpa hubungan dengan fraud (AUC 0,490), sehingga hanya menjadi penanda waktu.
+Dampaknya diukur pada fold validasi F2 (Tabel~\ref{tab:k-bocor}): dengan flag, PR-AUC tampak 0,897, tetapi
+turun ke 0,669 bila flag di validasi diacak seperti di data uji. Kedua fitur dikeluarkan. Fitur riwayat bawaan
+(\texttt{trx\_1j}, \texttt{trx\_24j}, \texttt{trx\_7h}, \texttt{menit\_sejak\_trx\_terakhir}) dihitung ulang dari log
+transaksi dan cocok 100\%, jadi tidak memakai data masa depan.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Dampak fitur bocor pada PR-AUC fold F2 (LightGBM sederhana).}
+\label{tab:k-bocor}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Set fitur & PR-AUC \\
+\midrule
+Semua fitur mentah (termasuk \texttt{flag\_review\_manual} dan \texttt{v15}) & 0,897 \\
+Idem, tetapi flag di validasi diacak seperti data uji & 0,669 \\
+Tanpa \texttt{flag\_review\_manual} & 0,753 \\
+Tanpa \texttt{flag\_review\_manual} dan \texttt{v15} & 0,756 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Validasi berbasis waktu}
+
+Validasi memakai skema \emph{forward-chaining} dengan embargo 28 hari yang meniru kondisi data uji. Pada fold F1
+model dilatih pada transaksi sebelum 4 Maret dan diuji pada April--Mei; pada fold F2 dilatih sebelum 4 Mei dan
+diuji pada Juni--Juli. Jendela 28 hari sebelum awal uji tidak dipakai sebagai label latih maupun fitur berbasis
+label, dan semua jendela uji berada sebelum 4 Agustus sehingga labelnya sudah matang. CV acak 3-fold memberi PR-AUC
+0,819, sedangkan validasi waktu 0,798: CV acak terlalu optimistis 0,021 karena mencampur pola masa depan ke data latih.
+
+\subsection{Fitur perilaku dan model}
+
+Fitur tambahan hanya memakai transaksi \emph{sebelum} transaksi saat ini: riwayat pengguna (jendela 90 hari: jumlah
+transaksi, nominal terhadap rata-rata pengguna, pergantian kanal atau perangkat), riwayat merchant (jendela 30 hari:
+volume, porsi pengguna dan perangkat baru, kartu tidak hadir, transaksi malam, lonjakan 1 jam dan 24 jam), serta
+tingkat fraud merchant, pengguna, dan kategori $\times$ kanal dari label dengan jeda 28 hari. Semua riwayat memakai
+jendela tetap; versi awal yang menjumlah sejak awal log justru menjadi penanda waktu (AUC adversarial 0,99).
+Fitur riwayat menaikkan PR-AUC rata-rata dari 0,768 ke 0,798, dan label berjeda menjadi 0,801. Hiperparameter
+LightGBM disetel hanya di dalam validasi waktu (0,805). Regresi logistik mencapai 0,693, XGBoost 0,795, dan rata-rata
+keduanya 0,803, sehingga LightGBM dipilih.
+
+\subsection{Class imbalance}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Penanganan class imbalance (LightGBM, rata-rata dua fold). Biaya memakai ambang terbaik per fold, hanya
+sebagai pembanding antar-metode.}
+\label{tab:k-imbalance}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Metode & PR-AUC & Biaya F1 / F2 (juta Rp) & Recall pada 0,5\% ditandai \\
+\midrule
+Tanpa penanganan & 0,805 & 73,5 / 66,7 & 0,686 \\
+\textbf{Class weight akar rasio} & \textbf{0,809} & 73,4 / 64,7 & 0,692 \\
+Class weight rasio penuh & 0,809 & 73,1 / 65,3 & 0,691 \\
+Undersampling negatif 10\% & 0,782 & 74,3 / 69,4 & 0,662 \\
+Oversampling positif $\times$10 & 0,808 & 71,3 / 63,9 & 0,695 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tabel~\ref{tab:k-imbalance} membandingkan empat penanganan; penyetelan ambang dibahas pada bagian kalibrasi karena
+bergantung pada probabilitas dan nominal. Class weight akar rasio dipilih karena PR-AUC tertinggi; undersampling
+membuang informasi dan paling lemah. Selisih antar-metode selain undersampling kecil (0,001--0,004).
+
+\subsection{Pergeseran pola fraud}
+
+K-Means ($K = 4$) pada transaksi fraud berlabel matang memberi empat pola yang diterjemahkan menjadi aturan:
+\emph{ambil alih akun} (perangkat baru pada akun lama), \emph{merchant berisiko} (merchant baru dengan refund tinggi
+dan nominal besar), \emph{velocity kartu} (akun baru, kartu tidak hadir, beberapa transaksi per jam), dan
+\emph{tersembunyi} (mirip transaksi normal). Komposisinya bergeser: porsi pola tersembunyi naik dari 37\% (Januari)
+ke 44\% (Juli); angka Agustus (63\%) tidak dipakai sebagai bukti karena labelnya belum matang. Adversarial validation antara data latih matang dan data uji memberi AUC 0,916 pada fitur yang
+dipakai (0,950 dengan \texttt{v15}), terutama karena volume dan umur merchant. Pembobotan waktu (setengah-umur 30,
+60, 120 hari) tidak memperbaiki PR-AUC (0,805--0,808 dibanding 0,809 tanpa bobot), sehingga adaptasi dilakukan
+dengan fitur berjendela tetap, label berjeda, pembuangan fitur penanda waktu, dan penjangkaran prevalensi saat
+kalibrasi.
+
+\subsection{Kalibrasi dan keputusan}
+
+Menandai transaksi bernominal $n$ dengan peluang fraud $p$ hanya menguntungkan bila $p \cdot n > 25.000$, sehingga
+$p$ harus terkalibrasi. Kalibrator dilatih pada prediksi \emph{out-of-fold} (rata-rata tiga seed) dan dinilai
+silang antar-fold. Platt dengan jangkar prevalensi (kemiringan dari model lain, intersep disetel agar rata-rata
+probabilitas sama dengan fraud rate matang) memberi log-loss silang terendah (0,0105, dibanding 0,0113 tanpa
+kalibrasi, 0,0113 Platt, dan 0,0120 isotonik) dan ECE 0,0009. Pengali ambang $k$ hasil tuning (0,8) hanya menghemat
+1,0\% biaya gabungan, di bawah batas 3\% yang ditetapkan sebelumnya, sehingga dipakai $k = 1$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Total biaya pada fold validasi (juta rupiah).}
+\label{tab:k-biaya}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Aturan & F1 & F2 \\
+\midrule
+Tidak menandai apa pun & 874,4 & 777,6 \\
+Menandai semua transaksi & 2.493,6 & 2.567,7 \\
+\textbf{Tandai jika $p \cdot n > 25.000$ ($k = 1$)} & \textbf{71,0} & \textbf{68,8} \\
+Batas bawah (ambang terbaik pada data uji fold) & 71,7 & 64,5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aturan biaya memangkas biaya lebih dari 90\% dibanding tidak menandai apa pun. Hasilnya setara dengan ambang terbaik
+pada F1 dan Rp4,3 juta di atasnya pada F2 (Tabel~\ref{tab:k-biaya}, Gambar~\ref{fig:k-kalibrasi}). Model final dilatih pada 354.982 transaksi berlabel matang;
+rata-rata probabilitas uji setelah kalibrasi 0,68\%, sama dengan prevalensi matang, dan 1.431 transaksi (1,34\%)
+ditandai. Asumsi utamanya adalah prevalensi yang stabil, didukung fraud rate mingguan Januari--Juli yang stabil di
+sekitar 0,7\%.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{klasifikasi_kalibrasi_keputusan}
+\caption{Kiri: kurva reliabilitas sebelum dan sesudah kalibrasi. Kanan: biaya gabungan validasi terhadap pengali
+ambang $k$; $k = 1$ berada dekat titik terendah.}
+\label{fig:k-kalibrasi}
+\end{figure}
+
+\subsection{Analisis error}
+
+Analisis memakai prediksi validasi dengan keputusan yang kalibrator dan ambangnya berasal dari fold lain. Fraud yang
+lolos 407 dari 1.362 (29,9\%), dengan total nominal Rp92 juta; median nominalnya Rp53.700, jauh di bawah fraud yang
+tertangkap (Rp545.900), karena aturan biaya memang membiarkan fraud bernominal kecil. Per kanal, QRIS paling lemah
+(PR-AUC 0,080, recall 0,21; nominal lolos Rp30,7 juta) dan web paling kuat (0,913). Per kategori merchant, fashion
+(0,340) dan kecantikan (0,295) sulit, sedangkan emas (0,936) dan top-up e-wallet (0,927) mudah. Per pola, fraud
+tersembunyi adalah sumber utama kesalahan (PR-AUC 0,573, recall 0,56, Rp86,8 juta lolos, 65\% dari fraud yang
+lolos), sedangkan tiga pola lainnya memiliki PR-AUC di atas 0,93. Fitur terpenting adalah \texttt{trx\_1j},
+kategori merchant, dan nominal (Gambar~\ref{fig:k-fitur}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{klasifikasi_fitur_penting}
+\caption{Kepentingan fitur model final (gain ternormalisasi).}
+\label{fig:k-fitur}
+\end{figure}

@@ -115,6 +115,15 @@ stabilitas, label −1 hanya untuk bot, dan penggantian dua aksi yang gagal uji 
    (dikoreksi dan semua tahap diulang), dua aksi pemasaran gagal uji data dan diganti, dan ringkasan yang
    menjumlahkan angka bulat diganti nilai tepat.
 
+### Laporan (`laporan.pdf`)
+
+Draf bagian Task 1 dan Task 2 di `kode/laporan/sections/` (`regresi.tex`, `klasifikasi.tex`), halaman judul, dan
+lampiran reproduksi disusun dengan Claude Code (model Claude Opus 5.5, di komputer Abdu) pada 24 Nov 2026, dari
+output notebook masing-masing task: `kode/klasifikasi_fraud.ipynb` (output tersimpan dari run penuh Sandy) dan
+`kode/regresi.ipynb` (dijalankan ulang penuh untuk mendapatkan angka dan gambar yang belum tersimpan). Setiap angka
+di draf dicocokkan dengan output notebook tersebut, bukan diketik dari ingatan. Bagian Task 3 ditulis seperti pada
+bagian Task 3 di atas.
+
 ### Pemeriksaan oleh anggota kelompok
 
 * **Alifia (24 Nov 2026):** Memeriksa ulang seluruh sel pada `kode/regresi.ipynb`, menguji validasi format dan batas $p90 \ge p50$ pada `prediksi_regresi.csv` (lolos tanpa pelanggaran), memverifikasi reproduktibilitas angka pada `kode/README.md`, serta mengecek konsistensi hasil holdout bulan Agustus.
