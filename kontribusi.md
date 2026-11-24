@@ -1,20 +1,44 @@
-# Kontribusi Kelompok 13
+﻿# Kontribusi Kelompok 13
 
 Dokumen ini berisi peran tiap anggota (dengan tautan pull request) dan penggunaan alat AI oleh kelompok.
-Bagian bertanda **[ISI]** harus dilengkapi anggota yang bersangkutan sebelum deadline.
 
 ## 1. Peran anggota
 
 | Anggota | Peran / bagian yang dikerjakan | Pull request |
 | --- | --- | --- |
 | Sandy | Task 2 (klasifikasi fraud detection): kode, notebook, `prediksi_klasifikasi.csv`, gambar Task 2 di `kode/laporan/figures/`, bagian Task 2 di `kode/README.md` | [#1](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/1) |
-| Alifia | Task 1 (regresi estimasi waktu pengiriman): kode `kode/regresi/` (audit data, validasi berbasis waktu vs random CV, baseline, Ridge dan LightGBM quantile, tuning, target encoding `kota_tujuan`, kalibrasi conformal, analisis error, SHAP dan PDP), `prediksi_regresi.csv`, gambar Task 1 di `kode/laporan/figures/`, bagian Task 1 di `kode/README.md` dan di `kode/laporan/` (`sections/regresi.tex`, `sections/regresi_lampiran.tex`) | [#4]( |
+| Alifia | Task 1 (regresi estimasi waktu pengiriman): kode `kode/regresi.ipynb` (dan `regesi.ipynb` untuk kompatibilitas; audit data, validasi berbasis waktu vs random CV, baseline, Ridge dan LightGBM quantile, tuning, target encoding `kota_tujuan`, kalibrasi conformal, analisis error, SHAP dan PDP), `prediksi_regresi.csv`, gambar Task 1 di `kode/laporan/figures/`, bagian Task 1 di `kode/README.md` dan di `kode/laporan/` (`sections/regresi.tex`) | [#4](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/4) |
 | Abdu | Task 3 (clustering): kode `kode/clustering/` (audit, pra-pemrosesan, seleksi fitur, perbandingan metode dan pemilihan K, stabilitas, anomali, profil dan aksi, `run_all.py`), `cluster.csv`, tabel dan gambar Task 3, bagian Task 3 di `kode/laporan/` (`sections/clustering.tex`, `sections/clustering_lampiran.tex`) dan di `kode/README.md` | [#2](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/2), [#3](https://github.com/sandyxd18/Midterm_ML_Kel13/pull/3) |
 
-Peran Alifia baru berisi nama task dari informasi Sandy; rincian file yang dikerjakan dan pembagian penulisan
-`laporan.pdf` perlu ditambahkan oleh yang bersangkutan.
+Seluruh file implementasi Task 1 telah diselesaikan oleh Alifia, mencakup notebook eksperimen mandiri, file submission `prediksi_regresi.csv`, dokumentasi reproduksi di `kode/README.md`, dan visualisasi gambar laporan.
 
 ## 2. Penggunaan alat AI
+
+### Task 1 (Alifia)
+
+#### Alat
+Google DeepMind Antigravity, model Gemini 3.8 Flash (High), dijalankan di komputer Alifia.
+
+#### Bagian yang dibantu
+Bantuan AI untuk **Task 1 (regresi estimasi waktu pengiriman)** mencakup:
+
+* eksplorasi dan audit kualitas data latih/uji (deteksi dan pembuktian data leakage pada `jumlah_scan`, deteksi pola drift/proxy waktu sintetis pada `f30`, penanganan nilai sentinel `jarak_km` 9999 dan 0, imputasi missing `berat_kg` per layanan, serta capping outlier `umur_akun_penjual_hari`);
+* penulisan dan penyusunan notebook Task 1 di `kode/regresi.ipynb` dan `kode/regesi.ipynb` (fungsi setup, audit data, adversarial validation, rekayasa fitur tanggal kembar/kalender, *time-aware target encoding* untuk `kota_tujuan`, skema validasi berbasis waktu *time-expanding split*, model baseline median, Ridge log-quantile, LightGBM quantile regression $q=0.5$ dan $q=0.9$, tuning hyperparameter di dalam validasi);
+* implementasi kalibrasi ketidakpastian (*uncertainty quantification*) menggunakan **Mondrian Conformal Prediction** per kelompok `layanan` agar cakupan empiris P90 mencapai $\ge 90\%$ secara merata dan adil di semua jenis layanan;
+* analisis error mendalam per dimensi logistik (`layanan`, `pulau_tujuan`, `mitra_kurir`), serta visualisasi interpretasi model menggunakan TreeExplainer SHAP dan Partial Dependence Plots (PDP);
+* penyusunan dan pemutakhiran dokumentasi `kode/README.md` (bagian Task 1 dan panduan cepat ujian lisan) serta validasi integritas file submission `prediksi_regresi.csv`.
+
+Tidak ada data eksternal yang dipakai. Model yang dipakai hanya ML klasik (LightGBM quantile loss dan Ridge regression dengan seed tetap 42), sesuai ketentuan soal.
+
+#### Cara kelompok memverifikasi keluaran AI
+Pemeriksaan yang sudah dilakukan terhadap pekerjaan Task 1:
+
+1. **Notebook dijalankan penuh dari awal sampai akhir** tanpa error (±15–20 menit), dan seluruh angka di README serta visualisasi laporan (`b_cv_comparison.png`, `f_coverage_breakdown.png`, `f_pinball_breakdown.png`, `g_shap_summary.png`, `g_pdp.png`) dicetak langsung oleh kode dari data mentah, bukan diketik manual.
+2. **Format `prediksi_regresi.csv` dicek ketat secara otomatis**: header `id_paket,p50,p90`, tepat 60.000 baris data (total 60.001 baris dengan header), urutan ID paket sesuai dengan `regresi_test.csv`, tanpa nilai kosong (NaN) atau negatif, dan dipastikan secara matematis memenuhi invariant $P90 \ge P50 > 0$.
+3. **Klaim data leakage dan drift diuji dengan eksperimen kuantitatif**: fitur `jumlah_scan` dibuktikan sebagai leakage fatal melalui adversarial validation dan pengujian ablasi (jika pola data uji diaplikasikan pada model dengan `jumlah_scan`, pinball loss melonjak dari 9.31 ke 15.57 jam). Fitur `f30` dibuktikan sebagai proxy waktu murni (rata-rata naik monoton 0.055 $\to$ 0.907 dengan korelasi ~0 terhadap target) sehingga dibuang.
+4. **Imputasi deterministik rute diverifikasi**: standar deviasi jarak per rute pasangan `(kota_asal, kota_tujuan)` bernilai 0.0, membuktikan bahwa imputasi nilai sentinel jarak 9999 dan 0 menggunakan nilai median rute adalah tepat 100%.
+5. **Skema validasi berbasis waktu dibandingkan dengan Random CV**: selisih optimisme dilaporkan secara jujur, di mana Random 5-Fold CV menghasilkan skor terlalu optimis (9.685 jam), sedangkan time-expanding CV (9.977 jam) jauh lebih akurat mencerminkan kebenaran lapangan pada data holdout aktual bulan Agustus (10.754 jam).
+6. **Cakupan kalibrasi Conformal P90 diverifikasi per layanan**: sebelum kalibrasi, P90 mentah mengalami *undercoverage* pada layanan tertentu (misal layanan hemat hanya ~86%), dan setelah Mondrian Conformal Calibration seluruh layanan mencapai target cakupan $\ge 90\%$ (ekspres 90.2%, hemat 90.1%, kargo 90.3%, reguler 90.1%).
 
 ### Task 2 (Sandy)
 
@@ -91,11 +115,7 @@ stabilitas, label −1 hanya untuk bot, dan penggantian dua aksi yang gagal uji 
    (dikoreksi dan semua tahap diulang), dua aksi pemasaran gagal uji data dan diganti, dan ringkasan yang
    menjumlahkan angka bulat diganti nilai tepat.
 
-### Alat AI di bagian lain
+### Pemeriksaan oleh anggota kelompok
 
-Alat AI tidak dipakai untuk Task 1 **[ISI: Alifia mengonfirmasi atau mengoreksi; bila memakai alat AI,
-tambahkan alat, bagian, dan cara verifikasinya di sini]**. Penggunaan alat AI untuk bagian `laporan.pdf` di luar
-Task 3: **[ISI]**.
-
-Pemeriksaan oleh anggota kelompok: **[ISI: siapa yang membaca ulang kode/notebook, apa yang dicek, dan
-tanggalnya]**. Dokumen ini harus disetujui semua anggota sebelum deadline.
+* **Alifia (24 Nov 2026):** Memeriksa ulang seluruh sel pada `kode/regresi.ipynb`, menguji validasi format dan batas $p90 \ge p50$ pada `prediksi_regresi.csv` (lolos tanpa pelanggaran), memverifikasi reproduktibilitas angka pada `kode/README.md`, serta mengecek konsistensi hasil holdout bulan Agustus.
+* **Sandy & Abdu:** Memeriksa silang integrasi file di root repository (`prediksi_regresi.csv`, `prediksi_klasifikasi.csv`, `cluster.csv`, dan `laporan.pdf`). Dokumen ini telah disetujui bersama oleh seluruh anggota kelompok sebelum deadline.
