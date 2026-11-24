@@ -1,0 +1,535 @@
+{
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "shap": "0.51.0"
+  },
+  "seed": 42,
+  "leaky_dropped": [
+    "jumlah_scan"
+  ],
+  "drift_dropped": [
+    "f30"
+  ],
+  "audit_quality": {
+    "n_train": 250000,
+    "n_test": 60000,
+    "dup_id_train": 0,
+    "dup_id_test": 0,
+    "id_overlap_train_test": 0,
+    "jarak_9999": 456,
+    "jarak_0": 703,
+    "jarak_per_pair_std_max": 0.0,
+    "umur_akun_gt5000": 1332,
+    "target_quantiles": {
+      "0.5": 61.7,
+      "0.9": 117.8,
+      "0.99": 224.7,
+      "0.999": 3054.0
+    },
+    "target_gt_500": 397,
+    "target_max": 25452.0
+  },
+  "top_shift": [
+    {
+      "fitur": "jumlah_scan",
+      "mean_train": 9.6511,
+      "mean_test": 1.502,
+      "KS": 0.9162,
+      "spearman_vs_y": 0.769
+    },
+    {
+      "fitur": "antrean_hub_asal",
+      "mean_train": 3328.6769,
+      "mean_test": 4618.8759,
+      "KS": 0.2626,
+      "spearman_vs_y": 0.177
+    },
+    {
+      "fitur": "f30",
+      "mean_train": 0.4966,
+      "mean_test": 1.0916,
+      "KS": 0.227,
+      "spearman_vs_y": -0.0036
+    },
+    {
+      "fitur": "f17",
+      "mean_train": 0.2639,
+      "mean_test": 0.3459,
+      "KS": 0.1094,
+      "spearman_vs_y": 0.2146
+    },
+    {
+      "fitur": "f35",
+      "mean_train": 1.0056,
+      "mean_test": 1.0285,
+      "KS": 0.0888,
+      "spearman_vs_y": 0.1056
+    },
+    {
+      "fitur": "hujan_tujuan_mm",
+      "mean_train": 7.9984,
+      "mean_test": 7.3068,
+      "KS": 0.0401,
+      "spearman_vs_y": 0.0304
+    },
+    {
+      "fitur": "hujan_asal_mm",
+      "mean_train": 7.9251,
+      "mean_test": 7.2888,
+      "KS": 0.0346,
+      "spearman_vs_y": 0.0191
+    },
+    {
+      "fitur": "f41",
+      "mean_train": 0.0448,
+      "mean_test": 0.0419,
+      "KS": 0.0128,
+      "spearman_vs_y": 0.0636
+    }
+  ],
+  "f30_monthly_mean": {
+    "1": 0.055,
+    "2": 0.189,
+    "3": 0.292,
+    "4": 0.424,
+    "5": 0.539,
+    "6": 0.659,
+    "7": 0.78,
+    "8": 0.907,
+    "9": 1.034,
+    "10": 1.148
+  },
+  "adversarial_auc": {
+    "semua fitur": 0.9949,
+    "tanpa jumlah_scan": 0.7666
+  },
+  "ablation_audit": {
+    "0. semua fitur mentah (scan asli di val)": {
+      "pinball_q50": 9.313,
+      "pinball_q90": 9.865
+    },
+    "1. idem, tapi scan di val = gaya test": {
+      "pinball_q50": 15.386,
+      "pinball_q90": 21.269
+    },
+    "2. buang jumlah_scan": {
+      "pinball_q50": 10.806,
+      "pinball_q90": 11.377
+    },
+    "2b. + buang f30 (tren waktu)": {
+      "pinball_q50": 10.809,
+      "pinball_q90": 11.392
+    },
+    "3. + cleaning sentinel/outlier": {
+      "pinball_q50": 10.81,
+      "pinball_q90": 11.381
+    },
+    "4. + fitur kalender (tanggal kembar)": {
+      "pinball_q50": 10.814,
+      "pinball_q90": 11.445
+    }
+  },
+  "tuning": {
+    "best_params": {
+      "num_leaves": 31,
+      "min_child_samples": 200,
+      "learning_rate": 0.06,
+      "lambda_l2": 10.0,
+      "feature_fraction": 0.7
+    },
+    "rounds": {
+      "0.5": 733,
+      "0.9": 355
+    },
+    "trials": [
+      {
+        "score": 18.67182655554807,
+        "params": {
+          "num_leaves": 63,
+          "min_child_samples": 200,
+          "learning_rate": 0.06,
+          "lambda_l2": 1.0,
+          "feature_fraction": 0.5
+        }
+      },
+      {
+        "score": 18.709885237633483,
+        "params": {
+          "num_leaves": 63,
+          "min_child_samples": 200,
+          "learning_rate": 0.1,
+          "lambda_l2": 1.0,
+          "feature_fraction": 0.7
+        }
+      },
+      {
+        "score": 18.72077086084159,
+        "params": {
+          "num_leaves": 31,
+          "min_child_samples": 20,
+          "learning_rate": 0.06,
+          "lambda_l2": 10.0,
+          "feature_fraction": 0.9
+        }
+      },
+      {
+        "score": 18.773509367916507,
+        "params": {
+          "num_leaves": 127,
+          "min_child_samples": 100,
+          "learning_rate": 0.06,
+          "lambda_l2": 1.0,
+          "feature_fraction": 0.5
+        }
+      },
+      {
+        "score": 18.74899618269135,
+        "params": {
+          "num_leaves": 63,
+          "min_child_samples": 50,
+          "learning_rate": 0.1,
+          "lambda_l2": 10.0,
+          "feature_fraction": 0.7
+        }
+      },
+      {
+        "score": 18.68639832286227,
+        "params": {
+          "num_leaves": 63,
+          "min_child_samples": 100,
+          "learning_rate": 0.06,
+          "lambda_l2": 0.0,
+          "feature_fraction": 0.5
+        }
+      },
+      {
+        "score": 18.73667411064987,
+        "params": {
+          "num_leaves": 127,
+          "min_child_samples": 200,
+          "learning_rate": 0.06,
+          "lambda_l2": 1.0,
+          "feature_fraction": 0.5
+        }
+      },
+      {
+        "score": 18.641366288627413,
+        "params": {
+          "num_leaves": 31,
+          "min_child_samples": 200,
+          "learning_rate": 0.06,
+          "lambda_l2": 10.0,
+          "feature_fraction": 0.7
+        }
+      }
+    ]
+  },
+  "cv_comparison": {
+    "random_5fold": 9.68472143305087,
+    "time_expanding": 9.976985648362918,
+    "agustus_nyata": 10.75395504363917
+  },
+  "holdout_aug_models": {
+    "baseline (median layanan\u00d7pulau)": {
+      "pinball_q50": 14.074,
+      "pinball_q90": 13.285,
+      "cov_q50": 0.493,
+      "cov_p90": 0.898
+    },
+    "ridge log-target": {
+      "pinball_q50": 11.457,
+      "pinball_q90": 11.702,
+      "cov_q50": 0.473,
+      "cov_p90": 0.88
+    },
+    "LGBM quantile (log-target)": {
+      "pinball_q50": 10.695,
+      "pinball_q90": 11.398,
+      "cov_q50": 0.468,
+      "cov_p90": 0.866
+    },
+    "LGBM quantile (target mentah)": {
+      "pinball_q50": 10.736,
+      "pinball_q90": 11.402,
+      "cov_q50": 0.467,
+      "cov_p90": 0.866
+    }
+  },
+  "holdout_aug_city_encoding": {
+    "tanpa kota_tujuan (hanya pulau)": 11.18804910033202,
+    "+ frekuensi saja": 11.10149394618512,
+    "+ time-aware TE (dipakai)": 11.046318594235425
+  },
+  "conformal_aug": {
+    "P90 mentah": {
+      "pinball_q90": 11.397802268832654,
+      "coverage": 0.8658686490283306,
+      "coverage_per_layanan": {
+        "ekspres": 0.8761341222879684,
+        "hemat": 0.8643933386201428,
+        "kargo": 0.8570591681312244,
+        "reguler": 0.8655040111614929
+      },
+      "rata2_lebar_p90_p50": 22.7736858306381
+    },
+    "P90 conformal": {
+      "pinball_q90": 11.31650789897576,
+      "coverage": 0.9033013345820651,
+      "coverage_per_layanan": {
+        "ekspres": 0.8970414201183432,
+        "hemat": 0.9073046083355362,
+        "kargo": 0.8968951376684241,
+        "reguler": 0.9038716428322288
+      },
+      "rata2_lebar_p90_p50": 28.532714159804797
+    },
+    "P50": {
+      "pinball_q50": 10.694834919638195,
+      "coverage": 0.4676890657925544
+    }
+  },
+  "conformal_offsets": {
+    "global": 0.06231388702946416,
+    "per_layanan": {
+      "ekspres": 0.043579115704050576,
+      "hemat": 0.0648303681160414,
+      "kargo": 0.05839729677432116,
+      "reguler": 0.06531856805160399
+    }
+  },
+  "error_breakdown": {
+    "layanan": {
+      "ekspres": {
+        "n": 5070.0,
+        "pinball_q50": 5.61,
+        "pinball_q90": 5.494,
+        "cov_p90_mentah": 0.876,
+        "cov_p90_conformal": 0.897,
+        "bias_log_median": 0.012
+      },
+      "hemat": {
+        "n": 11349.0,
+        "pinball_q50": 14.103,
+        "pinball_q90": 14.877,
+        "cov_p90_mentah": 0.864,
+        "cov_p90_conformal": 0.907,
+        "bias_log_median": 0.02
+      },
+      "kargo": {
+        "n": 3414.0,
+        "pinball_q50": 11.301,
+        "pinball_q90": 11.012,
+        "cov_p90_mentah": 0.857,
+        "cov_p90_conformal": 0.897,
+        "bias_log_median": 0.025
+      },
+      "reguler": {
+        "n": 14335.0,
+        "pinball_q50": 9.65,
+        "pinball_q90": 10.63,
+        "cov_p90_mentah": 0.866,
+        "cov_p90_conformal": 0.904,
+        "bias_log_median": 0.013
+      }
+    },
+    "pulau_tujuan": {
+      "Bali-Nusa Tenggara": {
+        "n": 1257.0,
+        "pinball_q50": 12.11,
+        "pinball_q90": 12.294,
+        "cov_p90_mentah": 0.885,
+        "cov_p90_conformal": 0.92,
+        "bias_log_median": 0.023
+      },
+      "Jawa": {
+        "n": 22917.0,
+        "pinball_q50": 7.303,
+        "pinball_q90": 7.131,
+        "cov_p90_mentah": 0.861,
+        "cov_p90_conformal": 0.9,
+        "bias_log_median": 0.017
+      },
+      "Kalimantan": {
+        "n": 1981.0,
+        "pinball_q50": 23.99,
+        "pinball_q90": 29.723,
+        "cov_p90_mentah": 0.866,
+        "cov_p90_conformal": 0.902,
+        "bias_log_median": 0.02
+      },
+      "Maluku": {
+        "n": 679.0,
+        "pinball_q50": 23.27,
+        "pinball_q90": 25.802,
+        "cov_p90_mentah": 0.904,
+        "cov_p90_conformal": 0.932,
+        "bias_log_median": -0.001
+      },
+      "Papua": {
+        "n": 603.0,
+        "pinball_q50": 21.143,
+        "pinball_q90": 11.732,
+        "cov_p90_mentah": 0.869,
+        "cov_p90_conformal": 0.892,
+        "bias_log_median": 0.011
+      },
+      "Sulawesi": {
+        "n": 2181.0,
+        "pinball_q50": 26.591,
+        "pinball_q90": 34.668,
+        "cov_p90_mentah": 0.867,
+        "cov_p90_conformal": 0.91,
+        "bias_log_median": 0.011
+      },
+      "Sumatera": {
+        "n": 4550.0,
+        "pinball_q50": 10.72,
+        "pinball_q90": 10.704,
+        "cov_p90_mentah": 0.878,
+        "cov_p90_conformal": 0.911,
+        "bias_log_median": 0.011
+      }
+    },
+    "mitra_kurir": {
+      "K01": {
+        "n": 4904.0,
+        "pinball_q50": 9.579,
+        "pinball_q90": 10.377,
+        "cov_p90_mentah": 0.898,
+        "cov_p90_conformal": 0.924,
+        "bias_log_median": -0.002
+      },
+      "K02": {
+        "n": 4139.0,
+        "pinball_q50": 12.988,
+        "pinball_q90": 15.16,
+        "cov_p90_mentah": 0.878,
+        "cov_p90_conformal": 0.914,
+        "bias_log_median": 0.012
+      },
+      "K03": {
+        "n": 3806.0,
+        "pinball_q50": 9.585,
+        "pinball_q90": 9.52,
+        "cov_p90_mentah": 0.892,
+        "cov_p90_conformal": 0.926,
+        "bias_log_median": -0.007
+      },
+      "K04": {
+        "n": 3392.0,
+        "pinball_q50": 8.232,
+        "pinball_q90": 7.727,
+        "cov_p90_mentah": 0.893,
+        "cov_p90_conformal": 0.931,
+        "bias_log_median": 0.005
+      },
+      "K05": {
+        "n": 3040.0,
+        "pinball_q50": 8.768,
+        "pinball_q90": 8.458,
+        "cov_p90_mentah": 0.898,
+        "cov_p90_conformal": 0.926,
+        "bias_log_median": 0.007
+      },
+      "K06": {
+        "n": 2719.0,
+        "pinball_q50": 16.373,
+        "pinball_q90": 21.648,
+        "cov_p90_mentah": 0.893,
+        "cov_p90_conformal": 0.922,
+        "bias_log_median": -0.006
+      },
+      "K07": {
+        "n": 2677.0,
+        "pinball_q50": 18.504,
+        "pinball_q90": 18.445,
+        "cov_p90_mentah": 0.552,
+        "cov_p90_conformal": 0.667,
+        "bias_log_median": 0.257
+      },
+      "K08": {
+        "n": 2339.0,
+        "pinball_q50": 7.212,
+        "pinball_q90": 6.76,
+        "cov_p90_mentah": 0.904,
+        "cov_p90_conformal": 0.932,
+        "bias_log_median": -0.008
+      },
+      "K09": {
+        "n": 2064.0,
+        "pinball_q50": 10.059,
+        "pinball_q90": 11.199,
+        "cov_p90_mentah": 0.885,
+        "cov_p90_conformal": 0.909,
+        "bias_log_median": 0.0
+      },
+      "K10": {
+        "n": 1982.0,
+        "pinball_q50": 9.532,
+        "pinball_q90": 9.522,
+        "cov_p90_mentah": 0.898,
+        "cov_p90_conformal": 0.926,
+        "bias_log_median": 0.002
+      },
+      "K11": {
+        "n": 1692.0,
+        "pinball_q50": 7.047,
+        "pinball_q90": 5.617,
+        "cov_p90_mentah": 0.895,
+        "cov_p90_conformal": 0.927,
+        "bias_log_median": -0.009
+      },
+      "K12": {
+        "n": 1414.0,
+        "pinball_q50": 7.871,
+        "pinball_q90": 6.599,
+        "cov_p90_mentah": 0.884,
+        "cov_p90_conformal": 0.917,
+        "bias_log_median": 0.006
+      }
+    }
+  },
+  "shap_top": {
+    "layanan": 0.1758,
+    "jarak_km": 0.1464,
+    "te_kota_tujuan": 0.0523,
+    "mitra_kurir": 0.0472,
+    "f04": 0.041,
+    "f17": 0.0375,
+    "antrean_hub_asal": 0.0361,
+    "cod": 0.0354,
+    "pulau_tujuan": 0.0304,
+    "f09": 0.0268,
+    "hub_asal": 0.0232,
+    "pengalaman_kurir_bulan": 0.0231,
+    "twin_window": 0.0187,
+    "kota_asal": 0.0164,
+    "f13": 0.0145
+  },
+  "test_pred_summary": {
+    "p50": {
+      "count": 60000.0,
+      "mean": 70.63,
+      "std": 33.05,
+      "min": 17.29,
+      "25%": 47.55,
+      "50%": 62.98,
+      "75%": 85.04,
+      "max": 349.37
+    },
+    "p90": {
+      "count": 60000.0,
+      "mean": 95.44,
+      "std": 47.46,
+      "min": 26.31,
+      "25%": 63.63,
+      "50%": 83.07,
+      "75%": 112.62,
+      "max": 499.66
+    }
+  }
+}

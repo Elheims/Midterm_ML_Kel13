@@ -1,2 +1,139 @@
-\section{Task 1: Delivery Time Estimation}
-% Owner: member 2
+\section{Task 1: Estimasi Waktu Pengiriman}
+% Penanggung jawab: Alifia. Semua angka dicetak oleh kode/regresi.ipynb (seed 42).
+
+Data latih berisi 250.000 paket (Januari--Agustus 2025) dan data uji 60.000 paket (September--Oktober 2025).
+Targetnya \texttt{durasi\_jam} saat kurir menjemput paket, diprediksi sebagai median (P50) dan batas atas 90\% (P90).
+Seluruh angka bagian ini dibuat ulang oleh \texttt{python kode/run\_all.py --task 1}, yang menjalankan
+\texttt{kode/regresi.ipynb} (LightGBM quantile, seed 42).
+
+\subsection{Audit data dan fitur saat pickup}
+
+\paragraph{Kualitas data.} Satu-satunya kolom kosong adalah \texttt{berat\_kg} (5,56\%), terutama pada layanan kargo
+(32,9\%, layanan lain 2,5--2,6\%); paket tanpa berat juga lebih lama (median 71,4 dan 61,1 jam), jadi kekosongannya
+diberi penanda lalu diisi median per layanan. \texttt{jarak\_km} memuat nilai pengganti 9.999 (456 baris) dan 0 (703
+baris); karena jarak per rute asal--tujuan selalu sama (simpangan baku 0), keduanya diganti jarak rute itu dan diberi
+penanda. \texttt{umur\_akun\_penjual\_hari} di atas 5.000 hari (1.332 baris) dipotong pada persentil 99,5. Targetnya
+sangat menceng (P50 61,7 jam, P90 117,8 jam, P99,9 3.054 jam, maksimum 25.452 jam), sehingga model dilatih pada
+$\log(\texttt{durasi\_jam})$. Sehari setelah tanggal kembar (5.5, 9.9, 10.10) median antrean hub melonjak dari sekitar
+500 ke 15.660 paket dan median durasi naik dari sekitar 58 ke 86,9 jam, sehingga ditambahkan fitur jarak ke tanggal
+kembar.
+
+\paragraph{Fitur yang tidak tersedia saat pickup.} \texttt{jumlah\_scan} di data latih bernilai 1--97 (rata-rata
+9,65), tetapi di data uji hanya 1--5 (rata-rata 1,50): jumlah scan bertambah selama perjalanan, sehingga saat pickup
+hanya scan awal yang ada. Classifier yang membedakan data latih dan uji mencapai AUC 0,995 dengan
+\texttt{jumlah\_scan} sebagai fitur terkuat, dan turun ke 0,767 tanpa fitur itu. \texttt{f30} naik terus setiap bulan
+(rata-rata 0,055 pada Januari hingga 1,148 pada Oktober) dengan korelasi hampir nol terhadap target, sehingga hanya
+menjadi penanda waktu. Dampaknya diukur dengan model cepat (latih Januari--Juni, uji Juli--Agustus;
+Tabel~\ref{tab:r-ablasi}): dengan \texttt{jumlah\_scan} asli pinball loss tampak 9,31 jam ($q = 0{,}5$), tetapi
+melonjak ke 15,39 jam (dan 21,27 jam untuk $q = 0{,}9$) bila scan di validasi dibuat seperti data uji. Kedua fitur
+dibuang.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Ablasi audit: pinball loss (jam) model cepat, latih Januari--Juni dan uji Juli--Agustus.}
+\label{tab:r-ablasi}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Langkah & $q = 0{,}5$ & $q = 0{,}9$ \\
+\midrule
+Semua fitur mentah (scan asli di validasi) & 9,31 & 9,87 \\
+Idem, tetapi scan di validasi seperti data uji & 15,39 & 21,27 \\
+Buang \texttt{jumlah\_scan} & 10,81 & 11,38 \\
+\quad + buang \texttt{f30} & 10,81 & 11,39 \\
+\quad + bersihkan nilai pengganti dan outlier & 10,81 & 11,38 \\
+\quad + fitur tanggal kembar & 10,81 & 11,45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Skema validasi}
+
+Pemakaian nyata adalah memprediksi bulan-bulan berikutnya, jadi data latih dibagi menurut waktu: Januari--Juni untuk
+melatih dan menyetel model (fold bertambah dengan uji April, Mei, dan Juni), Juli untuk kalibrasi interval, dan
+Agustus sebagai holdout yang meniru prediksi bulan depan. Rata-rata pinball loss ($q = 0{,}5$ dan $0{,}9$) dari CV acak
+5-fold adalah 9,685 jam, dari validasi berbasis waktu 9,977 jam, dan pada holdout Agustus 10,754 jam
+(Gambar~\ref{fig:r-cv}). CV acak terlalu optimistis karena mencampur bulan; validasi waktu lebih dekat ke kesalahan
+bulan berikutnya.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{b_cv_comparison}
+\caption{Rata-rata pinball loss ($q = 0{,}5$ dan $0{,}9$) menurut skema validasi. CV acak (kiri) paling optimistis;
+holdout Agustus (kanan) adalah kesalahan pada bulan yang benar-benar baru.}
+\label{fig:r-cv}
+\end{figure}
+
+\subsection{Model dan tuning}
+
+Dibandingkan tiga pendekatan: baseline kuantil empiris per kombinasi layanan $\times$ pulau tujuan, Ridge pada
+$\log(\texttt{durasi\_jam})$ dengan kuantil residual per layanan, dan LightGBM dengan \emph{quantile loss} terpisah untuk
+$q = 0{,}5$ dan $q = 0{,}9$. Hiperparameter LightGBM dipilih dengan random search (8 kandidat) hanya pada fold
+Januari--Juni; terbaik: \texttt{num\_leaves} 31, \texttt{min\_child\_samples} 200, \emph{learning rate} 0,06,
+$\lambda_2 = 10$, \texttt{feature\_fraction} 0,7. Pada holdout Agustus (Tabel~\ref{tab:r-model}) LightGBM paling akurat;
+target log dan target mentah hampir sama, dan versi log dipakai.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Perbandingan model pada holdout Agustus (34.168 paket): pinball loss (jam) dan cakupan.}
+\label{tab:r-model}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Pinball $q = 0{,}5$ & Pinball $q = 0{,}9$ & Cakupan P50 & Cakupan P90 \\
+\midrule
+Baseline (kuantil layanan $\times$ pulau) & 14,07 & 13,29 & 0,493 & 0,898 \\
+Ridge, target log & 11,46 & 11,70 & 0,473 & 0,880 \\
+\textbf{LightGBM quantile, target log} & \textbf{10,70} & \textbf{11,40} & 0,468 & 0,866 \\
+LightGBM quantile, target mentah & 10,74 & 11,40 & 0,467 & 0,866 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kategori kardinalitas tinggi dan kategori baru}
+
+\texttt{kota\_tujuan} berkardinalitas tinggi diubah dengan \emph{target encoding} sadar waktu: untuk paket di bulan
+$m$, rata-rata log-durasi kota itu hanya dihitung dari bulan sebelum $m$ dan dihaluskan ke rata-rata global (bobot 30),
+sehingga tidak ada kebocoran target. Kota yang baru muncul di data uji mendapat rata-rata global. Kategori kecil
+(\texttt{layanan}, \texttt{mitra\_kurir}, \texttt{hub\_asal}, \texttt{kota\_asal}, \texttt{pulau\_tujuan}) dibekukan
+sebagai kategori LightGBM; nilai baru di data uji menjadi kosong dan ditangani oleh split bawaan LightGBM. Pada holdout
+Agustus, rata-rata pinball loss turun dari 11,19 (hanya \texttt{pulau\_tujuan}) ke 11,10 (frekuensi kota) dan 11,05 jam
+(target encoding sadar waktu).
+
+\subsection{Ketidakpastian: P50, P90, dan kalibrasi}
+
+P90 dari LightGBM terlalu sempit: cakupannya pada holdout Agustus hanya 86,6\% (hemat 86,4\%, kargo 85,7\%). Interval
+dikalibrasi dengan \emph{conformal prediction} per layanan (Mondrian): pada data Juli dihitung skor
+$s = \log y - \log \widehat{P90}$, lalu kuantil 90\% skor tiap layanan ditambahkan ke $\log \widehat{P90}$
+(offset 0,044--0,065). Pada holdout Agustus, cakupan P90 naik ke 90,3\% (ekspres 89,7\%, hemat 90,7\%, kargo 89,7\%,
+reguler 90,4\%) dan pinball loss $q = 0{,}9$ turun dari 11,40 ke 11,32 jam, dengan lebar rata-rata P90 $-$ P50 naik
+dari 22,8 ke 28,5 jam. Pinball loss P50 adalah 10,70 jam. Untuk prediksi final, model dilatih ulang pada seluruh data
+latih dan offset dihitung ulang (0,007--0,019); P90 dijamin tidak lebih kecil dari P50.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{f_coverage_breakdown}
+\caption{Cakupan P90 pada holdout Agustus sebelum (biru) dan sesudah (oranye) kalibrasi conformal, per layanan,
+pulau tujuan, dan mitra kurir. Garis putus-putus: target 90\%. Mitra K07 tetap jauh di bawah target.}
+\label{fig:r-cakupan}
+\end{figure}
+
+\subsection{Analisis error dan interpretasi}
+
+Kesalahan terbesar ada pada pengiriman antarpulau: pinball loss $q = 0{,}5$ untuk Sulawesi 26,6 jam, Kalimantan 24,0
+jam, dan Maluku 23,3 jam, dibanding Jawa 7,3 jam. Per layanan, hemat paling sulit (14,1 jam) dan ekspres paling mudah
+(5,6 jam). Per mitra kurir, K07 menonjol (Gambar~\ref{fig:r-cakupan}): cakupan P90-nya hanya 55,2\% dan 66,7\% setelah
+kalibrasi, dengan bias log median $+0{,}257$ (durasi nyata sekitar 29\% lebih lama dari prediksi), sedangkan mitra
+lain memiliki bias di bawah 0,013. Ini menunjukkan perubahan kinerja K07 pada Agustus yang belum terlihat di data
+latih; kalibrasi per mitra kurir atau pemantauan per mitra dapat memperbaikinya. Menurut SHAP
+(Gambar~\ref{fig:r-shap}), fitur terpenting adalah \texttt{layanan}, \texttt{jarak\_km}, encoding kota tujuan,
+\texttt{mitra\_kurir}, dan \texttt{antrean\_hub\_asal}: jarak dan antrean yang lebih besar menambah durasi, sedangkan
+paket COD dan periode sekitar tanggal kembar juga lebih lama.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{g_shap_summary}
+\caption{Ringkasan SHAP model P50 (dalam skala log-durasi). Titik merah: nilai fitur tinggi; titik di kanan
+menambah durasi.}
+\label{fig:r-shap}
+\end{figure}

@@ -1,28 +1,41 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.2cm]{geometry}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{amsmath}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
+\setlength{\emergencystretch}{3em}  % fewer lines running into the margin with long \texttt names
 
-\title{UTS Machine Learning:\\Regression, Classification, and Clustering}
-\author{Member 1 \and Member 2 \and Member 3}
+\title{Hands-on Machine Learning: Regresi, Klasifikasi, dan Clustering\\
+\large Laporan Ujian Tengah Semester --- Machine Learning (Kelompok 13)}
+\author{
+  Alifia Humaira Wijayanti\\{\small NIM 101032300041}
+  \and
+  Sandy Hidayatullah\\{\small NIM 101032300009}
+  \and
+  Abdu Fattah Hidayatullah\\{\small NIM 101032300039}
+}
 \date{November 2026}
 
 \begin{document}
 \maketitle
 
-% Page limit: 18 pages excluding appendices.
+% Maksimal 18 halaman tidak termasuk lampiran (sekitar 5-6 halaman per task).
 \input{sections/regresi}
+\clearpage
 \input{sections/klasifikasi}
+\clearpage
 \input{sections/clustering}
 
+\clearpage  % lampiran mulai di halaman baru, sehingga batas 18 halaman mudah dicek
 \appendix
-\section{Reproducibility}
-All numbers are produced by one command (see \texttt{kode/README.md}).
-Seed and library versions: see \texttt{kode/requirements.txt} (Task 2), \texttt{kode/clustering/requirements.txt}
-(Task 3) and \texttt{kode/common/config.py}.
+\section{Reproduksi}
+Semua angka, tabel, dan gambar dibuat ulang dari data mentah dengan satu perintah dari root repositori,
+\texttt{python kode/run\_all.py} (per task: \texttt{--task 1}, \texttt{2}, atau \texttt{3}); rinciannya ada di
+\texttt{kode/README.md}. Seed utama 42. Versi library: \texttt{kode/requirements.txt} (Task 1 dan 2) dan
+\texttt{kode/clustering/requirements.txt} (Task 3).
 
 \input{sections/clustering_lampiran}
 
